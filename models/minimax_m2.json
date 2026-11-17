@@ -1,0 +1,101 @@
+{
+ "model": "minimax_m2",
+ "name": "MiniMax-M2.5",
+ "level": 2,
+ "pr": 42028,
+ "parent": "83782890ab31e4f1c2d1d289a11b3cfb6eec2a5e",
+ "merge": "7a2bf25f36264f3f5409d2743722e4f6b3504e86",
+ "merged_at": "2026-01-09T15:25:03Z",
+ "torch": "2.9.1",
+ "original": {
+  "hub": "MiniMaxAI/MiniMax-M2.5",
+  "revision": "2515a3ea0afec1dd22d0c7794b3a91557804d195",
+  "dir": "MiniMax-M2.5",
+  "requirements": [
+   "transformers==4.57.1"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_minimax_m2.py`, `modeling_minimax_m2.py`) that `trust_remote_code=True` loads. The remote code was written for transformers 4.57.1, which is installed in `/opt/original/venv`: run it there"
+ },
+ "checkpoint": {
+  "model_type": "minimax_m2",
+  "architectures": [
+   "MiniMaxM2ForCausalLM"
+  ],
+  "classes": [
+   "MiniMaxM2Config",
+   "MiniMaxM2ForCausalLM",
+   "MiniMaxM2Model",
+   "MiniMaxM2PreTrainedModel"
+  ],
+  "param_total": 228689764864
+ },
+ "tiny_config": {
+  "architectures": [
+   "MiniMaxM2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "attn_type_list": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "head_dim": 16,
+  "hidden_act": "silu",
+  "hidden_size": 64,
+  "initializer_range": 0.02,
+  "intermediate_size": 128,
+  "layernorm_full_attention_beta": 1.0,
+  "layernorm_linear_attention_beta": 1.0,
+  "layernorm_mlp_beta": 1.0,
+  "max_position_embeddings": 196608,
+  "mlp_intermediate_size": 128,
+  "model_type": "minimax_m2",
+  "mtp_transformer_layers": 1,
+  "num_attention_heads": 4,
+  "num_experts_per_tok": 2,
+  "num_hidden_layers": 4,
+  "num_key_value_heads": 2,
+  "num_local_experts": 8,
+  "num_mtp_modules": 3,
+  "output_router_logits": false,
+  "qk_norm_type": "per_layer",
+  "rms_norm_eps": 1e-06,
+  "rope_theta": 5000000,
+  "rotary_dim": 8,
+  "router_aux_loss_coef": 0.001,
+  "router_jitter_noise": 0.0,
+  "scoring_func": "sigmoid",
+  "shared_intermediate_size": 0,
+  "shared_moe_mode": "sigmoid",
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "use_cache": true,
+  "use_mtp": true,
+  "use_qk_norm": true,
+  "use_routing_bias": true,
+  "vocab_size": 512
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "modeling_structure": "python utils/check_modeling_structure.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only",
+  "add_dates": "python utils/add_dates.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:hf\\-internal\\-testing/MiniMax\\-M2\\-Small)"
+ ]
+}

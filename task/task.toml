@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+[task]
+name = "transformers-add-model/$model"
+version = "0.1.0"
+description = "Level $level: add $model to transformers from its original code (PR #$pr)"
+authors = []
+keywords = ["transformers", "add-model", "coding"]
+
+[metadata]
+difficulty = "hard"
+category = "transformers-add-model"
+tags = ["transformers", "add-model", "level-$level"]
+pr = $pr
+parent_commit = "$parent"
+merge_commit = "$merge"
+
+[verifier]
+timeout_sec = 3600.0
+
+[agent]
+timeout_sec = 14400.0
+# Agent phase only (setup stays public so the harness can install itself). The merged
+# implementation is public on GitHub/PyPI, so allow only the Hub (also the HF LLM router),
+# arxiv and the Anthropic API (Claude Code executor).
+network_mode = "allowlist"
+allowed_hosts = ["huggingface.co", "*.huggingface.co", "hf.co", "*.hf.co", "arxiv.org", "*.arxiv.org",
+                 "api.anthropic.com", "*.anthropic.com"]
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+mcp_servers = []
+$docker_image
+
+[verifier.env]
+
+[solution.env]

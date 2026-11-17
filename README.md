@@ -1,0 +1,96 @@
+# transformers-add-model
+
+Harbor tasks where an agent adds a model architecture to 🤗 transformers from the model's original code,
+graded by logprob equivalence with the merged implementation.
+
+```
+models/<model>.json   one file per task: the PR, the original code (pinned), the tiny config, the repo checks
+task/                 what every task is made of
+  instruction.md        prompt template ($placeholders)
+  Dockerfile            image: transformers at the PR's parent commit + the original code + its own venv
+  task.toml             Harbor config template
+  tests/                the verifier, copied unchanged into every task (verify.sh + grade.py + checks)
+  tools/                the transformers model debugger, for the agent
+build.py              models/<m>.json -> tasks/<m>/ (a Harbor task); also `new` and `validate`
+review/               offline review-quality judge (report-only, not part of the reward)
+infra/                HF infra: task images as Spaces, bucket staging, HF Jobs launch
+tasks/  .cache/       generated
+```
+
+## A task
+
+`tasks/<m>/` is a plain Harbor task:
+
+- `environment/`: the Dockerfile and its build context. That's the transformers repo at the PR's
+  parent commit (history dropped), the model's original code in `/app/original/<dir>/` with a venv
+  in `/opt/original/venv` that can run it, and the debugger in `/opt/tools/`.
+- `instruction.md`: the prompt. It covers the original code, the released `config.json`, the
+  transformers tenets, how to check against the original, and how the task is graded.
+- `tests/`: `verify.sh` writes `reward.txt`: 1 only if every graded check passes. `env.json` holds
+  everything model-specific. The graded checks:
+  - The modular file exists and generates the modeling files.
+  - The `make check-repo` checks the merged PR passes in this tree.
+  - `fidelity`: the real `config.json` builds the model through the top-level names, with the
+    checkpoint's parameter count.
+  - Existing models' tests, where the PR changed shared code.
+  - `equivalence`: the reference (the parent commit plus the merged PR) and the agent's model get
+    the same random weights on a shrunk config. Log-probabilities must match within 1e-4, padded
+    rows included, and greedy generations must match with and without the cache. A debugger trace
+    points to the first module that differs.
+  - The leak check: the agent must not fetch the merged code.
+
+  `review_checks.py` reports how much maintainer review the code would need (report-only).
+- `solution/`: the oracle, which is the merged PR minus its tests.
+
+## Add a model
+
+```bash
+python build.py new 42028                 # scaffolds models/<m>.json from the merged PR (commits, model name)
+$EDITOR models/<m>.json                   # fill the TODOs (see below)
+python build.py <m>                       # -> tasks/<m>/
+python build.py validate <m> --python <py>   # no-op must score 0 and the oracle 1
+```
+
+Spec fields (`models/minimax_m2.json` is a complete example):
+
+| field | what |
+|---|---|
+| `model`, `name`, `level` | the model package (`src/transformers/models/<model>/`), display name, difficulty |
+| `pr`, `parent`, `merge`, `merged_at` | the merged PR: the task starts at `parent`; the reference is `merge` |
+| `torch` | the torch version for the image (last release before `merged_at`) |
+| `original` | the code the agent ports. Either `hub` + `revision` (a Hub repo, fetched without weights) or `git` + `commit` (a whole code repo, without history), plus `dir`, `requirements` (its venv) and `about` (one sentence for the prompt) |
+| `checkpoint` | `model_type`, `architectures`, `classes` and `param_total` of the released checkpoint (the fidelity check) |
+| `tiny_config` | the shrunk config `equivalence` builds both models from |
+| `repo_checks` | name -> command, for the `make check-repo` checks the merged PR passes in this tree |
+| `regression` | existing models' test dirs to run when the PR changed shared code |
+| `forbidden` | extra leak patterns (regexes), e.g. Hub repos that ship the merged code |
+| `reference_fix` | optional patch (path under `models/`) applied on top of the merged code where it disagrees with the released model |
+| `debugger_builtin` | `false` for trees older than transformers' built-in model debugger (2025-03) |
+
+The config.json the agent sees and the fidelity check uses is the original's (`original/<dir>/config.json`).
+
+`validate` needs a Python env with the tree's dependencies, e.g. a venv with transformers installed
+editable at the parent commit (torch, ruff, libcst, pytest). The repo under test is passed via `PYTHONPATH`.
+The transformers history is a blobless clone in `.cache/transformers`. Point `TRANSFORMERS_REPO` at an
+existing clone to reuse it.
+
+## Run on HF infra
+
+```bash
+python infra/images.py create <m>           # private Docker Space per task image (hf-sandbox needs a prebuilt image)
+infra/publish.sh <m>                        # stage tasks/<m> + the job script in the private jobs bucket
+MODEL=anthropic/claude-sonnet-4-5-20250929 infra/launch.sh <job-name> <m>   # harbor run on HF Jobs
+```
+
+Results land in the bucket at `<job-name>/<trial>/verifier/`: `reward.txt`, `details.json` (each
+check, plus the report-only review score), `equivalence.json`, `review.json` and `agent.patch`.
+
+`launch.sh` reads the Claude Code token from `.claude_token` (or `$TOKEN_FILE`). It sends the token
+to HF Jobs as an encrypted secret through a temporary file. Never commit it.
+
+## Review quality (report-only)
+
+`review/review_judge.py prompt <agent.patch> <model> --repo <starting-commit tree>` builds an LLM-judge
+prompt. The judge lists issues by severity (blocking 4, major 2, nit 0.5), and `score` sums them into a
+review load. `review/calibrate_review.py` compares the first reviewed draft and the merged commit of real
+PRs.

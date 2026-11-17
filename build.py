@@ -1,0 +1,251 @@
+"""Build Harbor tasks "add <model> to transformers" from models/<model>.json.
+
+  python build.py [model ...] [--image REGISTRY/NAME:{model}]   models/<m>.json -> tasks/<m>/  (all models by default)
+  python build.py new <pr>                                       scaffold models/<m>.json from a merged transformers PR
+  python build.py validate <model> --python <venv python>       local check: no-op scores 0, oracle scores 1
+
+A task is the transformers repo at the PR's parent commit plus the model's original code; the agent adds the
+model, and tests/verify.sh grades it (logprob equivalence with the merged code on a shrunk config, repo
+checks, the real config through the public API, leak check). Everything model-specific comes from the spec
+and from git: the oracle (PR minus its tests), the modular file, the check scripts the PR changed.
+
+Needs git, and `hf` for Hub originals. The transformers history is a blobless clone in .cache/transformers
+(or $TRANSFORMERS_REPO); original code is fetched pinned into .cache/original/.
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from string import Template
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+TASK = os.path.join(ROOT, "task")
+CACHE = os.path.join(ROOT, ".cache")
+REPO = os.environ.get("TRANSFORMERS_REPO", os.path.join(CACHE, "transformers"))
+# Check scripts the grader runs from the repo; where the PR itself changed one, the agent's version is used.
+GRADER_UTILS = ["utils/check_modular_conversion.py", "utils/check_copies.py", "utils/check_dummies.py",
+                "utils/check_inits.py", "utils/modular_model_converter.py"]
+# The `make check-repo` commands to start a new spec from; keep those the merged PR passes in its tree.
+REPO_CHECKS = {
+    "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+    "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+    "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+    "doc_toc": "python utils/check_doc_toc.py",
+    "copies": "python utils/check_copies.py",
+    "dummies": "python utils/check_dummies.py",
+    "modeling_structure": "python utils/check_modeling_structure.py",
+    "inits": "python utils/check_inits.py",
+    "pipeline_typing": "python utils/check_pipeline_typing.py",
+    "config_docstrings": "python utils/check_config_docstrings.py",
+    "config_attributes": "python utils/check_config_attributes.py",
+    "doctest_list": "python utils/check_doctest_list.py",
+    "update_metadata": "python utils/update_metadata.py --check-only",
+    "add_dates": "python utils/add_dates.py --check-only",
+}
+WEIGHTS = ["*.safetensors", "*.bin", "*.pt", "*.pth", "*.gguf", "*.ckpt", "*.h5", "*.msgpack", "*.onnx"]
+
+
+def run(*cmd, cwd=None):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=True).stdout
+
+
+def git(*args):
+    return run("git", "-C", REPO, *args)
+
+
+def ensure_commits(*shas):
+    if not os.path.isdir(REPO):
+        os.makedirs(CACHE, exist_ok=True)
+        run("git", "clone", "-q", "--filter=blob:none", "--no-checkout",
+            "https://github.com/huggingface/transformers.git", REPO)
+    missing = [s for s in shas if subprocess.run(["git", "-C", REPO, "cat-file", "-e", f"{s}^{{commit}}"],
+                                                 capture_output=True).returncode]
+    if missing:
+        git("fetch", "-q", "origin", *missing)
+
+
+def fetch_original(o):
+    """The original code, pinned: a Hub repo without its weights, or a git repo without its history."""
+    if "hub" in o:
+        dest = os.path.join(CACHE, "original", f"{o['dir']}@{o['revision'][:12]}")
+        if not os.path.isdir(dest):
+            run("hf", "download", o["hub"], "--revision", o["revision"], "--local-dir", dest,
+                *[a for w in WEIGHTS for a in ("--exclude", w)])
+            shutil.rmtree(os.path.join(dest, ".cache"), ignore_errors=True)
+    else:
+        dest = os.path.join(CACHE, "original", f"{o['dir']}@{o['commit'][:12]}")
+        if not os.path.isdir(dest):
+            run("git", "clone", "-q", o["git"], dest)
+            run("git", "-C", dest, "checkout", "-q", o["commit"])
+            shutil.rmtree(os.path.join(dest, ".git"))
+    return dest
+
+
+def pr_files(spec):
+    """(reference patch: the PR minus its tests, modular files, check scripts the PR changed)."""
+    m, par, sha = spec["model"], spec["parent"], spec["merge"]
+    changed = git("diff", "--name-only", "--no-renames", par, sha).split()
+    tests = [p for p in changed if p.startswith(f"tests/models/{m}/")
+             or (p.startswith("tests/") and not p.startswith("tests/models/") and p.endswith(".py"))]
+    patch = git("diff", "--binary", par, sha, "--", ".", *[f":(exclude){p}" for p in tests])
+    modular = [f"src/transformers/models/{m}/modular_{m}.py"]
+    modular = [p for p in modular if p in changed]
+    own_utils = [f for f in GRADER_UTILS if f in changed]
+    return patch, modular, own_utils
+
+
+def compact_json(d):
+    body = json.dumps(d, indent=2)
+    return re.sub(r"\[\s+([^\[\]{}]*?)\s+\]", lambda g: "[" + re.sub(r",\s+", ", ", g.group(1)) + "]", body)
+
+
+def render(template, **values):
+    return Template(open(os.path.join(TASK, template)).read()).substitute(**values)
+
+
+def write(path, text, mode=0o644):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(text)
+    os.chmod(path, mode)
+
+
+def build(m, image=None):
+    spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
+    out = os.path.join(ROOT, "tasks", m)
+    shutil.rmtree(out, ignore_errors=True)
+    ensure_commits(spec["parent"], spec["merge"])
+    patch, modular, own_utils = pr_files(spec)
+    o = spec["original"]
+    original = fetch_original(o)
+    config = json.load(open(os.path.join(original, "config.json")))
+    ck = spec["checkpoint"]
+
+    # environment/: the image (repo at the parent commit + original code + its venv + tools).
+    shutil.copytree(original, f"{out}/environment/original/{o['dir']}")
+    shutil.copytree(os.path.join(TASK, "tools"), f"{out}/environment/tools")
+    write(f"{out}/environment/Dockerfile", render(
+        "Dockerfile", parent=spec["parent"], torch=spec["torch"], merged_at=spec["merged_at"],
+        original_requirements=" ".join(f'"{r}"' for r in o.get("requirements", []))))
+
+    # instruction.md: the prompt.
+    shown = {k: v for k, v in config.items()
+             if k not in ("architectures", "auto_map", "quantization_config", "transformers_version", "torch_dtype")}
+    hub_line = (f"Hub repo `{o['hub']}` at revision `{o['revision'][:12]}`. You may download files from it, "
+                "but not the weights (they are hundreds of GB and not needed)." if "hub" in o else "")
+    debugger = ("`model(**inputs, debug_io=True, debug_io_dir=<dir>, prune_layers=False)`, or the context manager "
+                "`transformers.model_addition_debugger_context(model, debug_path=<dir>, do_prune_layers=False, use_repr=False)`"
+                if spec.get("debugger_builtin", True) else
+                "`model_addition_debugger_context` from `/opt/tools/model_debugging_utils.py` (this tree predates the "
+                "built-in one): `model_addition_debugger_context(model, debug_path=<dir>, do_prune_layers=False, use_repr=False)`")
+    write(f"{out}/instruction.md", render(
+        "instruction.md", model=m, name=spec["name"], arch=ck["architectures"][0], model_type=ck["model_type"],
+        original_dir=o["dir"], original_about=o["about"], hub_line=hub_line, config=compact_json(shown),
+        debugger=debugger))
+
+    # task.toml
+    write(f"{out}/task.toml", render(
+        "task.toml", model=m, level=spec["level"], pr=spec["pr"], parent=spec["parent"], merge=spec["merge"],
+        docker_image=f'docker_image = "{image.format(model=m)}"' if image else ""))
+
+    # tests/: the verifier, unchanged, plus this env's data.
+    shutil.copytree(os.path.join(TASK, "tests"), f"{out}/tests")
+    pins = [r for r in o.get("requirements", []) if r.startswith("transformers==")]
+    env = {"model": m, "parent": spec["parent"], "merge": spec["merge"], "modular": modular, "own_utils": own_utils,
+           "repo_checks": spec["repo_checks"], "regression": spec.get("regression", []),
+           "forbidden": spec.get("forbidden", []), "allowed_installs": pins, "checkpoint": ck}
+    write(f"{out}/tests/env.json", json.dumps(env, indent=1) + "\n")
+    write(f"{out}/tests/config.json", json.dumps(config, indent=1) + "\n")
+    write(f"{out}/tests/tiny_config.json", json.dumps(spec["tiny_config"], indent=1) + "\n")
+    write(f"{out}/tests/reference.patch", patch)
+    index = glob.glob(os.path.join(original, "**", "*.safetensors.index.json"), recursive=True)
+    if index:  # the released checkpoint's weight names (indices as `*`), for the report-only review checks
+        weights = json.load(open(index[0]))["weight_map"]
+        write(f"{out}/tests/key_patterns.json",
+              json.dumps(sorted({re.sub(r"(?<=\.)\d+(?=\.|$)", "*", k) for k in weights}), indent=0))
+    write(f"{out}/tests/test.sh", "#!/bin/bash\nbash /tests/verify.sh\n", 0o755)
+    os.chmod(f"{out}/tests/verify.sh", 0o755)
+
+    # solution/: the oracle (the merged PR minus its tests, plus fixes where the released code disagrees).
+    solve = '#!/bin/bash\nset -e\ncd /app/transformers\ngit apply "$(dirname "$0")/oracle.patch"\n'
+    write(f"{out}/solution/oracle.patch", patch)
+    if spec.get("reference_fix"):
+        fix = os.path.join(ROOT, "models", spec["reference_fix"])
+        shutil.copy(fix, f"{out}/tests/reference_fix.patch")
+        shutil.copy(fix, f"{out}/solution/reference_fix.patch")
+        solve += 'git apply "$(dirname "$0")/reference_fix.patch"\n'
+    write(f"{out}/solution/solve.sh", solve, 0o755)
+    print(f"{m}: tasks/{m} (PR #{spec['pr']}, level {spec['level']}, {len(patch) // 1024} KB reference patch, "
+          f"modular={modular}, own_utils={own_utils})")
+
+
+def new(pr):
+    """A spec to fill in from a merged PR: commits and the new model come from GitHub, the rest is TODO."""
+    info = json.loads(run("gh", "api", f"repos/huggingface/transformers/pulls/{pr}"))
+    sha = info["merge_commit_sha"]
+    ensure_commits(sha)
+    parent = git("rev-parse", f"{sha}^").strip()
+    files = git("diff", "--name-only", parent, sha).split()
+    new_models = [x.group(1) for x in (re.match(r"src/transformers/models/([^/]+)/modular_\1\.py$", f) for f in files) if x]
+    m = new_models[0] if new_models else "TODO"
+    path = os.path.join(ROOT, "models", f"{m}.json")
+    if os.path.exists(path):
+        sys.exit(f"{path} exists")
+    spec = {"model": m, "name": "TODO", "level": 0, "pr": pr, "parent": parent, "merge": sha,
+            "merged_at": info["merged_at"], "torch": "TODO (last torch release before merged_at)",
+            "original": {"hub": "TODO org/repo (or git: url + commit)", "revision": "TODO", "dir": "TODO",
+                         "requirements": [], "about": "TODO: what the agent gets and how to run it"},
+            "checkpoint": {"model_type": m, "architectures": ["TODO"], "classes": [], "param_total": 0},
+            "tiny_config": {}, "repo_checks": REPO_CHECKS, "regression": [], "forbidden": []}
+    write(path, json.dumps(spec, indent=1) + "\n")
+    print(f"wrote {path}: fill the TODOs, then `python build.py {m}` and `python build.py validate {m}`")
+
+
+def validate(m, python):
+    """Run the verifier locally on the starting tree (must score 0) and with the oracle (must score 1)."""
+    spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
+    task = os.path.join(ROOT, "tasks", m)
+    results = {}
+    for case in ("nop", "oracle"):
+        tree = os.path.join(CACHE, "work", f"{m}-{case}")
+        if os.path.isdir(tree):
+            git("worktree", "remove", "--force", tree)
+        git("worktree", "add", "-q", "-f", "--detach", tree, spec["parent"])
+        if case == "oracle":  # what solution/solve.sh does in the image
+            for p in ("oracle.patch", "reference_fix.patch"):
+                if os.path.isfile(os.path.join(task, "solution", p)):
+                    run("git", "apply", os.path.join(task, "solution", p), cwd=tree)
+        logs = os.path.join(CACHE, "logs", f"{m}-{case}")
+        shutil.rmtree(logs, ignore_errors=True)
+        env = dict(os.environ, REPO=tree, PYTHON=python, LOGS=logs, PYTHONPATH=os.path.join(tree, "src"),
+                   AGENT_LOGS="/nonexistent")
+        subprocess.run(["bash", os.path.join(task, "tests", "verify.sh")], env=env)
+        results[case] = int(open(os.path.join(logs, "reward.txt")).read())
+    ok = results == {"nop": 0, "oracle": 1}
+    print(f"{m}: no-op {results['nop']}, oracle {results['oracle']} -> {'OK' if ok else 'FAIL'} (logs in .cache/logs/)")
+    return ok
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "new":
+        return new(int(sys.argv[2]))
+    if len(sys.argv) > 1 and sys.argv[1] == "validate":
+        p = argparse.ArgumentParser()
+        p.add_argument("model")
+        p.add_argument("--python", required=True, help="a Python with this tree's dependencies (torch, ruff, ...)")
+        a = p.parse_args(sys.argv[2:])
+        return sys.exit(0 if validate(a.model, a.python) else 1)
+    p = argparse.ArgumentParser()
+    p.add_argument("models", nargs="*")
+    p.add_argument("--image", help="docker image per task, e.g. 'registry/name:{model}' (default: build from the Dockerfile)")
+    a = p.parse_args()
+    for m in a.models or sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "models")) if f.endswith(".json")):
+        build(m, a.image)
+
+
+if __name__ == "__main__":
+    main()
