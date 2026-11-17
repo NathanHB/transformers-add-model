@@ -82,6 +82,10 @@ infra/publish.sh <m>                        # stage tasks/<m> + the job script i
 MODEL=anthropic/claude-sonnet-4-5-20250929 infra/launch.sh <job-name> <m>   # harbor run on HF Jobs
 ```
 
+To share the built tasks as a (private) dataset:
+`hf upload SaylorTwift/transformers-add-model tasks/<m> <m> --type dataset`
+(card: `infra/dataset_card.md`).
+
 Results land in the bucket at `<job-name>/<trial>/verifier/`: `reward.txt`, `details.json` (each
 check, plus the report-only review score), `equivalence.json`, `review.json` and `agent.patch`.
 
