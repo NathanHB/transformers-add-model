@@ -1,7 +1,7 @@
 #!/bin/bash
 # Reward for an "add <model> to transformers" task. Everything model-specific is in env.json next to it.
 #   [REPO=/app/transformers] [LOGS=/logs/verifier] [PYTHON=python] bash verify.sh
-# Graded (all must pass): the repo checks on the modular file, the model built from the real
+# Graded (all must pass): the repo checks on the modular file, the existing auto mappings unchanged, the model built from the real
 # checkpoint's config.json through the top-level `transformers` names (meta device, parameter total),
 # existing models' tests where the PR changed shared code, logprob equivalence with the reference
 # implementation (grade.py), and the leak check. Reported only: the first module
@@ -81,6 +81,9 @@ fi
 while IFS=$'\t' read -r name cmd; do
   [ -z "$name" ] || [ "${name:0:1}" = "#" ] || run "$name" bash -c "$cmd"
 done <<< "$(spec repo_checks)"
+# Regression: every model the auto classes resolved before still resolves to the same classes (only the merged PR's
+# own changes to existing entries are allowed).
+run auto_mappings "$PY" "$HERE/auto_mappings_check.py" "$REPO" "$BASE" "$HERE/env.json"
 # The real checkpoint's config.json, unchanged, through the top-level names, in a fresh process: the
 # model builds (meta device) with the checkpoint's parameter total.
 run fidelity "$PY" "$HERE/fidelity_check.py" "$HERE"

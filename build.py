@@ -157,7 +157,13 @@ def build(m, image=None):
     # tests/: the verifier, unchanged, plus this env's data.
     shutil.copytree(os.path.join(TASK, "tests"), f"{out}/tests")
     pins = [r for r in o.get("requirements", []) if r.startswith("transformers==")]
+    # Auto-mapping entries the merged PR itself changed: the regression check allows those, and only those.
+    sys.path.insert(0, os.path.join(TASK, "tests"))
+    from auto_mappings_check import changes, sources_at, tables
+
+    allowed = changes(tables(sources_at(REPO, spec["parent"])), tables(sources_at(REPO, spec["merge"])))
     env = {"model": m, "parent": spec["parent"], "merge": spec["merge"], "modular": modular, "own_utils": own_utils,
+           "allowed_mapping_changes": allowed,
            "repo_checks": spec["repo_checks"], "regression": spec.get("regression", []),
            "forbidden": spec.get("forbidden", []), "allowed_installs": pins, "checkpoint": ck}
     write(f"{out}/tests/env.json", json.dumps(env, indent=1) + "\n")
