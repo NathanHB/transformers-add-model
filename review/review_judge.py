@@ -1,6 +1,6 @@
 """LLM-judge side of the review score: the prompt for one diff, and the score of the judge's answer.
 
-  python review_judge.py prompt <agent.patch> <model> [--repo <dir>] [--checks review.json] > prompt.md
+  python review_judge.py prompt <agent.patch> <model> [--repo <dir>] [--atlas <dir>] [--checks review.json] > prompt.md
   python review_judge.py score <answer.json> [--checks review.json] > judge.json
 
 The judge lists the issues a maintainer would raise, each under a category of review/rubric.json
@@ -48,8 +48,18 @@ cite its path:line in `instead`. Drop any claim you can't confirm in that copy. 
 and do not use git, the network or any other copy of transformers.
 """
 
+ATLAS = """
+Below is what the Transformers Block Atlas (blocks grouped by features: rope kind, qk_norm, sinks, router
+scoring, ...) and a code-similarity search over the starting commit say about the classes this diff defines.
+For each class that overrides its parent, check the listed candidates (closest code first) in the repository
+copy: if one already computes what the new class computes with fewer overrides, that is a `parent_choice`
+issue; cite it. The lists are leads, not verdicts: a candidate counts only if you confirmed it in the code.
 
-def prompt(patch, model, repo=None, checks=None):
+{brief}
+"""
+
+
+def prompt(patch, model, repo=None, checks=None, atlas=None):
     rubric = json.load(open(RUBRIC))
     items = "\n".join(f"- `{i['id']}` ({', '.join(i['dimensions'])}): {i['question']}"
                       + (f" {i['how']}" if i["how"] else "") for i in rubric["items"])
@@ -60,7 +70,13 @@ def prompt(patch, model, repo=None, checks=None):
         if failed:
             found = "\n## Mechanical findings (verified)\n" + "\n".join(
                 f"- {c['name']}: {c['why']}. Agent: {json.dumps(c['agent'])[:300]}" for c in failed) + "\n"
-    return PROMPT.format(model=model, repo=REPO.format(path=repo) if repo else "", severities=severities, items=items,
+    brief = ""
+    if atlas and repo:
+        from atlas_brief import brief as atlas_brief
+
+        brief = ATLAS.format(brief=atlas_brief(open(patch).read(), repo, atlas, {model}))
+    context = (REPO.format(path=repo) if repo else "") + brief
+    return PROMPT.format(model=model, repo=context, severities=severities, items=items,
                          checks=found, patch=open(patch).read(), output=json.dumps(rubric["output"], indent=1))
 
 
@@ -111,13 +127,14 @@ def main():
     pp.add_argument("patch")
     pp.add_argument("model")
     pp.add_argument("--repo")
+    pp.add_argument("--atlas", help="a folder with atlas.json (the Block Atlas); with --repo, adds the atlas brief")
     pp.add_argument("--checks")
     sp = sub.add_parser("score")
     sp.add_argument("answer")
     sp.add_argument("--checks")
     a = p.parse_args()
     if a.cmd == "prompt":
-        print(prompt(a.patch, a.model, a.repo, a.checks))
+        print(prompt(a.patch, a.model, a.repo, a.checks, a.atlas))
     else:
         print(json.dumps(score(a.answer, a.checks), indent=1))
 
