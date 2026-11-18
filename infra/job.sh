@@ -3,7 +3,7 @@
 # Tasks come from the dataset $DATASET (default) or, with DATASET empty, from the bucket at /data/$TASKS.
 # Each task runs on its private Space image hf.co/spaces/$IMAGE_PREFIX-<model> (infra/images.py), which
 # already holds the original code and tools, so environment/ ships only the Dockerfile.
-# Env: AGENT (claude-code | oracle | nop), ENVS (space-separated; empty = all), JOB, CONC, FLAVOR, MODEL,
+# Env: AGENT (claude-code | oracle | nop), ENVS (space-separated; empty = all), ATTEMPTS (trials per task), JOB, CONC, FLAVOR, MODEL,
 # DATASET, TASKS, IMAGE_PREFIX; secret HF_TOKEN, and CLAUDE_CODE_OAUTH_TOKEN for claude-code.
 #
 # hf-sandbox has no egress control (the task's network allowlist is dropped): the leak check in
@@ -46,7 +46,7 @@ if [ "$AGENT" = claude-code ]; then
   harbor run --path /work/tasks --agent claude-code -m "${MODEL:-anthropic/claude-sonnet-4-5-20250929}" \
     --ak disable_web_search=true --ae CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_CODE_OAUTH_TOKEN" \
     --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=5h \
-    --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
+    --n-attempts "${ATTEMPTS:-1}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
   # Traces are kept as-is; make sure the token never landed in them.
   if grep -rlF "$CLAUDE_CODE_OAUTH_TOKEN" "/data/$JOB" > /tmp/leaked 2>/dev/null; then
     while read -r f; do sed -i "s|$CLAUDE_CODE_OAUTH_TOKEN|<redacted>|g" "$f"; done < /tmp/leaked
@@ -56,5 +56,5 @@ if [ "$AGENT" = claude-code ]; then
   fi
 else
   harbor run --path /work/tasks --agent "$AGENT" --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" \
-    --ek job_timeout=2h --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
+    --ek job_timeout=2h --n-attempts "${ATTEMPTS:-1}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
 fi
