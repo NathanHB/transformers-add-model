@@ -44,6 +44,13 @@ How transformers code is written (from the maintainers' tenets):
   `docs/source/en/_toctree.yml`.
 - `AutoConfig.for_model("$model_type", **config)` with the config.json above, unchanged, must work, and so
   must building `$arch` from it (on the `meta` device: it doesn't allocate the weights).
+- Padding works the way it does in every transformers model, including when the original code has no
+  attention mask at all (then this is how you extend it): the model turns `attention_mask` into attention
+  masks with `masking_utils` (`create_causal_mask`, `create_sliding_window_causal_mask`, ...), and those masks
+  only mask attention scores. Positions come from `position_ids` (by default `0..seq_len-1`, not shifted for
+  padding). No other part of the model treats padded tokens specially: don't drop, gather, re-align or
+  re-pool them (in MoE routing, convolutions, KV compression or anywhere else). A left-padded batch must run
+  through the same code path as an unpadded one.
 - Supporting it may need changes to shared library code. Keep them backward compatible and don't touch
   other models: existing models' tests are run too.
 - Write tests in `tests/models/$model/` in the style of the repo's other model tests.
