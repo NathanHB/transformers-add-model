@@ -92,8 +92,13 @@ def layer(n):
     return int(m.group(1)) if m else None
 
 
+# Original-repo names for the standard ones (Llama/Mixtral convention: w1 = gate, w3 = up, w2 = down).
+SYNONYMS = {"w1": "gate", "w3": "up", "w2": "down"}
+
+
 def tokens(n):
-    return set(re.split(r"[._*]", n)) - {"", "weight", "model", "layers"}
+    parts = set(re.split(r"[._*]", n)) - {"", "weight", "model", "layers", "proj"}
+    return {SYNONYMS.get(t, t) for t in parts}
 
 
 def similarity(a, b):
@@ -132,10 +137,19 @@ class Matching:
                 if not k:
                     continue
                 opts = []
-                for perm in itertools.permutations(r, k) if len(r) <= 5 else [tuple(r[:k])]:
-                    for asub in itertools.combinations(a, k) if len(a) <= 5 else [tuple(a[:k])]:
-                        score = sum(similarity(x, y) for x, y in zip(asub, perm))
-                        opts.append((score, [("one", [x], [y], None) for x, y in zip(asub, perm)]))
+                if len(r) <= 5 and len(a) <= 5:
+                    for perm in itertools.permutations(r, k):
+                        for asub in itertools.combinations(a, k):
+                            score = sum(similarity(x, y) for x, y in zip(asub, perm))
+                            opts.append((score, [("one", [x], [y], None) for x, y in zip(asub, perm)]))
+                else:  # too many to enumerate: pair by best name similarity, greedily
+                    pairs, left_a, left_r = [], set(a), set(r)
+                    for sim, x, y in sorted(((similarity(x, y), x, y) for x in a for y in r), key=lambda t: -t[0]):
+                        if x in left_a and y in left_r:
+                            pairs.append(("one", [x], [y], None))
+                            left_a.discard(x)
+                            left_r.discard(y)
+                    opts.append((0, pairs))
                 opts.sort(key=lambda o: -o[0])
                 self.points.append((f"{sc} {tuple(shape)}", [o[1] for o in opts[:120]]))
             # split / fuse: one tensor equal to several of the other's concatenated along one dim

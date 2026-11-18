@@ -48,12 +48,13 @@ def totals(d: str):
 def main(d: str) -> int:
     meta = json.load(open(f"{d}/env.json"))["checkpoint"]
     name, params, buffers = totals(d)
-    want = meta.get("impl_total") or meta["param_total"]
-    source = "merged implementation" if meta.get("impl_total") else "checkpoint"
-    # Checkpoints differ on whether they store buffers, so either total may be the right one.
-    ok = want in (params, params + buffers)
-    print(f"{name}: {params:,} parameters (+{buffers:,} in buffers), "
-          f"{source} has {want:,} -> {'match' if ok else 'MISMATCH'}")
+    # The merged implementation's total where it differs from the checkpoint's (e.g. it leaves out a multi-token
+    # prediction layer the checkpoint ships), or the checkpoint's: either is a faithful model.
+    wants = {k: meta[k] for k in ("impl_total", "param_total") if meta.get(k)}
+    # Checkpoints differ on whether they store buffers, so either count may be the right one.
+    ok = any(w in (params, params + buffers) for w in wants.values())
+    print(f"{name}: {params:,} parameters (+{buffers:,} in buffers); "
+          + ", ".join(f"{k} {w:,}" for k, w in wants.items()) + f" -> {'match' if ok else 'MISMATCH'}")
     return 0 if ok else 1
 
 

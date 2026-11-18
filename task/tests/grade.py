@@ -63,7 +63,14 @@ def adapt_experts(ref_sd, agent_sd):
             pre, last = name.rsplit(".experts.", 1)
             del out[name]
             for e in range(n_exp):
-                out[f"{pre}.experts.{e}.{last}"] = (t[e].T if transpose else t[e]).contiguous()
+                piece = (t[e].T if transpose else t[e]).contiguous()
+                # fused gate_up where the agent keeps gate and up apart: gate is the first half
+                if "gate_up" in last and tuple(piece.shape) not in dims and (piece.shape[0] // 2, piece.shape[1]) in dims:
+                    gate, up = piece.chunk(2, dim=0)
+                    out[f"{pre}.experts.{e}.gate_proj.weight"] = gate.contiguous()
+                    out[f"{pre}.experts.{e}.up_proj.weight"] = up.contiguous()
+                else:
+                    out[f"{pre}.experts.{e}.{last}"] = piece
     elif ref_experts and not agent_experts:
         groups = {}
         for n in ref_experts:
