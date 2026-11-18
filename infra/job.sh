@@ -8,6 +8,8 @@
 # HF_INFERENCE_TOKEN: a fine-grained token that can only call Inference Providers (pi runs in the sandbox,
 # so the agent can read it). pi calls MODEL (a Hub model id) through router.huggingface.co.
 #
+# Trials lost to the sandbox connection (RemoteProtocolError and the like) are retried from scratch, RETRIES times
+# (default 2); real failures (agent/verifier timeouts) aren't.
 # hf-sandbox has no egress control (the task's network allowlist is dropped): the leak check in
 # verify.sh is the only guard.
 set -eu
@@ -44,12 +46,14 @@ for m in want:
 print(f"{len(want)} tasks staged from {src}: {' '.join(want)}")
 EOF
 cd /data
+RETRY=(--max-retries "${RETRIES:-2}")
+for e in ${RETRY_ON:-RemoteProtocolError ReadError ConnectError}; do RETRY+=(--retry-include "$e"); done
 if [ "$AGENT" = claude-code ]; then
   # job_timeout is the sandbox idle timeout: Claude Code runs as one long exec (agent timeout 4h).
   harbor run --path /work/tasks --agent claude-code -m "${MODEL:-anthropic/claude-sonnet-4-5-20250929}" \
     --ak disable_web_search=true --ae CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_CODE_OAUTH_TOKEN" \
     --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=5h \
-    --n-attempts "${ATTEMPTS:-1}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
+    --n-attempts "${ATTEMPTS:-1}" "${RETRY[@]}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
   # Traces are kept as-is; make sure the token never landed in them.
   if grep -rlF "$CLAUDE_CODE_OAUTH_TOKEN" "/data/$JOB" > /tmp/leaked 2>/dev/null; then
     while read -r f; do sed -i "s|$CLAUDE_CODE_OAUTH_TOKEN|<redacted>|g" "$f"; done < /tmp/leaked
@@ -61,7 +65,7 @@ elif [ "$AGENT" = pi ]; then
   harbor run --path /work/tasks --agent pi -m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions \
     --ae OPENAI_API_KEY="$HF_INFERENCE_TOKEN" --ae OPENAI_BASE_URL=https://router.huggingface.co/v1 \
     --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=5h \
-    --n-attempts "${ATTEMPTS:-1}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
+    --n-attempts "${ATTEMPTS:-1}" "${RETRY[@]}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
   if grep -rlF "$HF_INFERENCE_TOKEN" "/data/$JOB" > /tmp/leaked 2>/dev/null; then
     while read -r f; do sed -i "s|$HF_INFERENCE_TOKEN|<redacted>|g" "$f"; done < /tmp/leaked
     echo "TOKEN FOUND AND REDACTED IN $(wc -l < /tmp/leaked) FILES"
@@ -70,5 +74,5 @@ elif [ "$AGENT" = pi ]; then
   fi
 else
   harbor run --path /work/tasks --agent "$AGENT" --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" \
-    --ek job_timeout=2h --n-attempts "${ATTEMPTS:-1}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
+    --ek job_timeout=2h --n-attempts "${ATTEMPTS:-1}" "${RETRY[@]}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
 fi
