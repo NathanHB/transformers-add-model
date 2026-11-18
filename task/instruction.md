@@ -68,6 +68,8 @@ right:
   layout differs). Run the original with `/opt/original/venv/bin/python`, yours with `python`.
 - Compare log-probabilities on a batch, on a left-padded batch with its `attention_mask` (real positions),
   and greedy generation of at least 30 tokens with and without the cache. They must agree to about 1e-5.
+  If the original takes no attention mask, it can't tell you how padding behaves: implement padding with the
+  convention above and test that your padded runs go through it (padding is graded too).
 - When they differ, find where: trace one forward pass of each with the transformers model debugger,
   $debugger, which writes every module's inputs and outputs, and compare the two traces
   module by module to find the first one that differs.
