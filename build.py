@@ -3,7 +3,7 @@
   python build.py [model ...] [--image REGISTRY/NAME:{model}]   models/<m>.json -> tasks/<m>/  (all models by default)
   python build.py new <pr>                                       scaffold models/<m>.json from a merged transformers PR
   python build.py validate <model> --python <venv python>       local check: no-op scores 0, oracle scores 1
-  python build.py revise <model> --start <agent.patch> --review <judge answer>   tasks/<model>_revise: continue an
+  python build.py revise <model> --start <agent.patch> --review <judge answer> [--name N]   tasks/<model>_revise: continue an
                                                                  earlier attempt and address its review
 
 A task is the transformers repo at the PR's parent commit plus the model's original code; the agent adds the
@@ -230,11 +230,12 @@ fix what you broke before moving on. The rest of this prompt is the original tas
 """
 
 
-def revise(m, start_patch, review_path, image=None):
+def revise(m, start_patch, review_path, image=None, name=None):
     """tasks/<m>_revise: the task <m>, starting from an earlier attempt (committed in the image) with a review of it
     to address. Same verifier: the result must still pass everything."""
     build(m, image)
-    src, out = os.path.join(ROOT, "tasks", m), os.path.join(ROOT, "tasks", f"{m}_revise")
+    name = name or f"{m}_revise"
+    src, out = os.path.join(ROOT, "tasks", m), os.path.join(ROOT, "tasks", name)
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(src, out)
     shutil.copy(start_patch, f"{out}/environment/start.patch")
@@ -254,10 +255,10 @@ def revise(m, start_patch, review_path, image=None):
     instruction = open(f"{src}/instruction.md").read()
     write(f"{out}/instruction.md", REVISE_INTRO.format(model=m) + instruction + "\n".join(lines) + "\n")
     toml = open(f"{out}/task.toml").read().replace(f'name = "transformers-add-model/{m}"',
-                                                     f'name = "transformers-add-model/{m}_revise"')
+                                                     f'name = "transformers-add-model/{name}"')
     toml = re.sub(r'description = "(.*)"', r'description = "\1, revising an earlier attempt after review"', toml)
     write(f"{out}/task.toml", toml)
-    print(f"{m}_revise: tasks/{m}_revise ({len(issues)} review issues, start patch {os.path.getsize(start_patch) // 1024} KB)")
+    print(f"{name}: tasks/{name} ({len(issues)} review issues, start patch {os.path.getsize(start_patch) // 1024} KB)")
 
 
 def validate(m, python):
@@ -299,8 +300,9 @@ def main():
         p.add_argument("model")
         p.add_argument("--start", required=True, help="the earlier attempt (an agent.patch against the parent commit)")
         p.add_argument("--review", required=True, help="the judge's answer for it (review_judge.py format)")
+        p.add_argument("--name", help="task name (default <model>_revise), e.g. for a later round")
         a = p.parse_args(sys.argv[2:])
-        return revise(a.model, a.start, a.review)
+        return revise(a.model, a.start, a.review, name=a.name)
     p = argparse.ArgumentParser()
     p.add_argument("models", nargs="*")
     p.add_argument("--image", help="docker image per task, e.g. 'registry/name:{model}' (default: build from the Dockerfile)")
