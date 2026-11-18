@@ -15,6 +15,7 @@ its original code. Each folder is one task, built by `build.py` in the `transfor
 | task | model | PR | level |
 |---|---|---|---|
 | `minimax_m2/` | MiniMax-M2.5 (Hub remote code) | huggingface/transformers#42028 | 2 |
+| `deepseek_v4/` | DeepSeek-V4-Flash (DeepSeek's inference code, GPU kernels with CPU versions) | huggingface/transformers#45643 | 3 |
 
 Each task contains:
 - `environment/`: Dockerfile, the original code and tools.
