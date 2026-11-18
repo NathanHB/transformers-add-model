@@ -42,8 +42,9 @@ REPO_CHECKS = {
     "config_attributes": "python utils/check_config_attributes.py",
     "doctest_list": "python utils/check_doctest_list.py",
     "update_metadata": "python utils/update_metadata.py --check-only",
-    "add_dates": "python utils/add_dates.py --check-only",
 }
+# Not graded: utils/add_dates.py --check-only dates model cards from git history (the task's repo has none, so
+# any edit to an existing model's card fails it) and from the network.
 WEIGHTS = ["*.safetensors", "*.bin", "*.pt", "*.pth", "*.gguf", "*.ckpt", "*.h5", "*.msgpack", "*.onnx"]
 
 

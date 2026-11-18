@@ -101,8 +101,7 @@
   "config_docstrings": "python utils/check_config_docstrings.py",
   "config_attributes": "python utils/check_config_attributes.py",
   "doctest_list": "python utils/check_doctest_list.py",
-  "update_metadata": "python utils/update_metadata.py --check-only",
-  "add_dates": "python utils/add_dates.py --check-only"
+  "update_metadata": "python utils/update_metadata.py --check-only"
  },
  "regression": [
   "tests/models/gemma3",
