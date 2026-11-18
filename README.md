@@ -7,6 +7,7 @@ graded by logprob equivalence with the merged implementation.
 models/<model>.json   one file per task: the PR, the original code (pinned), the tiny config, the repo checks
 task/                 what every task is made of
   instruction.md        prompt template ($placeholders)
+  system.md             the agent's system prompt (shared; passed to Claude Code as --append-system-prompt)
   Dockerfile            image: transformers at the PR's parent commit + the original code + its own venv
   task.toml             Harbor config template
   tests/                the verifier, copied unchanged into every task (verify.sh + grade.py + checks)
@@ -24,7 +25,8 @@ tasks/  .cache/       generated
 - `environment/`: the Dockerfile and its build context. That's the transformers repo at the PR's
   parent commit (history dropped), the model's original code in `/app/original/<dir>/` with a venv
   in `/opt/original/venv` that can run it, and the debugger in `/opt/tools/`.
-- `instruction.md`: the prompt. It covers the original code, the released `config.json`, the
+- `instruction.md`: the prompt. `tasks/system.md` (shared by all tasks) is the system prompt: Harbor tasks
+  have none of their own, so `infra/job.sh` passes it to Claude Code with `--ak append_system_prompt=...`. It covers the original code, the released `config.json`, the
   transformers tenets, how to check against the original, and how the task is graded.
 - `tests/`: `verify.sh` writes `reward.txt`: 1 only if every graded check passes. `env.json` holds
   everything model-specific. The graded checks:
