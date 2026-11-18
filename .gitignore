@@ -3,3 +3,4 @@ tasks/
 __pycache__/
 .claude_token
 *.pyc
+.hf_inference_token

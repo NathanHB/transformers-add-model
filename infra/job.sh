@@ -3,14 +3,17 @@
 # Tasks come from the dataset $DATASET (default) or, with DATASET empty, from the bucket at /data/$TASKS.
 # Each task runs on its private Space image hf.co/spaces/$IMAGE_PREFIX-<model> (infra/images.py), which
 # already holds the original code and tools, so environment/ ships only the Dockerfile.
-# Env: AGENT (claude-code | oracle | nop), ENVS (space-separated; empty = all), ATTEMPTS (trials per task), JOB, CONC, FLAVOR, MODEL,
-# DATASET, TASKS, IMAGE_PREFIX; secret HF_TOKEN, and CLAUDE_CODE_OAUTH_TOKEN for claude-code.
+# Env: AGENT (claude-code | pi | oracle | nop), ENVS (space-separated; empty = all), ATTEMPTS (trials per task), JOB, CONC, FLAVOR, MODEL,
+# DATASET, TASKS, IMAGE_PREFIX; secret HF_TOKEN, CLAUDE_CODE_OAUTH_TOKEN for claude-code, and for pi
+# HF_INFERENCE_TOKEN: a fine-grained token that can only call Inference Providers (pi runs in the sandbox,
+# so the agent can read it). pi calls MODEL (a Hub model id) through router.huggingface.co.
 #
 # hf-sandbox has no egress control (the task's network allowlist is dropped): the leak check in
 # verify.sh is the only guard.
 set -eu
 AGENT=${AGENT:-claude-code}
 [ "$AGENT" != claude-code ] || : "${CLAUDE_CODE_OAUTH_TOKEN:?secret missing}"
+[ "$AGENT" != pi ] || : "${HF_INFERENCE_TOKEN:?secret missing}"
 apt-get update -qq && apt-get install -y -qq git git-lfs > /dev/null
 pip install -q "harbor[hf-sandbox]==0.24.0"
 DATASET=${DATASET-SaylorTwift/transformers-add-model}
@@ -50,6 +53,17 @@ if [ "$AGENT" = claude-code ]; then
   # Traces are kept as-is; make sure the token never landed in them.
   if grep -rlF "$CLAUDE_CODE_OAUTH_TOKEN" "/data/$JOB" > /tmp/leaked 2>/dev/null; then
     while read -r f; do sed -i "s|$CLAUDE_CODE_OAUTH_TOKEN|<redacted>|g" "$f"; done < /tmp/leaked
+    echo "TOKEN FOUND AND REDACTED IN $(wc -l < /tmp/leaked) FILES"
+  else
+    echo "token scan: clean"
+  fi
+elif [ "$AGENT" = pi ]; then
+  harbor run --path /work/tasks --agent pi -m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions \
+    --ae OPENAI_API_KEY="$HF_INFERENCE_TOKEN" --ae OPENAI_BASE_URL=https://router.huggingface.co/v1 \
+    --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=5h \
+    --n-attempts "${ATTEMPTS:-1}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
+  if grep -rlF "$HF_INFERENCE_TOKEN" "/data/$JOB" > /tmp/leaked 2>/dev/null; then
+    while read -r f; do sed -i "s|$HF_INFERENCE_TOKEN|<redacted>|g" "$f"; done < /tmp/leaked
     echo "TOKEN FOUND AND REDACTED IN $(wc -l < /tmp/leaked) FILES"
   else
     echo "token scan: clean"
