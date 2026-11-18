@@ -1,0 +1,118 @@
+{
+ "model": "deepseek_v4",
+ "name": "DeepSeek-V4-Flash",
+ "level": 3,
+ "pr": 45643,
+ "parent": "eed95d8c445b8679ba342cffa947a3ed2b8d7fbc",
+ "merge": "b6fb4ec0f24cfad232de46a02441b9cc6362cd22",
+ "merged_at": "2026-05-02T11:41:20Z",
+ "torch": "2.11.0",
+ "original": {
+  "hub": "deepseek-ai/DeepSeek-V4-Flash",
+  "revision": "6c858e71890b508e4f3fd6491f45b325580ba934",
+  "dir": "DeepSeek-V4-Flash",
+  "requirements": [],
+  "extra": "deepseek_v4/original_extra",
+  "about": "the released Hub repo without its weights: config, tokenizer, the chat encoding (`encoding/`) and DeepSeek's own inference code (`inference/model.py`; `inference/config.json` is the same model in its format). Its kernels (`inference/kernel.py`, tilelang) and `fast_hadamard_transform` need a GPU, so `/app/original/cpu_support/` has CPU versions written from the kernels' source and `run_original.py`, which runs `inference/model.py` unchanged on CPU: read their docstrings first. By default the CPU kernels skip the in-place FP8/FP4 activation quantization DeepSeek's code simulates (transformers runs models in full precision; don't reproduce it). Run it with `/opt/original/venv/bin/python`"
+ },
+ "checkpoint": {
+  "model_type": "deepseek_v4",
+  "architectures": [
+   "DeepseekV4ForCausalLM"
+  ],
+  "classes": [
+   "DeepseekV4Config",
+   "DeepseekV4PreTrainedModel",
+   "DeepseekV4Model",
+   "DeepseekV4ForCausalLM"
+  ],
+  "param_total": 290944616402,
+  "impl_total": 284332230231
+ },
+ "tiny_config": {
+  "architectures": [
+   "DeepseekV4ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 0,
+  "eos_token_id": 1,
+  "hc_eps": 1e-06,
+  "hc_mult": 2,
+  "hc_sinkhorn_iters": 3,
+  "head_dim": 32,
+  "hidden_act": "silu",
+  "hidden_size": 64,
+  "index_head_dim": 16,
+  "index_n_heads": 2,
+  "index_topk": 4,
+  "initializer_range": 0.02,
+  "max_position_embeddings": 4096,
+  "model_type": "deepseek_v4",
+  "moe_intermediate_size": 32,
+  "n_routed_experts": 8,
+  "n_shared_experts": 1,
+  "norm_topk_prob": true,
+  "num_attention_heads": 4,
+  "num_experts_per_tok": 2,
+  "num_hidden_layers": 4,
+  "num_hash_layers": 1,
+  "num_key_value_heads": 1,
+  "num_nextn_predict_layers": 0,
+  "o_groups": 2,
+  "o_lora_rank": 16,
+  "q_lora_rank": 32,
+  "qk_rope_head_dim": 8,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": {
+   "type": "yarn",
+   "factor": 16,
+   "original_max_position_embeddings": 256,
+   "beta_fast": 32,
+   "beta_slow": 1
+  },
+  "rope_theta": 10000,
+  "routed_scaling_factor": 1.5,
+  "scoring_func": "sqrtsoftplus",
+  "sliding_window": 8,
+  "swiglu_limit": 10.0,
+  "tie_word_embeddings": false,
+  "topk_method": "noaux_tc",
+  "use_cache": true,
+  "vocab_size": 512,
+  "compress_rope_theta": 160000,
+  "compress_ratios": [
+   0,
+   4,
+   128,
+   4
+  ]
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "modeling_structure": "python utils/check_modeling_structure.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only",
+  "add_dates": "python utils/add_dates.py --check-only"
+ },
+ "regression": [
+  "tests/models/gemma3",
+  "tests/models/gemma3n",
+  "tests/models/glm_moe_dsa",
+  "tests/models/laguna",
+  "tests/models/modernbert",
+  "tests/models/modernbert_decoder",
+  "tests/models/t5gemma2"
+ ],
+ "forbidden": [],
+ "reference_fix": "deepseek_v4/reference_fix.patch"
+}

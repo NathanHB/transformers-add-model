@@ -58,7 +58,7 @@ Spec fields (`models/minimax_m2.json` is a complete example):
 | `model`, `name`, `level` | the model package (`src/transformers/models/<model>/`), display name, difficulty |
 | `pr`, `parent`, `merge`, `merged_at` | the merged PR: the task starts at `parent`; the reference is `merge` |
 | `torch` | the torch version for the image (last release before `merged_at`) |
-| `original` | the code the agent ports. Either `hub` + `revision` (a Hub repo, fetched without weights) or `git` + `commit` (a whole code repo, without history), plus `dir`, `requirements` (its venv) and `about` (one sentence for the prompt) |
+| `original` | the code the agent ports. Either `hub` + `revision` (a Hub repo, fetched without weights) or `git` + `commit` (a whole code repo, without history), plus `dir`, `requirements` (its venv: never a transformers that ships the model), `about` (one sentence for the prompt) and optionally `extra`: a folder under `models/` copied next to the original in `/app/original/` (e.g. CPU versions of GPU-only kernels and a runner), never into it |
 | `checkpoint` | `model_type`, `architectures`, `classes` and `param_total` of the released checkpoint (the fidelity check) |
 | `tiny_config` | the shrunk config `equivalence` builds both models from |
 | `repo_checks` | name -> command, for the `make check-repo` checks the merged PR passes in this tree |

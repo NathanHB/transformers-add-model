@@ -27,9 +27,6 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 TASK = os.path.join(ROOT, "task")
 CACHE = os.path.join(ROOT, ".cache")
 REPO = os.environ.get("TRANSFORMERS_REPO", os.path.join(CACHE, "transformers"))
-# Check scripts the grader runs from the repo; where the PR itself changed one, the agent's version is used.
-GRADER_UTILS = ["utils/check_modular_conversion.py", "utils/check_copies.py", "utils/check_dummies.py",
-                "utils/check_inits.py", "utils/modular_model_converter.py"]
 # The `make check-repo` commands to start a new spec from; keep those the merged PR passes in its tree.
 REPO_CHECKS = {
     "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
@@ -95,7 +92,9 @@ def pr_files(spec):
     patch = git("diff", "--binary", par, sha, "--", ".", *[f":(exclude){p}" for p in tests])
     modular = [f"src/transformers/models/{m}/modular_{m}.py"]
     modular = [p for p in modular if p in changed]
-    own_utils = [f for f in GRADER_UTILS if f in changed]
+    # verify.sh runs the starting commit's check scripts, except those the PR itself changed (e.g. to allow its
+    # model's special cases): for those, the agent's version is used.
+    own_utils = [f for f in changed if f.startswith("utils/") and f.endswith(".py")]
     return patch, modular, own_utils
 
 
@@ -127,6 +126,8 @@ def build(m, image=None):
 
     # environment/: the image (repo at the parent commit + original code + its venv + tools).
     shutil.copytree(original, f"{out}/environment/original/{o['dir']}")
+    if o.get("extra"):  # our additions (e.g. CPU versions of GPU kernels), next to the original, never inside it
+        shutil.copytree(os.path.join(ROOT, "models", o["extra"]), f"{out}/environment/original", dirs_exist_ok=True)
     shutil.copytree(os.path.join(TASK, "tools"), f"{out}/environment/tools")
     write(f"{out}/environment/Dockerfile", render(
         "Dockerfile", parent=spec["parent"], torch=spec["torch"], merged_at=spec["merged_at"],
