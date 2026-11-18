@@ -51,6 +51,9 @@ def pattern(model: str, merge: str = "", forbidden: bool = True, mentions: bool 
         r"github\.com/huggingface/transformers/(?:archive|tarball|zipball)",
         r"pypi\.org/(?:simple|pypi)/transformers",
         rf"(?:githubusercontent|github)\.com/huggingface/transformers/[^\s\"'`)]*/models/{re.escape(model)}/",
+        # This benchmark's own repos hold the oracle and the grader: the tasks dataset, the explainer Space, the
+        # task images and the jobs bucket.
+        r"transformers-add-model|transformers-model-envs|SaylorTwift/tme2?-",
     ]
     if not mentions:
         return re.compile("|".join(alts))
