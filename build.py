@@ -3,6 +3,8 @@
   python build.py [model ...] [--image REGISTRY/NAME:{model}]   models/<m>.json -> tasks/<m>/  (all models by default)
   python build.py new <pr>                                       scaffold models/<m>.json from a merged transformers PR
   python build.py validate <model> --python <venv python>       local check: no-op scores 0, oracle scores 1
+  python build.py revise <model> --start <agent.patch> --review <judge answer>   tasks/<model>_revise: continue an
+                                                                 earlier attempt and address its review
 
 A task is the transformers repo at the PR's parent commit plus the model's original code; the agent adds the
 model, and tests/verify.sh grades it (logprob equivalence with the merged code on a shrunk config, repo
@@ -213,6 +215,51 @@ def new(pr):
     print(f"wrote {path}: fill the TODOs, then `python build.py {m}` and `python build.py validate {m}`")
 
 
+REVISE_INTRO = """\
+# This task continues earlier work
+
+`/app/transformers` already contains an implementation of {model}: the last commit, "Starting point: earlier
+implementation". It matches the original numerically and passes the grading checks. A transformers maintainer
+reviewed it; the review is at the end of this prompt.
+
+Address every blocking and major issue of the review, and the nits where cheap, the way the reviewer suggests or
+better. The model must keep matching the original exactly: after each change, re-run your comparison against the
+original (log-probabilities, the left-padded batch, generation with and without the cache) and the repo checks, and
+fix what you broke before moving on. The rest of this prompt is the original task, which still applies.
+
+"""
+
+
+def revise(m, start_patch, review_path, image=None):
+    """tasks/<m>_revise: the task <m>, starting from an earlier attempt (committed in the image) with a review of it
+    to address. Same verifier: the result must still pass everything."""
+    build(m, image)
+    src, out = os.path.join(ROOT, "tasks", m), os.path.join(ROOT, "tasks", f"{m}_revise")
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(src, out)
+    shutil.copy(start_patch, f"{out}/environment/start.patch")
+    with open(f"{out}/environment/Dockerfile", "a") as f:
+        f.write("# Starting point: an earlier attempt at this task, committed on top of the parent commit.\n"
+                "COPY start.patch /tmp/start.patch\n"
+                "RUN git apply /tmp/start.patch && git add -A && git -c user.name=start -c user.email=start@localhost "
+                "commit -qm \"Starting point: earlier implementation\" && rm /tmp/start.patch\n")
+    review = json.load(open(review_path))
+    order = {"blocking": 0, "major": 1, "nit": 2}
+    issues = sorted(review.get("issues", []), key=lambda i: order.get(i.get("severity"), 3))
+    lines = ["", "## The review of the current implementation", ""]
+    for i in issues:
+        lines.append(f"- **{i.get('severity')}** ({i.get('item')}) `{i.get('where', '')}`: {i.get('what', '')}")
+        if i.get("instead"):
+            lines.append(f"  Instead: {i['instead']}")
+    instruction = open(f"{src}/instruction.md").read()
+    write(f"{out}/instruction.md", REVISE_INTRO.format(model=m) + instruction + "\n".join(lines) + "\n")
+    toml = open(f"{out}/task.toml").read().replace(f'name = "transformers-add-model/{m}"',
+                                                     f'name = "transformers-add-model/{m}_revise"')
+    toml = re.sub(r'description = "(.*)"', r'description = "\1, revising an earlier attempt after review"', toml)
+    write(f"{out}/task.toml", toml)
+    print(f"{m}_revise: tasks/{m}_revise ({len(issues)} review issues, start patch {os.path.getsize(start_patch) // 1024} KB)")
+
+
 def validate(m, python):
     """Run the verifier locally on the starting tree (must score 0) and with the oracle (must score 1)."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
@@ -247,6 +294,13 @@ def main():
         p.add_argument("--python", required=True, help="a Python with this tree's dependencies (torch, ruff, ...)")
         a = p.parse_args(sys.argv[2:])
         return sys.exit(0 if validate(a.model, a.python) else 1)
+    if len(sys.argv) > 1 and sys.argv[1] == "revise":
+        p = argparse.ArgumentParser()
+        p.add_argument("model")
+        p.add_argument("--start", required=True, help="the earlier attempt (an agent.patch against the parent commit)")
+        p.add_argument("--review", required=True, help="the judge's answer for it (review_judge.py format)")
+        a = p.parse_args(sys.argv[2:])
+        return revise(a.model, a.start, a.review)
     p = argparse.ArgumentParser()
     p.add_argument("models", nargs="*")
     p.add_argument("--image", help="docker image per task, e.g. 'registry/name:{model}' (default: build from the Dockerfile)")
