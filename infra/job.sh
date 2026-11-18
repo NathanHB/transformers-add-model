@@ -3,7 +3,6 @@
 # Tasks come from the dataset $DATASET (default) or, with DATASET empty, from the bucket at /data/$TASKS.
 # Each task runs on its private Space image hf.co/spaces/$IMAGE_PREFIX-<model> (infra/images.py), which
 # already holds the original code and tools, so environment/ ships only the Dockerfile.
-# Claude Code gets the tasks' system prompt (system.md next to them) appended to its own.
 # Env: AGENT (claude-code | oracle | nop), ENVS (space-separated; empty = all), JOB, CONC, FLAVOR, MODEL,
 # DATASET, TASKS, IMAGE_PREFIX; secret HF_TOKEN, and CLAUDE_CODE_OAUTH_TOKEN for claude-code.
 #
@@ -43,12 +42,9 @@ print(f"{len(want)} tasks staged from {src}: {' '.join(want)}")
 EOF
 cd /data
 if [ "$AGENT" = claude-code ]; then
-  # The tasks' shared system prompt (task/system.md), appended to Claude Code's own.
-  SYSTEM=()
-  [ ! -f "$SRC/system.md" ] || SYSTEM=(--ak "append_system_prompt=$(cat "$SRC/system.md")")
   # job_timeout is the sandbox idle timeout: Claude Code runs as one long exec (agent timeout 4h).
   harbor run --path /work/tasks --agent claude-code -m "${MODEL:-anthropic/claude-sonnet-4-5-20250929}" \
-    --ak disable_web_search=true "${SYSTEM[@]}" --ae CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_CODE_OAUTH_TOKEN" \
+    --ak disable_web_search=true --ae CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_CODE_OAUTH_TOKEN" \
     --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=5h \
     --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
   # Traces are kept as-is; make sure the token never landed in them.

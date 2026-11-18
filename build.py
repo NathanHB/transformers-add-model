@@ -245,9 +245,6 @@ def main():
     a = p.parse_args()
     for m in a.models or sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "models")) if f.endswith(".json")):
         build(m, a.image)
-    # The agent's system prompt, shared by every task (Harbor tasks have none; infra/job.sh passes it to
-    # Claude Code with `--ak append_system_prompt=...`).
-    shutil.copy(os.path.join(TASK, "system.md"), os.path.join(ROOT, "tasks", "system.md"))
 
 
 if __name__ == "__main__":
