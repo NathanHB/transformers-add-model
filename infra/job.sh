@@ -35,7 +35,8 @@ for m in want:
     shutil.copytree(f"{src}/{m}", dst)
     for d in os.listdir(f"{dst}/environment"):
         if d != "Dockerfile":
-            shutil.rmtree(f"{dst}/environment/{d}")
+            q = f"{dst}/environment/{d}"
+            shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
     p = f"{dst}/task.toml"
     t = open(p).read()
     image = f'docker_image = "hf.co/spaces/{prefix}-{m.replace("_", "-")}"'
