@@ -48,7 +48,7 @@ print(f"{len(want)} tasks staged from {src}: {' '.join(want)}")
 EOF
 cd /data
 RETRY=(--max-retries "${RETRIES:-2}")
-for e in ${RETRY_ON:-RemoteProtocolError ReadError ConnectError}; do RETRY+=(--retry-include "$e"); done
+for e in ${RETRY_ON:-RemoteProtocolError ReadError ConnectError SandboxError}; do RETRY+=(--retry-include "$e"); done
 if [ "$AGENT" = claude-code ]; then
   # job_timeout is the sandbox idle timeout: Claude Code runs as one long exec (agent timeout 4h).
   harbor run --path /work/tasks --agent claude-code -m "${MODEL:-anthropic/claude-sonnet-4-5-20250929}" \
