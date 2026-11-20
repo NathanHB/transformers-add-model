@@ -231,8 +231,8 @@ fix what you broke before moving on. The rest of this prompt is the original tas
 
 REVISE_STATUS = {
     False: "It matches the original numerically and passes the grading checks.",
-    True: "It does not yet match the original everywhere: check it against the original as the task below asks, "
-          "and find and fix what differs.",
+    True: "It does not yet pass everything the task below requires: check it against the original and run the "
+          "checks the task asks for, and find and fix what fails.",
 }
 
 
