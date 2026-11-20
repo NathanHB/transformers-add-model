@@ -53,7 +53,7 @@ if [ "$AGENT" = claude-code ]; then
   # job_timeout is the sandbox idle timeout: Claude Code runs as one long exec (agent timeout 4h).
   harbor run --path /work/tasks --agent claude-code -m "${MODEL:-anthropic/claude-sonnet-4-5-20250929}" \
     --ak disable_web_search=true --ae CLAUDE_CODE_OAUTH_TOKEN="$CLAUDE_CODE_OAUTH_TOKEN" \
-    --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=5h \
+    --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=7h \
     --n-attempts "${ATTEMPTS:-1}" "${RETRY[@]}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
   # Traces are kept as-is; make sure the token never landed in them.
   if grep -rlF "$CLAUDE_CODE_OAUTH_TOKEN" "/data/$JOB" > /tmp/leaked 2>/dev/null; then
@@ -65,7 +65,7 @@ if [ "$AGENT" = claude-code ]; then
 elif [ "$AGENT" = pi ]; then
   harbor run --path /work/tasks --agent pi -m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions \
     --ae OPENAI_API_KEY="$HF_INFERENCE_TOKEN" --ae OPENAI_BASE_URL=https://router.huggingface.co/v1 \
-    --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=5h \
+    --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=7h \
     --n-attempts "${ATTEMPTS:-1}" "${RETRY[@]}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
   if grep -rlF "$HF_INFERENCE_TOKEN" "/data/$JOB" > /tmp/leaked 2>/dev/null; then
     while read -r f; do sed -i "s|$HF_INFERENCE_TOKEN|<redacted>|g" "$f"; done < /tmp/leaked

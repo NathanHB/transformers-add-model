@@ -263,6 +263,8 @@ def revise(m, start_patch, review_path, image=None, name=None, failing=False):
     toml = open(f"{out}/task.toml").read().replace(f'name = "transformers-add-model/{m}"',
                                                      f'name = "transformers-add-model/{name}"')
     toml = re.sub(r'description = "(.*)"', r'description = "\1, revising an earlier attempt after review"', toml)
+    # A revision re-runs the full comparison and test suite after many changes: give it more time than a first attempt.
+    toml = re.sub(r"(\[agent\]\ntimeout_sec = )[0-9.]+", r"\g<1>21600.0", toml)
     write(f"{out}/task.toml", toml)
     print(f"{name}: tasks/{name} ({len(issues)} review issues, start patch {os.path.getsize(start_patch) // 1024} KB)")
 
