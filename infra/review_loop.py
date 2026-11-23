@@ -152,7 +152,16 @@ def main():
         reward = int(open(f"{dest}/reward.txt").read().strip() or 0)
         details = json.load(open(f"{dest}/details.json"))
         failed = [c["name"] for c in details.get("checks", []) if c.get("ok") is False]
-        answer, score = judge(a.model, n, dest)
+        for attempt in range(4):
+            try:
+                answer, score = judge(a.model, n, dest)
+                break
+            except RuntimeError as e:
+                log(logf, round=n, judge_error=str(e)[-300:], attempt=attempt + 1)
+                time.sleep(900)
+        else:
+            log(logf, round=n, stop="judge failed 4 times")
+            return
         history.append(score["review_load"])
         log(logf, round=n, job=job, reward=reward, failed=failed, load=score["review_load"],
             by_severity=score["by_severity"], issues=score["issues"])

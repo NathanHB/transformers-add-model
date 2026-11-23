@@ -13,6 +13,7 @@ import json
 import os
 import re
 import subprocess
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASK = ("The attached file is your full task: a pull request diff to review and the instructions. Do exactly what it "
@@ -32,7 +33,7 @@ def main():
     p.add_argument("answer")
     p.add_argument("--model", default="huggingface/moonshotai/Kimi-K3")
     p.add_argument("--sessions")
-    p.add_argument("--attempts", type=int, default=2)
+    p.add_argument("--attempts", type=int, default=4)
     a = p.parse_args()
     token = open(os.environ.get("TOKEN_FILE", os.path.join(ROOT, ".hf_inference_token"))).read().strip()
     cmd = ["pi", "-p", "--no-context-files", "--no-skills", "--no-extensions", "--no-mcp", "--no-prompt-templates",
@@ -45,6 +46,7 @@ def main():
             answer = extract_json(r.stdout)
         except (ValueError, json.JSONDecodeError):
             print(f"attempt {attempt + 1}: no JSON answer (exit {r.returncode}): {r.stdout[-500:]} {r.stderr[-500:]}")
+            time.sleep(120 * (attempt + 1))  # connection errors (network drop, provider hiccup): wait before retrying
             continue
         json.dump(answer, open(a.answer, "w"), indent=1)
         print(json.dumps({"issues": len(answer.get("issues", []))}))
