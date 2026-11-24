@@ -87,18 +87,21 @@ def fetch_original(o):
 
 
 def pr_files(spec):
-    """(reference patch: the PR minus its tests, modular files, check scripts the PR changed)."""
+    """(reference patch: the PR minus its tests, oracle patch: the reference plus the model's own tests (newer trees'
+    check_modeling_structure requires them), modular files, check scripts the PR changed)."""
     m, par, sha = spec["model"], spec["parent"], spec["merge"]
     changed = git("diff", "--name-only", "--no-renames", par, sha).split()
     tests = [p for p in changed if p.startswith(f"tests/models/{m}/")
              or (p.startswith("tests/") and not p.startswith("tests/models/") and p.endswith(".py"))]
     patch = git("diff", "--binary", par, sha, "--", ".", *[f":(exclude){p}" for p in tests])
+    oracle = git("diff", "--binary", par, sha, "--", ".",
+                 *[f":(exclude){p}" for p in tests if not p.startswith(f"tests/models/{m}/")])
     modular = [f"src/transformers/models/{m}/modular_{m}.py"]
     modular = [p for p in modular if p in changed]
     # verify.sh runs the starting commit's check scripts, except those the PR itself changed (e.g. to allow its
     # model's special cases): for those, the agent's version is used.
     own_utils = [f for f in changed if f.startswith("utils/") and f.endswith(".py")]
-    return patch, modular, own_utils
+    return patch, oracle, modular, own_utils
 
 
 def compact_json(d):
@@ -121,7 +124,7 @@ def build(m, image=None):
     out = os.path.join(ROOT, "tasks", m)
     shutil.rmtree(out, ignore_errors=True)
     ensure_commits(spec["parent"], spec["merge"])
-    patch, modular, own_utils = pr_files(spec)
+    patch, oracle, modular, own_utils = pr_files(spec)
     o = spec["original"]
     original = fetch_original(o)
     # The checkpoint's config.json: the original's, or (spec "config", a path under models/) the transformers-format
@@ -183,9 +186,10 @@ def build(m, image=None):
     write(f"{out}/tests/test.sh", "#!/bin/bash\nbash /tests/verify.sh\n", 0o755)
     os.chmod(f"{out}/tests/verify.sh", 0o755)
 
-    # solution/: the oracle (the merged PR minus its tests, plus fixes where the released code disagrees).
+    # solution/: the oracle (the merged PR with only its own model's tests, plus fixes where the released code
+    # disagrees).
     solve = '#!/bin/bash\nset -e\ncd /app/transformers\ngit apply "$(dirname "$0")/oracle.patch"\n'
-    write(f"{out}/solution/oracle.patch", patch)
+    write(f"{out}/solution/oracle.patch", oracle)
     if spec.get("reference_fix"):
         fix = os.path.join(ROOT, "models", spec["reference_fix"])
         shutil.copy(fix, f"{out}/tests/reference_fix.patch")
@@ -204,6 +208,9 @@ def new(pr):
     parent = git("rev-parse", f"{sha}^").strip()
     files = git("diff", "--name-only", parent, sha).split()
     new_models = [x.group(1) for x in (re.match(r"src/transformers/models/([^/]+)/modular_\1\.py$", f) for f in files) if x]
+    # Prefer the model directory the PR creates (PRs often also edit a parent's modular file).
+    added = git("diff", "--name-only", "--diff-filter=A", parent, sha).split()
+    new_models.sort(key=lambda x: f"src/transformers/models/{x}/__init__.py" not in added)
     m = new_models[0] if new_models else "TODO"
     path = os.path.join(ROOT, "models", f"{m}.json")
     if os.path.exists(path):

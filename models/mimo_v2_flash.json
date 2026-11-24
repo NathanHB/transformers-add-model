@@ -1,0 +1,115 @@
+{
+ "model": "mimo_v2_flash",
+ "name": "MiMo-V2-Flash",
+ "level": 2,
+ "pr": 45144,
+ "parent": "2acd48694d51e025600d35ce721ffeb07fb2f2d5",
+ "merge": "9f909e0f7027285d83bb6addc88155f1b80244ab",
+ "merged_at": "2026-07-01T18:50:09Z",
+ "torch": "2.12.1",
+ "original": {
+  "hub": "XiaomiMiMo/MiMo-V2-Flash",
+  "revision": "a1a537e9331fc85a7b57b3ad327f43c43e22d7e7",
+  "dir": "MiMo-V2-Flash",
+  "extra": "mimo_v2_flash/original_extra",
+  "requirements": [
+   "transformers==4.57.6"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_mimo_v2_flash.py`, `modeling_mimo_v2_flash.py`) that `trust_remote_code=True` loads. The remote code runs with transformers 4.57.6, which is installed in `/opt/original/venv`: run it there. Its eager attention path has a bug (the attention module passes `position_ids` to its own `eager_attention_forward`, which doesn't take it; upstream ran it with flash attention), and SDPA would silently drop its attention sinks: build it on CPU with `/app/original/cpu_support/run_original.py` (`build(model_dir, config_overrides)`), which wraps that function to drop the argument and changes nothing else"
+ },
+ "checkpoint": {
+  "model_type": "mimo_v2_flash",
+  "architectures": [
+   "MiMoV2FlashForCausalLM"
+  ],
+  "classes": [
+   "MiMoV2FlashConfig",
+   "MiMoV2FlashForCausalLM",
+   "MiMoV2FlashModel",
+   "MiMoV2FlashPreTrainedModel"
+  ],
+  "param_total": 309785318400,
+  "impl_total": 308778768832
+ },
+ "tiny_config": {
+  "architectures": [
+   "MiMoV2FlashForCausalLM"
+  ],
+  "model_type": "mimo_v2_flash",
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "attention_value_scale": 0.707,
+  "hidden_act": "silu",
+  "hidden_size": 64,
+  "initializer_range": 0.02,
+  "intermediate_size": 128,
+  "max_position_embeddings": 4096,
+  "num_attention_heads": 4,
+  "head_dim": 24,
+  "num_hidden_layers": 6,
+  "num_key_value_heads": 2,
+  "layernorm_epsilon": 1e-05,
+  "rope_theta": 5000000,
+  "tie_word_embeddings": false,
+  "use_cache": true,
+  "vocab_size": 512,
+  "partial_rotary_factor": 0.334,
+  "sliding_window": 32,
+  "swa_rope_theta": 10000,
+  "v_head_dim": 16,
+  "hybrid_layer_pattern": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "add_swa_attention_sink_bias": true,
+  "add_full_attention_sink_bias": false,
+  "sliding_window_size": 32,
+  "attention_chunk_size": 32,
+  "moe_layer_freq": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "moe_intermediate_size": 32,
+  "n_routed_experts": 8,
+  "n_shared_experts": null,
+  "num_experts_per_tok": 2,
+  "norm_topk_prob": true,
+  "scoring_func": "sigmoid",
+  "n_group": 1,
+  "topk_group": 1,
+  "topk_method": "noaux_tc",
+  "routed_scaling_factor": null,
+  "swa_num_attention_heads": 4,
+  "swa_num_key_value_heads": 4,
+  "swa_head_dim": 24,
+  "swa_v_head_dim": 16
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "modeling_structure": "python utils/check_modeling_structure.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:casinca/tiny-mimo-v2-flash)",
+  "(?i:hf\\-internal\\-testing/tiny\\-mimo\\-v2\\-flash)"
+ ]
+}

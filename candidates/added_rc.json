@@ -1,0 +1,7059 @@
+[
+ {
+  "model": "lara_mini",
+  "sha": "a2a53c3be2828dfb0c4f89648a406e58d31d1230",
+  "date": "2026-11-17",
+  "pr": "50819",
+  "title": "Add Lara Mini (#50819)",
+  "checkpoints": [
+   "translated/Lara-4-Mini-Base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "translated/Lara-4-Mini-Base",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "hy_v4_vl",
+  "sha": "f33d91e9f252010b5456300d9876f80b6da7a68e",
+  "date": "2026-11-17",
+  "pr": "50877",
+  "title": "fixing bugs (#50877)",
+  "checkpoints": [
+   "tencent/Hy4"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tencent/Hy4",
+    "n_commits": 1,
+    "first": "2026-11-20",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "apertus1p5",
+  "sha": "65c782bca338234ea3aff31d3084277b9604969f",
+  "date": "2026-11-17",
+  "pr": "47662",
+  "title": "Apertus 1.5: add model (#47662)",
+  "checkpoints": [
+   "swiss-ai/Apertus-v1.5-8B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "swiss-ai/Apertus-v1.5-8B",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "wavtokenizer",
+  "sha": "65c782bca338234ea3aff31d3084277b9604969f",
+  "date": "2026-11-17",
+  "pr": "47662",
+  "title": "Apertus 1.5: add model (#47662)",
+  "checkpoints": [
+   "swiss-ai/wavtokenizer-large-unify-40token",
+   "HKUSTAudio/wavtokenizer"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "swiss-ai/wavtokenizer-large-unify-40token",
+    "n_commits": 3,
+    "first": "2026-07-19",
+    "existed_before": true,
+    "rev": "d03c4f615bf25a31fc7f75d4edecd63d8dfac15c",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "HKUSTAudio/wavtokenizer",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "omniasr",
+  "sha": "ca4fcd5f3beebe05032f033082191fb7b557a968",
+  "date": "2026-11-16",
+  "pr": "43265",
+  "title": "Adding Omnilingual ASR models (#43265)",
+  "checkpoints": [
+   "hf-audio/omniasr-ctc-300m-v2",
+   "hf-audio/omniasr-llm-300m-v2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "hf-audio/omniasr-ctc-300m-v2",
+    "n_commits": 2,
+    "first": "2026-11-13",
+    "existed_before": true,
+    "rev": "fb9c4942543c9f3dbfa09df7d448618dd47cd1b5",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "hf-audio/omniasr-llm-300m-v2",
+    "n_commits": 2,
+    "first": "2026-11-13",
+    "existed_before": true,
+    "rev": "5f8ae505a4872fdea051017b8d15ba35adefe353",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "omniasr_ctc",
+  "sha": "ca4fcd5f3beebe05032f033082191fb7b557a968",
+  "date": "2026-11-16",
+  "pr": "43265",
+  "title": "Adding Omnilingual ASR models (#43265)",
+  "checkpoints": [
+   "hf-audio/omniasr-ctc-300m-v2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "hf-audio/omniasr-ctc-300m-v2",
+    "n_commits": 2,
+    "first": "2026-11-13",
+    "existed_before": true,
+    "rev": "fb9c4942543c9f3dbfa09df7d448618dd47cd1b5",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "inkling2",
+  "sha": "109a7d19bf667168837f32929e00b791e195d14d",
+  "date": "2026-11-12",
+  "pr": "50682",
+  "title": "Add inkling2 (#50682)",
+  "checkpoints": [
+   "thinkingmachines/Inkling-2-Small-MXFP8"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "thinkingmachines/Inkling-2-Small-MXFP8",
+    "n_commits": 13,
+    "first": "2026-11-12",
+    "existed_before": true,
+    "rev": "3febc62259ee92ea36e2fb6e8303371c4eb3922c",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "granite_docling",
+  "sha": "46b887d9705c6107cec7ed3335cd63cf93f33a23",
+  "date": "2026-11-12",
+  "pr": "49012",
+  "title": "Granite for Docling (#49012)",
+  "checkpoints": [
+   "ibm-granite/granite-for-docling-500m"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-for-docling-500m",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "dots3_note",
+  "sha": "b0e6e7fd5264e6518d7ad500ef03b24d7247da27",
+  "date": "2026-11-12",
+  "pr": "47844",
+  "title": "Add dots3-note Preview model support (#47844)",
+  "checkpoints": [
+   "dots-studio/dots3-note-prev"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "dots-studio/dots3-note-prev",
+    "n_commits": 2,
+    "first": "2026-08-14",
+    "existed_before": true,
+    "rev": "1e1e7b0cd37a3a48a6c8d7fa55d5f9d14377006b",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "iquestcoder",
+  "sha": "bb98e254894ee7d179714cecedf231accbc08057",
+  "date": "2026-11-12",
+  "pr": "50579",
+  "title": "Add IQuestCoder (#50579)",
+  "checkpoints": [
+   "IQuestLab/IQuest-Coder-V1-40B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "IQuestLab/IQuest-Coder-V1-40B-Instruct",
+    "n_commits": 18,
+    "first": "2025-12-30",
+    "existed_before": true,
+    "rev": "265a7cba7dc0a9cec7a9e8f3f1f7dc873acee206",
+    "py": [
+     "__init__.py",
+     "configuration_iquestcoder.py",
+     "modeling_iquestcoder.py",
+     "tokenization_iquestcoder.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_iquestcoder.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "internlm3",
+  "sha": "1c76d04bd779c2724193c275c4150ef2c077670b",
+  "date": "2026-11-12",
+  "pr": "50578",
+  "title": "Add InternLM3 (#50578)",
+  "checkpoints": [
+   "internlm/internlm3-8b-instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "internlm/internlm3-8b-instruct",
+    "n_commits": 17,
+    "first": "2025-01-13",
+    "existed_before": true,
+    "rev": "28c99415adaf61767bd1c619f4f99f308fdfd223",
+    "py": [
+     "configuration_internlm3.py",
+     "modeling_internlm3.py",
+     "tokenization_internlm3.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_internlm3.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "lfm3_vl",
+  "sha": "f1787be5be18c9d0e457f258eefd096b8da5a146",
+  "date": "2026-11-10",
+  "pr": "50392",
+  "title": "[Model] LFM3 Family: LFM3-VL (#50392)",
+  "checkpoints": [
+   "LiquidAI/LFM3-VL-2B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LiquidAI/LFM3-VL-2B",
+    "n_commits": 10,
+    "first": "2026-10-27",
+    "existed_before": true,
+    "rev": "23387beda43c60310348e83e25f78f33c3140d3a",
+    "py": [
+     "configuration_lfm3.py",
+     "configuration_lfm3_vl.py",
+     "image_processing_lfm3_vl.py",
+     "lfm3_conv.py",
+     "modeling_lfm3.py",
+     "modeling_lfm3_vl.py",
+     "processing_lfm3_vl.py",
+     "video_processing_lfm3_vl.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_lfm3.py",
+     "modeling_lfm3_vl.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "jev",
+  "sha": "31d7392997c13162c58f2e3c6555b5e060d6f60b",
+  "date": "2026-11-09",
+  "pr": "50054",
+  "title": "Add Jev + decision core (#50054)",
+  "checkpoints": [
+   "autotrust/JEV-9B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "autotrust/JEV-9B",
+    "n_commits": 12,
+    "first": "2026-09-26",
+    "existed_before": true,
+    "rev": "7ac669b8fb476ba926491e3d1c39f9330d68dbed",
+    "py": [
+     "vl/demos/computer_use.py",
+     "vl/demos/robot_arm.py",
+     "vl/serve_decide.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "lfm3",
+  "sha": "7d6cae0807abded46f6e911855f1b14d42d9dd6c",
+  "date": "2026-11-05",
+  "pr": "50322",
+  "title": "[Model] LFM3 Family: LFM3-Text (#50322)",
+  "checkpoints": [
+   "LiquidAI/LFM3-1.7B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LiquidAI/LFM3-1.7B",
+    "n_commits": 7,
+    "first": "2026-10-27",
+    "existed_before": true,
+    "rev": "0dc4268b561499c648c7ba7c9466bf3d8d01517a",
+    "py": [
+     "configuration_lfm3.py",
+     "lfm3_conv.py",
+     "modeling_lfm3.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_lfm3.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "mistral_large4",
+  "sha": "b5e1cb8b015b6e17162a3efb9fc43dc6bf454612",
+  "date": "2026-10-29",
+  "pr": "50121",
+  "title": "Add Mistral Large 4 (#50121)",
+  "checkpoints": [
+   "mistralai/Mistral-Large-4-1T-A52B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "mistralai/Mistral-Large-4-1T-A52B",
+    "n_commits": 5,
+    "first": "2026-10-29",
+    "existed_before": true,
+    "rev": "f12dabdc0c1e99e7f7924461a6f308859b05af4d",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "nemotron3_5_transcribe",
+  "sha": "1b754e9a4636191852a1618fc588ad5c863ab4d5",
+  "date": "2026-10-28",
+  "pr": "50084",
+  "title": "Add Nemotron 3.5 Transcribe (#50084)",
+  "checkpoints": [
+   "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "n_commits": 13,
+    "first": "2026-10-27",
+    "existed_before": true,
+    "rev": "9d8cd6b79bfdd427b6558a5fdbf76fcaf8c75341",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "minicpm_ocr",
+  "sha": "77cfe2724ec16c67778693c0da0f3425aa0afd1d",
+  "date": "2026-10-26",
+  "pr": "49920",
+  "title": "Feat test (#49920)",
+  "checkpoints": [
+   "openbmb/MiniCPM-OCR-1.0"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "openbmb/MiniCPM-OCR-1.0",
+    "n_commits": 44,
+    "first": "2026-10-21",
+    "existed_before": true,
+    "rev": "595b163b0f16b72c1cc9a86df149d08e187a25e9",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "ultravbert",
+  "sha": "8563d78ede57d27000662bf444d99c9c5ad878a8",
+  "date": "2026-10-21",
+  "pr": "49685",
+  "title": "Add UltraVBERT (#49685)",
+  "checkpoints": [
+   "athrael-soju/UltraVBERT"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "athrael-soju/UltraVBERT",
+    "n_commits": 5,
+    "first": "2026-10-19",
+    "existed_before": true,
+    "rev": "a7b86381b7e8fe46ccbfeebb05b8c732f7c5065a",
+    "py": [
+     "configuration_ultravbert.py",
+     "image_processing_ultravbert.py",
+     "modeling_ultravbert.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_ultravbert.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "flint",
+  "sha": "0ea108daf169dd66a1800e48a56d2251d4ff76bd",
+  "date": "2026-10-21",
+  "pr": "49824",
+  "title": "Add Flint model support. (#49824)",
+  "checkpoints": [
+   "RecursiveSI/flint"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "RecursiveSI/flint",
+    "n_commits": 1,
+    "first": "2026-10-21",
+    "existed_before": true,
+    "rev": "2a247be0c0aec895ccb0ac7ca92229ec6df37288",
+    "py": [
+     "sglang/example_client.py",
+     "sglang/example_tools.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "gradium_phonon_tts",
+  "sha": "c5c92c8b8a8b7e532936afa466b0ccb7a1637048",
+  "date": "2026-10-20",
+  "pr": "49791",
+  "title": "Add GradiumPhononTTS (#49791)",
+  "checkpoints": [
+   "gradium/phonon-31m-en"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "gradium/phonon-31m-en",
+    "n_commits": 18,
+    "first": "2026-10-19",
+    "existed_before": true,
+    "rev": "52433c46975bfa13144c56204c9f4ee1c5b148aa",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pocket_tts",
+  "sha": "36e30f0bc587e68e7521e8779db44bddcb7ad92c",
+  "date": "2026-10-20",
+  "pr": "49589",
+  "title": "add PocketTTS (#49589)",
+  "checkpoints": [
+   "eustlb/pocket-tts"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "eustlb/pocket-tts",
+    "n_commits": 6,
+    "first": "2026-10-14",
+    "existed_before": true,
+    "rev": "5eba794f79851f8743f2dcc6a1c4c198257f99c4",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pocket_tts_audio_tokenizer",
+  "sha": "416fedf9d405e783f69b48aaacf7e221fa78bc83",
+  "date": "2026-10-20",
+  "pr": "49588",
+  "title": "add PocketTTSAudioTokenizer (#49588)",
+  "checkpoints": [
+   "eustlb/pocket-tts-audio-tokenizer"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "eustlb/pocket-tts-audio-tokenizer",
+    "n_commits": 4,
+    "first": "2026-10-14",
+    "existed_before": true,
+    "rev": "cb8ae9c090fd05162f86d9d9b1cd1c359a2b240f",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "beam",
+  "sha": "966f59c897c15db8a5e14882d086beba8d6d0b9f",
+  "date": "2026-10-16",
+  "pr": "49664",
+  "title": "Fix small bug in auto mappings (#49664)",
+  "checkpoints": [
+   "reflection/Beam-1.0-501B-A23B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "reflection/Beam-1.0-501B-A23B",
+    "n_commits": 7,
+    "first": "2026-10-16",
+    "existed_before": true,
+    "rev": "78f8f654d40a40919b8e9954b40dd879ecb9a692",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "muse_spark",
+  "sha": "487dcfa6ab1c294ce2695005108fdf19a63363eb",
+  "date": "2026-10-15",
+  "pr": "49644",
+  "title": "Add Muse Spark Open (#49644)",
+  "checkpoints": [
+   "meta-models/Muse-Spark-Open-816B-A42B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "meta-models/Muse-Spark-Open-816B-A42B",
+    "n_commits": 3,
+    "first": "2026-10-15",
+    "existed_before": true,
+    "rev": "0fb02478b02565b2ce7fc57e6051c91172774ac9",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "moss_transcribe_diarize",
+  "sha": "9d59c2c504f5630b73faf6a86637d93991a60219",
+  "date": "2026-10-15",
+  "pr": "48386",
+  "title": "Add MOSS-Transcribe-Diarize model (#48386)",
+  "checkpoints": [
+   "hf-audio/MOSS-Transcribe-Diarize-HF"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "hf-audio/MOSS-Transcribe-Diarize-HF",
+    "n_commits": 5,
+    "first": "2026-10-14",
+    "existed_before": true,
+    "rev": "897f7e92f01e8f241a2351eab8e4163ded1e3af4",
+    "py": [],
+    "auto_map": true,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "ultrabert",
+  "sha": "4c6f255948c843bb443807157c79acb94b079d1f",
+  "date": "2026-10-15",
+  "pr": "49596",
+  "title": "Integrate the UltraBERT architecture (#49596)",
+  "checkpoints": [
+   "dmis-lab/UltraBERT-150M"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "dmis-lab/UltraBERT-150M",
+    "n_commits": 22,
+    "first": "2026-10-10",
+    "existed_before": true,
+    "rev": "6563895568657abedabf6478435a250080c00440",
+    "py": [
+     "configuration_ultrabert.py",
+     "modeling_ultrabert.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_ultrabert.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "unlimited_ocr",
+  "sha": "5789b6dd370691c0478be32ee6c26cd0da4d666b",
+  "date": "2026-10-15",
+  "pr": "46836",
+  "title": "Add Unlimited OCR (#46836)",
+  "checkpoints": [
+   "baidu/Unlimited-OCR"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "baidu/Unlimited-OCR",
+    "n_commits": 13,
+    "first": "2026-06-22",
+    "existed_before": true,
+    "rev": "8249d20b2822a7d8a4c22c8d8c9069b5ac36bda3",
+    "py": [
+     "configuration_deepseek_v2.py",
+     "conversation.py",
+     "deepencoder.py",
+     "modeling_deepseekv2.py",
+     "modeling_unlimitedocr.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_deepseekv2.py",
+     "modeling_unlimitedocr.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "bailing_hybrid",
+  "sha": "d70b233f4535c90e057a2d1c0d5e71f130d6530a",
+  "date": "2026-10-14",
+  "pr": "49446",
+  "title": "[Model] Add native Ling 3.0 Flash support (#49446)",
+  "checkpoints": [
+   "inclusionAI/Ling-3.0-Flash"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "inclusionAI/Ling-3.0-Flash",
+    "n_commits": 31,
+    "first": "2026-08-02",
+    "existed_before": true,
+    "rev": "fcc60a52b34c69c6271d0ac8a8cb0815020b6a43",
+    "py": [
+     "configuration_bailing_moe_v3.py",
+     "modeling_bailing_moe_v3.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_bailing_moe_v3.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "kolibri1",
+  "sha": "6fb6859aaeac558b949feacfbe9c47b09ce80ad2",
+  "date": "2026-10-13",
+  "pr": "49463",
+  "title": "Add Kolibri 1 (#49463)",
+  "checkpoints": [
+   "Aleph-Alpha/Kolibri-1"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Aleph-Alpha/Kolibri-1",
+    "n_commits": 11,
+    "first": "2026-10-03",
+    "existed_before": true,
+    "rev": "258cae8ffffc8c12db670bdbc6ac01bcf8826c87",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "molmo2",
+  "sha": "f27b9b1456273cbe7c3abe9fb4830e425d4b2119",
+  "date": "2026-10-09",
+  "pr": "43451",
+  "title": "Add Molmo2 (#43451)",
+  "checkpoints": [
+   "allenai/Molmo2-8B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "allenai/Molmo2-8B",
+    "n_commits": 20,
+    "first": "2025-12-14",
+    "existed_before": true,
+    "rev": "e28fa28597e5ec5e0cca2201dd8ab33d48bc4a1b",
+    "py": [
+     "configuration_molmo2.py",
+     "image_processing_molmo2.py",
+     "modeling_molmo2.py",
+     "processing_molmo2.py",
+     "video_processing_molmo2.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_molmo2.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "pp_doclayout_v4",
+  "sha": "e233d3f7d2d02541ae50a30b7d9a304741b3a43c",
+  "date": "2026-10-08",
+  "pr": "48387",
+  "title": "[Model] Add PP-DocLayoutV4 Model Support (#48387)",
+  "checkpoints": [
+   "PaddlePaddle/PP-DocLayoutV4_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-DocLayoutV4_safetensors",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "embedding_gemma2",
+  "sha": "92cd495f2720c064bc78eb2d93e28704c5bce51f",
+  "date": "2026-10-06",
+  "pr": "49364",
+  "title": "Smthn smthn (#49364)",
+  "checkpoints": [
+   "google/embeddinggemma-2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/embeddinggemma-2",
+    "n_commits": 4,
+    "first": "2026-10-06",
+    "existed_before": true,
+    "rev": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "gte",
+  "sha": "57296d1c69d793f7efcaee7b9bd12f401c0f3a38",
+  "date": "2026-09-30",
+  "pr": "48416",
+  "title": "model: Add GTE to Transformers (#48416)",
+  "checkpoints": [
+   "alibaba-nlp-community/gte-multilingual-base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "alibaba-nlp-community/gte-multilingual-base",
+    "n_commits": 2,
+    "first": "2026-09-28",
+    "existed_before": true,
+    "rev": "fdaec56c6a50d6ebcf691f616ee83a166346b76c",
+    "py": [
+     "scripts/gte_embedding.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "nemotron_h_omni",
+  "sha": "4b28d51d0d5f17ec20c23a187d0475a8e68810c8",
+  "date": "2026-09-24",
+  "pr": "46509",
+  "title": "Add support for Nemotron Omni (#46509)",
+  "checkpoints": [
+   "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+    "n_commits": 30,
+    "first": "2026-04-20",
+    "existed_before": true,
+    "rev": "e5e9932441de940c9a62185c870ea5bcd4cd24e2",
+    "py": [
+     "__init__.py",
+     "audio_model.py",
+     "configuration.py",
+     "configuration_nemotron_h.py",
+     "configuration_radio.py",
+     "evs.py",
+     "image_processing.py",
+     "modeling.py",
+     "modeling_nemotron_h.py",
+     "processing.py",
+     "processing_utils.py",
+     "video_io.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling.py",
+     "modeling_nemotron_h.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "nemotron3_diarization",
+  "sha": "8f080cb5aa480f794283c6e8618f917cc9a6506d",
+  "date": "2026-09-23",
+  "pr": "49056",
+  "title": "Add Nemotron3Diarization (#49056)",
+  "checkpoints": [
+   "nvidia/Nemotron-3-Diarization"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/Nemotron-3-Diarization",
+    "n_commits": 38,
+    "first": "2026-09-01",
+    "existed_before": true,
+    "rev": "a435e9867d79e789e90053f9b6d6834053af564a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "minicpmv4_7",
+  "sha": "c210bb39664fbd432d9753bd43393bd53c62f7fe",
+  "date": "2026-09-21",
+  "pr": "48979",
+  "title": "Fix more stuff (#48979)",
+  "checkpoints": [
+   "openbmb/MiniCPM-V-4.7-1B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "openbmb/MiniCPM-V-4.7-1B",
+    "n_commits": 30,
+    "first": "2026-10-06",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "hyperclovax_vision_v2",
+  "sha": "a6cf156d40157f7d8c46cad2158a867670c03c56",
+  "date": "2026-09-11",
+  "pr": "44314",
+  "title": "add HyperClovaX Vision (#44314)",
+  "checkpoints": [
+   "naver-hyperclovax/HyperCLOVAX-SEED-Think-32B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "naver-hyperclovax/HyperCLOVAX-SEED-Think-32B",
+    "n_commits": 11,
+    "first": "2025-12-28",
+    "existed_before": true,
+    "rev": "3c2b6338613c4e5ede30788d868363125a262934",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "fun_asr_nano",
+  "sha": "fc501343edfccdc840eb8594a6cafa8185c2de53",
+  "date": "2026-09-09",
+  "pr": "46180",
+  "title": "Add Fun-ASR-Nano model (#46180)",
+  "checkpoints": [
+   "FunAudioLLM/Fun-ASR-Nano-2512-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "FunAudioLLM/Fun-ASR-Nano-2512-hf",
+    "n_commits": 25,
+    "first": "2026-05-24",
+    "existed_before": true,
+    "rev": "a849aa403b361fa68e2b284e7b2f19b507ce7637",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "hy_v4",
+  "sha": "8914bc81a5b0be236ca3bbe239167869bcb8bf3c",
+  "date": "2026-09-07",
+  "pr": "48473",
+  "title": "Add h4 (#48473)",
+  "checkpoints": [
+   "tencent/Hy4-preview"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tencent/Hy4-preview",
+    "n_commits": 17,
+    "first": "2026-08-27",
+    "existed_before": true,
+    "rev": "705d81ee51566a186d645b74c974d642ef2828fe",
+    "py": [
+     "finetune/deepspeed_support/train.py",
+     "finetune/llama_factory_support/hy_v4_patches.py",
+     "finetune/llama_factory_support/hy_v4_template.py",
+     "finetune/llama_factory_support/train_hy_v4.py",
+     "finetune/ms_swift_support/hy_v4_swift_patches.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "kimi_linear",
+  "sha": "c93057d4835cd31752bb56f59989dd27696eb45b",
+  "date": "2026-09-05",
+  "pr": "48250",
+  "title": "Kimi linear (#48250)",
+  "checkpoints": [
+   "moonshotai/Kimi-Linear-48B-A3B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+    "n_commits": 17,
+    "first": "2025-10-30",
+    "existed_before": true,
+    "rev": "e1df551a447157d4658b573f9a695d57658590e9",
+    "py": [
+     "configuration_kimi.py",
+     "modeling_kimi.py",
+     "tokenization_kimi.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_kimi.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "neucodec",
+  "sha": "9c8478e3a393164b510d4f4c300f6053473e925a",
+  "date": "2026-09-02",
+  "pr": "47143",
+  "title": "Add support for NeuCodec (#47143)",
+  "checkpoints": [
+   "neuphonic/neucodec",
+   "HKUSTAudio/neucodec"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "neuphonic/neucodec",
+    "error": "GatedRepoError"
+   },
+   {
+    "repo": "HKUSTAudio/neucodec",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "canary",
+  "sha": "0cc72b4bb99a0907660471435c996986b6f1c678",
+  "date": "2026-09-01",
+  "pr": "46825",
+  "title": "model: Add NVIDIA Canary-1B-v2 to Transformers (#46825)",
+  "checkpoints": [
+   "nvidia/canary-1b-v2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/canary-1b-v2",
+    "n_commits": 22,
+    "first": "2025-08-04",
+    "existed_before": true,
+    "rev": "d455706339a6b32e1aa40f82c713a482a0c938e2",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "neomme",
+  "sha": "e2b35502af756b9ad0f50ff667ffcccfac2d6293",
+  "date": "2026-08-31",
+  "pr": "47992",
+  "title": "Add NeoMME and NeoMME-Retriever (#47992)",
+  "checkpoints": [
+   "Hcompany/NeoMME-260M"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Hcompany/NeoMME-260M",
+    "n_commits": 3,
+    "first": "2026-08-30",
+    "existed_before": true,
+    "rev": "2db332d2557fb02db7799f9a00d39b8a11bb29c3",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "vibevoice",
+  "sha": "640a08a597034221ca1c4fc0c129cf0118179225",
+  "date": "2026-08-27",
+  "pr": "40546",
+  "title": "Implement VibeVoice  (#40546)",
+  "checkpoints": [
+   "vibevoice/VibeVoice-1.5B-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "vibevoice/VibeVoice-1.5B-hf",
+    "n_commits": 7,
+    "first": "2026-08-27",
+    "existed_before": true,
+    "rev": "edc39f80f5cae656da37baf8faa8f5502bf7081f",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "glm5_next",
+  "sha": "eb4d9e2a64a013bec12289288b85d0b1210ba0aa",
+  "date": "2026-08-26",
+  "pr": "48342",
+  "title": "[Glm 5.3 Flash] GLM 5.3 Flash Support (#48342)",
+  "checkpoints": [
+   "zai-org/GLM-5.3-Flash"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-5.3-Flash",
+    "n_commits": 18,
+    "first": "2026-08-25",
+    "existed_before": true,
+    "rev": "3f1971b7b5f7a528c9c4ef6212c8785298a8c24a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "qwen4_exp",
+  "sha": "fc5c5bde8e656dad91cbf34e61940d984b1c7b91",
+  "date": "2026-08-26",
+  "pr": "48337",
+  "title": "Add Qwen4Exp model (#48337)",
+  "checkpoints": [
+   "Qwen/Qwen4-Exp"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen4-Exp",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "granite_speech5",
+  "sha": "da7234ac435f6d7c75d8b88d1ac32f53fb1f19a6",
+  "date": "2026-08-25",
+  "pr": "48288",
+  "title": "gs (#48288)",
+  "checkpoints": [
+   "ibm-granite/granite-speech-5.0-470m-turboctc"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-speech-5.0-470m-turboctc",
+    "n_commits": 37,
+    "first": "2026-08-04",
+    "existed_before": true,
+    "rev": "a74432b93fd93ae0a5cafce1676dbb25ba89ee6d",
+    "py": [
+     "configuration_ctc_conformer.py",
+     "granite_encoder.py",
+     "modeling_ctc_conformer.py",
+     "processing_ctc_conformer.py"
+    ],
+    "auto_map": false,
+    "modeling_py": [
+     "modeling_ctc_conformer.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "esmc",
+  "sha": "c8df3fc99546229bf4c7ab7d188973af1a64fc2e",
+  "date": "2026-08-20",
+  "pr": "46419",
+  "title": "Port ESMC and ESMFold2 to Transformers (#46419)",
+  "checkpoints": [
+   "biohub/ESMC-6B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "biohub/ESMC-6B",
+    "n_commits": 33,
+    "first": "2026-05-19",
+    "existed_before": true,
+    "rev": "45b0fa5d7fb06faefbd5e3b89bdcef35d564e79a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "esmfold2",
+  "sha": "c8df3fc99546229bf4c7ab7d188973af1a64fc2e",
+  "date": "2026-08-20",
+  "pr": "46419",
+  "title": "Port ESMC and ESMFold2 to Transformers (#46419)",
+  "checkpoints": [
+   "biohub/ESMFold2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "biohub/ESMFold2",
+    "n_commits": 35,
+    "first": "2026-05-13",
+    "existed_before": true,
+    "rev": "8fc3ff471022fdce52c77030685eb775de0c00a3",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "step3p7",
+  "sha": "c49429ed1f8b89749de77c0ec930ef19685c9ae5",
+  "date": "2026-08-16",
+  "pr": "46658",
+  "title": "[new model] step 3.7 (#46658)",
+  "checkpoints": [
+   "stepfun-ai/Step-3.7-Flash"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "stepfun-ai/Step-3.7-Flash",
+    "n_commits": 23,
+    "first": "2026-05-23",
+    "existed_before": true,
+    "rev": "5f6244077ac62e04eec3f320501ff8c2b293373a",
+    "py": [
+     "configuration_step3p7.py",
+     "modeling_step3p7.py",
+     "processing_step3.py",
+     "vision_encoder.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_step3p7.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "cohere_compass",
+  "sha": "f93eb6dbec8c2f5563f6d69bd998771929e8263f",
+  "date": "2026-08-10",
+  "pr": "47878",
+  "title": "Add CohereCompass modeling (#47878)",
+  "checkpoints": [
+   "CohereLabs/North-Micro-Vision-Instruct",
+   "production/uploads"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "CohereLabs/North-Micro-Vision-Instruct",
+    "n_commits": 18,
+    "first": "2026-08-10",
+    "existed_before": true,
+    "rev": "c1d110c6a6346932ea04da287663d45e28dfc972",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "production/uploads",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "muse_glimmer",
+  "sha": "fe95f5423d65951cf63055d519dd7fa5ae12eb8d",
+  "date": "2026-08-10",
+  "pr": "47867",
+  "title": "Add MuseGlimmer (#47867)",
+  "checkpoints": [
+   "meta-models/Muse-Glimmer-30B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "meta-models/Muse-Glimmer-30B",
+    "n_commits": 17,
+    "first": "2026-08-09",
+    "existed_before": true,
+    "rev": "90625aaf7c8d5338df3779e3f2ef1b8c9e669252",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "muse_glimmer_assistant",
+  "sha": "fe95f5423d65951cf63055d519dd7fa5ae12eb8d",
+  "date": "2026-08-10",
+  "pr": "47867",
+  "title": "Add MuseGlimmer (#47867)",
+  "checkpoints": [
+   "meta-models/Muse-Glimmer-30B-assistant"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "meta-models/Muse-Glimmer-30B-assistant",
+    "n_commits": 6,
+    "first": "2026-08-09",
+    "existed_before": true,
+    "rev": "2c86316d689027b91123638739743fef1d425233",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "granite_swa",
+  "sha": "d24918c442dc4f91922647d71e3086a8b851e7ec",
+  "date": "2026-07-29",
+  "pr": "47179",
+  "title": "Add Granite-swa and Granitemoe-swa model support (#47179)",
+  "checkpoints": [
+   "ibm-granite/granite-swash-2b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-swash-2b",
+    "n_commits": 10,
+    "first": "2026-07-01",
+    "existed_before": true,
+    "rev": "af1e3227100b61088eead48389ab5409b5d0e39c",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "granitemoe_swa",
+  "sha": "d24918c442dc4f91922647d71e3086a8b851e7ec",
+  "date": "2026-07-29",
+  "pr": "47179",
+  "title": "Add Granite-swa and Granitemoe-swa model support (#47179)",
+  "checkpoints": [
+   "ibm-granite/granite-swash-3b-a600m"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-swash-3b-a600m",
+    "n_commits": 13,
+    "first": "2026-07-01",
+    "existed_before": true,
+    "rev": "568a94fcfeff42a8cab9ee2ffea89fde12071282",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "axk2",
+  "sha": "b6d5084fb4a5dd11e44005a5fa009e7943271090",
+  "date": "2026-07-25",
+  "pr": "47528",
+  "title": "Add AXK2 from SKT (#47528)",
+  "checkpoints": [
+   "skt/A.X-K2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "skt/A.X-K2",
+    "n_commits": 18,
+    "first": "2026-07-28",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "axk1",
+  "sha": "c27860a266e8443d85dbe34e511cdeaf76818e57",
+  "date": "2026-07-23",
+  "pr": "46867",
+  "title": "add_axk1 (#46867)",
+  "checkpoints": [
+   "skt/A.X-K1"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "skt/A.X-K1",
+    "n_commits": 301,
+    "first": "2025-12-29",
+    "existed_before": true,
+    "rev": "5c7dc16b216561cd4df4eec577d71f873b6314d5",
+    "py": [
+     "configuration_axk1.py",
+     "modeling_axk1.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_axk1.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "cosmos3_edge",
+  "sha": "150eb7c9ed4091294c829fa0e9466b090cb0f87f",
+  "date": "2026-07-16",
+  "pr": "47181",
+  "title": "Add Cosmos3 Edge model support (#47181)",
+  "checkpoints": [
+   "nvidia/Cosmos3-Edge"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/Cosmos3-Edge",
+    "n_commits": 15,
+    "first": "2026-07-20",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "inkling",
+  "sha": "c375c5e8666aee864528aa52e8287b3ba82232bb",
+  "date": "2026-07-15",
+  "pr": "47347",
+  "title": "Add Inkling model (#47347)",
+  "checkpoints": [
+   "thinkingmachines/Inkling"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "thinkingmachines/Inkling",
+    "n_commits": 13,
+    "first": "2026-07-15",
+    "existed_before": true,
+    "rev": "e4aa5ee880fbb0d2c1a93b1e4a39f2d4b97eb28a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "tipsv2",
+  "sha": "7480e9676a20638803348fc2dcb3abcd5fdc7b65",
+  "date": "2026-07-07",
+  "pr": "46347",
+  "title": "Add TIPSv2 (#46347)",
+  "checkpoints": [
+   "google/tipsv2-b14"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/tipsv2-b14",
+    "n_commits": 27,
+    "first": "2026-04-09",
+    "existed_before": true,
+    "rev": "7bc23ebdd45c84bd4e224f5dc747010f45765c90",
+    "py": [
+     "configuration_tips.py",
+     "image_encoder.py",
+     "modeling_tips.py",
+     "text_encoder.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_tips.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "tipsv2_dpt",
+  "sha": "7480e9676a20638803348fc2dcb3abcd5fdc7b65",
+  "date": "2026-07-07",
+  "pr": "46347",
+  "title": "Add TIPSv2 (#46347)",
+  "checkpoints": [
+   "google/tipsv2-b14-dpt"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/tipsv2-b14-dpt",
+    "n_commits": 21,
+    "first": "2026-04-09",
+    "existed_before": true,
+    "rev": "7ab11ac91aabce98afdc8d66a1ef51b1c5aa3c4d",
+    "py": [
+     "configuration_dpt.py",
+     "dpt_head.py",
+     "modeling_dpt.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_dpt.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "kimi_k25",
+  "sha": "09835700ac3db4a08762a0a6f6960c346ebf7365",
+  "date": "2026-07-03",
+  "pr": "45630",
+  "title": "Add new model: Kimi2-6 (#45630)",
+  "checkpoints": [
+   "moonshotai/Kimi-K2.6"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "moonshotai/Kimi-K2.6",
+    "n_commits": 15,
+    "first": "2026-04-14",
+    "existed_before": true,
+    "rev": "7eb5002f6aadc958aed6a9177b7ed26bb94011bb",
+    "py": [
+     "configuration_deepseek.py",
+     "configuration_kimi_k25.py",
+     "kimi_k25_processor.py",
+     "kimi_k25_vision_processing.py",
+     "media_utils.py",
+     "modeling_deepseek.py",
+     "modeling_kimi_k25.py",
+     "tokenization_kimi.py",
+     "tool_declaration_ts.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_deepseek.py",
+     "modeling_kimi_k25.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "hunyuan_vl",
+  "sha": "5d063058dc2ddae5e31e4fab1985701d5cf50133",
+  "date": "2026-07-03",
+  "pr": "46417",
+  "title": "Add HunYuan VL model (#46417)",
+  "checkpoints": [
+   "tencent/HunyuanOCR"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tencent/HunyuanOCR",
+    "n_commits": 65,
+    "first": "2025-11-18",
+    "existed_before": true,
+    "rev": "f6af82ee007fe6091b29fb3bb287b491ead41c82",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "mimo_v2_flash",
+  "sha": "9f909e0f7027285d83bb6addc88155f1b80244ab",
+  "date": "2026-07-01",
+  "pr": "45144",
+  "title": "Add Xiaomi MiMo-V2 (#45144)",
+  "checkpoints": [
+   "XiaomiMiMo/MiMo-V2-Flash"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "XiaomiMiMo/MiMo-V2-Flash",
+    "n_commits": 15,
+    "first": "2025-12-16",
+    "existed_before": true,
+    "rev": "a1a537e9331fc85a7b57b3ad327f43c43e22d7e7",
+    "py": [
+     "configuration_mimo_v2_flash.py",
+     "modeling_mimo_v2_flash.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_mimo_v2_flash.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "zaya",
+  "sha": "a0ddc63d779cfaae84caad7eb6b0908cb2bc72fe",
+  "date": "2026-07-01",
+  "pr": "45862",
+  "title": "[new model] Add Zyphra/ZAYA1-8B (#45862)",
+  "checkpoints": [
+   "Zyphra/ZAYA1-8B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Zyphra/ZAYA1-8B",
+    "n_commits": 41,
+    "first": "2026-05-04",
+    "existed_before": true,
+    "rev": "67d34da515b30409ee8daa67c3605c4402d03f6f",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "radio",
+  "sha": "17518d5321ffc8701042d0bbb2b560b6cb015bec",
+  "date": "2026-07-01",
+  "pr": "46425",
+  "title": "Add support for RADIO models (#46425)",
+  "checkpoints": [
+   "nvidia/C-RADIOv4-H"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/C-RADIOv4-H",
+    "n_commits": 17,
+    "first": "2026-01-26",
+    "existed_before": true,
+    "rev": "0057b339059c0b9e1b4ba996f975410ebbfdfcc8",
+    "py": [
+     "adaptor_attn.py",
+     "adaptor_base.py",
+     "adaptor_generic.py",
+     "adaptor_mlp.py",
+     "adaptor_module_factory.py",
+     "adaptor_registry.py",
+     "cls_token.py",
+     "common.py",
+     "dinov2_arch.py",
+     "dual_hybrid_vit.py",
+     "enable_cpe_support.py",
+     "enable_damp.py"
+    ],
+    "auto_map": true,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "nemotron3_5_asr",
+  "sha": "4fd7f1a05f52a11d7709747be554ca50294bf03f",
+  "date": "2026-06-27",
+  "pr": "46565",
+  "title": "Add Nemotron 3.5 ASR Streaming (#46565)",
+  "checkpoints": [
+   "nvidia/nemotron-3.5-asr-streaming-0.6b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "n_commits": 36,
+    "first": "2026-05-15",
+    "existed_before": true,
+    "rev": "c9bd53605b8b385d186177a93a9dddfbe2e67bef",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "qwen3_asr",
+  "sha": "967203924487e8e9f64a2d825fc4e1bdbec3f518",
+  "date": "2026-06-26",
+  "pr": "43838",
+  "title": "Qwen3 ASR and Forced Aligner (#43838)",
+  "checkpoints": [
+   "Qwen/Qwen3-ASR-1.7B-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3-ASR-1.7B-hf",
+    "n_commits": 3,
+    "first": "2026-06-26",
+    "existed_before": true,
+    "rev": "057a3b044fcd31c433e7971ab40d68d20e7eae6d",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "xcodec2",
+  "sha": "9b6af5d77de78f0a57a098b2809009ad6ec0cfe3",
+  "date": "2026-06-25",
+  "pr": "44178",
+  "title": "Add xcodec2 model (#44178)",
+  "checkpoints": [
+   "HKUSTAudio/xcodec2-hf",
+   "HKUSTAudio/xcodec2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "HKUSTAudio/xcodec2-hf",
+    "n_commits": 2,
+    "first": "2026-06-25",
+    "existed_before": true,
+    "rev": "64bd034d12d441299cdd535b15c33efd6ccdf252",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "HKUSTAudio/xcodec2",
+    "n_commits": 32,
+    "first": "2025-01-07",
+    "existed_before": true,
+    "rev": "e412427ed30f0cf9d5e3c95562113deb10a32d03",
+    "py": [
+     "__init__.py",
+     "configuration_bigcodec.py",
+     "modeling_xcodec2.py",
+     "module.py",
+     "test.py",
+     "vq/__init__.py",
+     "vq/activations.py",
+     "vq/alias_free_torch/__init__.py",
+     "vq/alias_free_torch/act.py",
+     "vq/alias_free_torch/filter.py",
+     "vq/alias_free_torch/resample.py",
+     "vq/blocks.py"
+    ],
+    "auto_map": false,
+    "modeling_py": [
+     "modeling_xcodec2.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "minicpm3",
+  "sha": "8964b4b81c5f0be2a97891f87cd963d9bef855ee",
+  "date": "2026-06-23",
+  "pr": "41116",
+  "title": "Add MiniCPM3 (#41116)",
+  "checkpoints": [
+   "openbmb/MiniCPM3-4B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "openbmb/MiniCPM3-4B",
+    "n_commits": 31,
+    "first": "2024-09-03",
+    "existed_before": true,
+    "rev": "d6b14ddaefdb11c624dd75c3c779549bc90b08cb",
+    "py": [
+     "configuration_minicpm.py",
+     "modeling_minicpm.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_minicpm.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "videoprism",
+  "sha": "1048e9af78a6045444244412dfe216ba5810e7fb",
+  "date": "2026-06-19",
+  "pr": "39895",
+  "title": "Add Videoprism (#39895)",
+  "checkpoints": [
+   "google/videoprism-base-f16r288",
+   "google/videoprism-lvt-base-f16r288"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/videoprism-base-f16r288",
+    "n_commits": 9,
+    "first": "2025-06-14",
+    "existed_before": true,
+    "rev": "be719a406d563b66f0ac969e7c94bab8e997c81a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "google/videoprism-lvt-base-f16r288",
+    "n_commits": 5,
+    "first": "2025-07-16",
+    "existed_before": true,
+    "rev": "0119cca7d1fe61aa1d5718e1f71605703e1562e7",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "nemotron_asr_streaming",
+  "sha": "ed51a0798ddf7d98a3666b0f336ae25de4b1f90c",
+  "date": "2026-06-19",
+  "pr": "46332",
+  "title": "Add Nemotron ASR Streaming (#46332)",
+  "checkpoints": [
+   "nvidia/nemotron-speech-streaming-en-0.6b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/nemotron-speech-streaming-en-0.6b",
+    "n_commits": 43,
+    "first": "2025-12-17",
+    "existed_before": true,
+    "rev": "7a9b763e6c5fb103da690219c049fac917aa50b1",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "minimax_m3_vl",
+  "sha": "f208766a6551d381475cd8eeed1256f9a5af7b65",
+  "date": "2026-06-12",
+  "pr": "46600",
+  "title": "Add minimax m3vl (#46600)",
+  "checkpoints": [
+   "MiniMaxAI/MiniMax-M3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "MiniMaxAI/MiniMax-M3",
+    "n_commits": 16,
+    "first": "2026-06-12",
+    "existed_before": true,
+    "rev": "3a41b311ffa5719cef48fed3974ccf2cc03733ea",
+    "py": [
+     "configuration_minimax_m3_vl.py",
+     "image_processor.py",
+     "processing_minimax.py",
+     "video_processor.py"
+    ],
+    "auto_map": true,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "deepseek_v32",
+  "sha": "513146c175a534a913b8cfd448b9a06f0caf9365",
+  "date": "2026-06-10",
+  "pr": "41251",
+  "title": "Add deepseek 3.2 exp (#41251)",
+  "checkpoints": [
+   "deepseek-ai/DeepSeek-V3.2-Exp"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "deepseek-ai/DeepSeek-V3.2-Exp",
+    "n_commits": 17,
+    "first": "2025-09-29",
+    "existed_before": true,
+    "rev": "194c67e12b1b0d6df0ef373ddcf215bc84027409",
+    "py": [
+     "inference/convert.py",
+     "inference/generate.py",
+     "inference/kernel.py",
+     "inference/model.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "diffusion_gemma",
+  "sha": "6de6661373c6979495f964839c511cb2302de4de",
+  "date": "2026-06-10",
+  "pr": "46540",
+  "title": "GPU go brr (#46540)",
+  "checkpoints": [
+   "google/diffusiongemma-26B-A4B-it"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/diffusiongemma-26B-A4B-it",
+    "n_commits": 5,
+    "first": "2026-06-10",
+    "existed_before": true,
+    "rev": "0f28bc42f588fbd8f71e08102b1c3960298a1358",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "cosmos3_omni",
+  "sha": "f677e3a653ca40bfaae63f71bbd847a2bb4ae810",
+  "date": "2026-06-05",
+  "pr": "46146",
+  "title": "Added cosmos3 model (#46146)",
+  "checkpoints": [
+   "nvidia/Cosmos3-Nano"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/Cosmos3-Nano",
+    "n_commits": 8,
+    "first": "2026-06-01",
+    "existed_before": true,
+    "rev": "03c14e74a6ddb51985d614b75d70f2443efc6a05",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "gemma4_unified",
+  "sha": "1423d22f7a3b62e8c70ad67b58ec25cd9b675897",
+  "date": "2026-06-03",
+  "pr": "46385",
+  "title": "who needs encoders? (#46385)",
+  "checkpoints": [
+   "google/gemma-4-12B-it"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/gemma-4-12B-it",
+    "n_commits": 8,
+    "first": "2026-06-03",
+    "existed_before": true,
+    "rev": "66bc78a7534d523aa32004652cb02cc2e6354c62",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "gemma4_unified_assistant",
+  "sha": "1423d22f7a3b62e8c70ad67b58ec25cd9b675897",
+  "date": "2026-06-03",
+  "pr": "46385",
+  "title": "who needs encoders? (#46385)",
+  "checkpoints": [
+   "google/gemma-4-12b-it"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/gemma-4-12b-it",
+    "n_commits": 8,
+    "first": "2026-06-03",
+    "existed_before": true,
+    "rev": "66bc78a7534d523aa32004652cb02cc2e6354c62",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "sapiens2",
+  "sha": "e820678256f22e7647e39e8b7ed040fa81b7b872",
+  "date": "2026-06-03",
+  "pr": "45919",
+  "title": "Add Sapiens2 Model (#45919)",
+  "checkpoints": [
+   "facebook/sapiens2-seg-0.4b",
+   "facebook/sapiens2-pretrain-0.4b",
+   "facebook/sapiens2-pose-0.4b",
+   "facebook/sapiens2-normal-0.4b",
+   "facebook/sapiens2-pointmap-0.4b",
+   "facebook/sapiens2-matting-1b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sapiens2-seg-0.4b",
+    "n_commits": 7,
+    "first": "2026-04-23",
+    "existed_before": true,
+    "rev": "b27f69ec02eda650a403e3d6f1b4cf2f0a81b6c0",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "facebook/sapiens2-pretrain-0.4b",
+    "n_commits": 8,
+    "first": "2026-04-23",
+    "existed_before": true,
+    "rev": "1f03ec28f1e0494d9ca6470f4389bb3af84fc7fd",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "facebook/sapiens2-pose-0.4b",
+    "n_commits": 7,
+    "first": "2026-04-23",
+    "existed_before": true,
+    "rev": "426f576c7558b3296dd667f71dbcafc0cc5a2c99",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "deepseek_ocr2",
+  "sha": "8e67c5e1d410dff56d985ba7513ccdf57ab1f894",
+  "date": "2026-06-01",
+  "pr": "45075",
+  "title": "Add Deepseek-OCR-2 model (#45075)",
+  "checkpoints": [
+   "deepseek-community/DeepSeek-OCR-2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "deepseek-community/DeepSeek-OCR-2",
+    "n_commits": 7,
+    "first": "2026-05-27",
+    "existed_before": true,
+    "rev": "838dc37567aa97106fcd590e2be6a8f279881813",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "mellum",
+  "sha": "9cfa266f06c7f9a6b2872504d0778757496f0262",
+  "date": "2026-05-28",
+  "pr": "46112",
+  "title": "feat: Add support for JetBrains' `Mellum` v2 code generation model (#46112)",
+  "checkpoints": [
+   "JetBrains/Mellum2-12B-A2.5B-Base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "JetBrains/Mellum2-12B-A2.5B-Base",
+    "n_commits": 11,
+    "first": "2026-05-26",
+    "existed_before": true,
+    "rev": "8182a6c19fc5d73e31898d608b59a872a6ab0ea8",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "glmga",
+  "sha": "89c0c2edcf28d6511c707b7b108163403fa11b46",
+  "date": "2026-05-26",
+  "pr": "46184",
+  "title": "[GLM-4.6V] Update with GLM-GA Processor (#46184)",
+  "checkpoints": [
+   "zai-org/GLM-4.1V-9B-Thinking"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-4.1V-9B-Thinking",
+    "n_commits": 12,
+    "first": "2025-06-28",
+    "existed_before": true,
+    "rev": "9e9a4c5e94f4a095c353f4152d520a2644a553b2",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "cohere2_moe",
+  "sha": "9188b5e1391e4f6a46cbe6be7befcb10f3d6bdcd",
+  "date": "2026-05-20",
+  "pr": "46115",
+  "title": "Add new cohere2_moe model (#46115)",
+  "checkpoints": [
+   "CohereLabs/command-a-plus-05-2026"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "CohereLabs/command-a-plus-05-2026",
+    "n_commits": 16,
+    "first": "2026-05-11",
+    "existed_before": true,
+    "rev": "4b4e076cc3ff77f5e8e9bf2e07f44b568136b850",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_lcnet_v4",
+  "sha": "b797f0d4c74ded2e368bbc971c4aaca9004318cc",
+  "date": "2026-05-19",
+  "pr": "45838",
+  "title": "[Model] Add PP-OCRv6 Models Support (#45838)",
+  "checkpoints": [
+   "PaddlePaddle/Not_yet_released"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/Not_yet_released",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "pp_ocrv6_medium_det",
+  "sha": "b797f0d4c74ded2e368bbc971c4aaca9004318cc",
+  "date": "2026-05-19",
+  "pr": "45838",
+  "title": "[Model] Add PP-OCRv6 Models Support (#45838)",
+  "checkpoints": [
+   "PaddlePaddle/PP-OCRv6_medium_det_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-OCRv6_medium_det_safetensors",
+    "n_commits": 20,
+    "first": "2026-06-09",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "pp_ocrv6_small_det",
+  "sha": "b797f0d4c74ded2e368bbc971c4aaca9004318cc",
+  "date": "2026-05-19",
+  "pr": "45838",
+  "title": "[Model] Add PP-OCRv6 Models Support (#45838)",
+  "checkpoints": [
+   "PaddlePaddle/PP-OCRv6_small_det_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-OCRv6_small_det_safetensors",
+    "n_commits": 8,
+    "first": "2026-06-09",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "pp_ocrv6_small_rec",
+  "sha": "b797f0d4c74ded2e368bbc971c4aaca9004318cc",
+  "date": "2026-05-19",
+  "pr": "45838",
+  "title": "[Model] Add PP-OCRv6 Models Support (#45838)",
+  "checkpoints": [
+   "PaddlePaddle/PP-OCRv6_small_rec_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-OCRv6_small_rec_safetensors",
+    "n_commits": 13,
+    "first": "2026-06-08",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "pp_ocrv6_tiny_rec",
+  "sha": "b797f0d4c74ded2e368bbc971c4aaca9004318cc",
+  "date": "2026-05-19",
+  "pr": "45838",
+  "title": "[Model] Add PP-OCRv6 Models Support (#45838)",
+  "checkpoints": [
+   "PaddlePaddle/PP-OCRv6_tiny_rec_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-OCRv6_tiny_rec_safetensors",
+    "n_commits": 13,
+    "first": "2026-06-08",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "hrm_text",
+  "sha": "ca80e95782220b009afbeec6bf864258a67d988b",
+  "date": "2026-05-18",
+  "pr": "46025",
+  "title": "Add hrm text (#46025)",
+  "checkpoints": [
+   "sapientinc/HRM-Text-1B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "sapientinc/HRM-Text-1B",
+    "n_commits": 10,
+    "first": "2026-05-18",
+    "existed_before": true,
+    "rev": "46e495977e4aff73b4b8bbb7fed6ff8e3f92d9f0",
+    "py": [
+     "__init__.py",
+     "configuration_hrm_text.py",
+     "modeling_hrm_text.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_hrm_text.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "hyperclovax",
+  "sha": "0f90c8e3cba006d29b5d2399a19cdd6aa71435dc",
+  "date": "2026-05-07",
+  "pr": "44956",
+  "title": "Add HyperCLOVAX SEED Think 14B (#44956)",
+  "checkpoints": [
+   "naver-hyperclovax/HyperCLOVAX-SEED-Think-14B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+    "n_commits": 17,
+    "first": "2025-07-21",
+    "existed_before": true,
+    "rev": "ddcb423f12db90bf4a27f97028c4b3f8b6c3c25c",
+    "py": [
+     "configuration_hyperclovax.py",
+     "modeling_hyperclovax.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_hyperclovax.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "rf_detr",
+  "sha": "81fe4f167d85b544e93046c4f77eba5752100ab7",
+  "date": "2026-05-07",
+  "pr": "36895",
+  "title": "Add RF-DETR (#36895)",
+  "checkpoints": [
+   "Roboflow/rf-detr-base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Roboflow/rf-detr-base",
+    "n_commits": 2,
+    "first": "2026-05-11",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "granite4_vision",
+  "sha": "2871cafffb3b221b5f1df7e59033a15a7830309f",
+  "date": "2026-05-05",
+  "pr": "45597",
+  "title": "Add Granite 4.1 Vision (granite4_vision) (#45597)",
+  "checkpoints": [
+   "ibm-granite4_vision_text/granite4_vision_text-3.0-8b-base",
+   "llava-hf/llava-v1.6-mistral-7b-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite4_vision_text/granite4_vision_text-3.0-8b-base",
+    "error": "RepositoryNotFoundError"
+   },
+   {
+    "repo": "llava-hf/llava-v1.6-mistral-7b-hf",
+    "n_commits": 36,
+    "first": "2024-02-20",
+    "existed_before": true,
+    "rev": "2424fdd47412fccc66d91719126b420e9fbd7065",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "gemma4_assistant",
+  "sha": "2c7d385621c80fee70c1472f3a622fcba2c93fb9",
+  "date": "2026-05-05",
+  "pr": "45788",
+  "title": "First model (#45788)",
+  "checkpoints": [
+   "google/gemma-4-e2b-it"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/gemma-4-e2b-it",
+    "n_commits": 13,
+    "first": "2026-04-02",
+    "existed_before": true,
+    "rev": "6b7e72c67d3c4556f42b56d5a68b4b8e864c63b4",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "exaone4_5",
+  "sha": "a5b83a724661471fc55aa9d204be61a3488a2847",
+  "date": "2026-05-04",
+  "pr": "45471",
+  "title": "Add EXAONE 4.5 implementations (#45471)",
+  "checkpoints": [
+   "LGAI-EXAONE/EXAONE-4.5-33B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LGAI-EXAONE/EXAONE-4.5-33B",
+    "n_commits": 8,
+    "first": "2026-04-09",
+    "existed_before": true,
+    "rev": "c8645dd4b7e063c4501f9addc12670d708b719be",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "deepseek_v4",
+  "sha": "b6fb4ec0f24cfad232de46a02441b9cc6362cd22",
+  "date": "2026-05-02",
+  "pr": "45643",
+  "title": "Add DeepSeek V4 (#45643)",
+  "checkpoints": [
+   "deepseek-ai/DeepSeek-V4-Flash-Base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "deepseek-ai/DeepSeek-V4-Flash-Base",
+    "n_commits": 5,
+    "first": "2026-04-22",
+    "existed_before": true,
+    "rev": "8855555deef230a27a21a8d6f294b7b7497759b6",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_formulanet",
+  "sha": "fda00a4c337f74660dbef63e4d1b3f973a643d4f",
+  "date": "2026-04-30",
+  "pr": "45626",
+  "title": "[Model] Add PP-FormulaNet Model Support (#45626)",
+  "checkpoints": [
+   "PaddlePaddle/PP-FormulaNet_plus-L_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-FormulaNet_plus-L_safetensors",
+    "n_commits": 9,
+    "first": "2026-04-24",
+    "existed_before": true,
+    "rev": "6cc004a8e91ea3f3819b05317f40b290cbe99c2b",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "granite_speech_plus",
+  "sha": "a8f43eca15b8d1c63deb33f6b97dfab30419e5da",
+  "date": "2026-04-29",
+  "pr": "45695",
+  "title": "Support for a new Granite-Speech-Plus model (#45695)",
+  "checkpoints": [
+   "ibm-granite/granite-speech-4.1-2b-plus"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-speech-4.1-2b-plus",
+    "n_commits": 25,
+    "first": "2026-04-16",
+    "existed_before": true,
+    "rev": "edd3bf54fbb06d8e263aa0c1939321d67b073f86",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "minicpmv4_6",
+  "sha": "93bed93e7518444cce442a89c78008fa0a21c963",
+  "date": "2026-04-28",
+  "pr": "45689",
+  "title": "fixing more typos (#45689)",
+  "checkpoints": [
+   "openbmb/MiniCPM-V-4.6"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "openbmb/MiniCPM-V-4.6",
+    "n_commits": 18,
+    "first": "2026-05-11",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "laguna",
+  "sha": "2df232603f6e19a2912e72b51d6e56d9fa5b7190",
+  "date": "2026-04-28",
+  "pr": "45673",
+  "title": "Laguna XS.2 implementation (#45673)",
+  "checkpoints": [
+   "poolside/laguna-XS.2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "poolside/laguna-XS.2",
+    "n_commits": 26,
+    "first": "2026-04-28",
+    "existed_before": true,
+    "rev": "06367f75717d3227678bb6dba5d4368814e380ca",
+    "py": [
+     "configuration_laguna.py",
+     "modeling_laguna.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_laguna.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "deimv2",
+  "sha": "739b46cc6a0e9877b7536545ecb00c20f5ec8e4c",
+  "date": "2026-04-27",
+  "pr": "44339",
+  "title": "model: Add DEIMv2 to Transformers (#44339)",
+  "checkpoints": [
+   "Intellindust/DEIMv2_HGNetv2_N_COCO"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Intellindust/DEIMv2_HGNetv2_N_COCO",
+    "n_commits": 2,
+    "first": "2025-10-29",
+    "existed_before": true,
+    "rev": "47f40396e40453719386cd5c238a57aae954e83f",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "openai_privacy_filter",
+  "sha": "7187177f1ddea38059012015550c3b180267b0e3",
+  "date": "2026-04-22",
+  "pr": "45580",
+  "title": "[`Privacy Filter`] Add model (#45580)",
+  "checkpoints": [
+   "openai/privacy-filter"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "openai/privacy-filter",
+    "n_commits": 8,
+    "first": "2026-04-17",
+    "existed_before": true,
+    "rev": "7ffa9a043d54d1be65afb281eddf0ffbe629385b",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "hy_v3",
+  "sha": "8a3b7b04d17874d0e8e506b40e74607045e71a46",
+  "date": "2026-04-22",
+  "pr": "45574",
+  "title": "Fix typos (#45574)",
+  "checkpoints": [
+   "tencent/Hy3-preview"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tencent/Hy3-preview",
+    "n_commits": 11,
+    "first": "2026-04-13",
+    "existed_before": true,
+    "rev": "f3326612bbd66e739cb51eb1e1769731b4acc710",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "slanet",
+  "sha": "3d77972371cae19214f0deeaec064cf0beb0ba1b",
+  "date": "2026-04-22",
+  "pr": "45532",
+  "title": "[Model] Add SLANet Model Support (#45532)",
+  "checkpoints": [
+   "PaddlePaddle/SLANet_plus_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/SLANet_plus_safetensors",
+    "n_commits": 8,
+    "first": "2026-04-20",
+    "existed_before": true,
+    "rev": "e44d12b3fe695792170dd46623075f63d8544461",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "qianfan_ocr",
+  "sha": "77de8dd8ceb625050fce6c4fd79e8adc547b5fc3",
+  "date": "2026-04-17",
+  "pr": "45280",
+  "title": "add Qianfan-OCR model definition (#45280)",
+  "checkpoints": [
+   "baidu/Qianfan-OCR"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "baidu/Qianfan-OCR",
+    "n_commits": 8,
+    "first": "2026-03-18",
+    "existed_before": true,
+    "rev": "5e181e708edb4089b7b4cab94279c46c6a2604fc",
+    "py": [
+     "configuration_intern_vit.py",
+     "configuration_internvl_chat.py",
+     "conversation.py",
+     "modeling_intern_vit.py",
+     "modeling_internvl_chat.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_intern_vit.py",
+     "modeling_internvl_chat.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "sam3_lite_text",
+  "sha": "22278df3198c4219f033f2a4b0931da3e5c21af4",
+  "date": "2026-04-13",
+  "pr": "44320",
+  "title": "Add SAM3-LiteText (#44320)",
+  "checkpoints": [
+   "yonigozlan/sam3-litetext-s0"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "yonigozlan/sam3-litetext-s0",
+    "n_commits": 1,
+    "first": "2026-05-08",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "gemma4",
+  "sha": "91b1ab1fdfa81a552644a92fbe3e8d88de40e167",
+  "date": "2026-04-02",
+  "pr": "45192",
+  "title": "casually dropping the most capable open weights on the planet (#45192)",
+  "checkpoints": [
+   "google/gemma-4-e2b-it"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/gemma-4-e2b-it",
+    "n_commits": 13,
+    "first": "2026-04-02",
+    "existed_before": true,
+    "rev": "4742fe843cc01b9aed62122f6e0ddd13ea48b3d3",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "nomic_bert",
+  "sha": "a594e09e3924120f1f5508e7d81946bf3504df2b",
+  "date": "2026-04-02",
+  "pr": "43067",
+  "title": "Internalise the NomicBERT model (#43067)",
+  "checkpoints": [
+   "nomic-ai/nomic-embed-text-v1.5"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nomic-ai/nomic-embed-text-v1.5",
+    "n_commits": 36,
+    "first": "2024-02-10",
+    "existed_before": true,
+    "rev": "e5cf08aadaa33385f5990def41f7a23405aec398",
+    "py": [],
+    "auto_map": true,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "musicflamingo",
+  "sha": "a9c6700a5078e8a9276656a0d0b82b32958624b7",
+  "date": "2026-03-30",
+  "pr": "43538",
+  "title": "Add Music Flamingo (#43538)",
+  "checkpoints": [
+   "nvidia/music-flamingo-2601-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/music-flamingo-2601-hf",
+    "n_commits": 31,
+    "first": "2026-01-01",
+    "existed_before": true,
+    "rev": "2f95939b1a48a46c1dfe6a4ecbd84960a7b8ca5a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "cohere_asr",
+  "sha": "78bdaf0b39c29737b9ca48a274ef4a34bdafd4d1",
+  "date": "2026-03-26",
+  "pr": "45023",
+  "title": "Add cohere asr (#45023)",
+  "checkpoints": [
+   "CohereLabs/cohere-transcribe-03-2026"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "CohereLabs/cohere-transcribe-03-2026",
+    "n_commits": 33,
+    "first": "2026-03-24",
+    "existed_before": true,
+    "rev": "494db8a1d34a3aeb28e9ecf61bae9e7cdef455b9",
+    "py": [
+     "configuration_cohere_asr.py",
+     "modeling_cohere_asr.py",
+     "processing_cohere_asr.py",
+     "tokenization_cohere_asr.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_cohere_asr.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "videomt",
+  "sha": "2a54236620f75fdafb6be69492e6995e7869c14f",
+  "date": "2026-03-25",
+  "pr": "44285",
+  "title": "Add VidEoMT (#44285)",
+  "checkpoints": [
+   "tue-mps/videomt-dinov2-small-ytvis2019"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tue-mps/videomt-dinov2-small-ytvis2019",
+    "n_commits": 5,
+    "first": "2026-02-25",
+    "existed_before": true,
+    "rev": "291969f5fc6a25c9fd963e0729d21ef55b64c2ca",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "uvdoc",
+  "sha": "52bc9b7e4da1d108f358d77b58f518c61d6319be",
+  "date": "2026-03-20",
+  "pr": "43385",
+  "title": "[Model] Add UVDoc Model Support (#43385)",
+  "checkpoints": [
+   "PaddlePaddle/UVDoc_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/UVDoc_safetensors",
+    "n_commits": 10,
+    "first": "2026-03-18",
+    "existed_before": true,
+    "rev": "76bdcef445357574bd0ad03e41f350e7a47aba3b",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "slanext",
+  "sha": "d4f88c206295338b545a602ac2c2ab26cad82faf",
+  "date": "2026-03-20",
+  "pr": "43707",
+  "title": "[Model] Add SLANeXt Model Support (#43707)",
+  "checkpoints": [
+   "PaddlePaddle/SLANeXt_wired_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/SLANeXt_wired_safetensors",
+    "n_commits": 4,
+    "first": "2026-03-19",
+    "existed_before": true,
+    "rev": "f3987dcefd329d1086df10a7c91a61a9c3065637",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_chart2table",
+  "sha": "aa1c36f1a9f454e69c4eac83071ced235942c7ed",
+  "date": "2026-03-19",
+  "pr": "43767",
+  "title": "[Model] Add PP-Chart2Table Model Support (#43767)",
+  "checkpoints": [
+   "facebook/sam-vit-huge",
+   "PaddlePaddle/PP-Chart2Table_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sam-vit-huge",
+    "n_commits": 29,
+    "first": "2023-04-10",
+    "existed_before": true,
+    "rev": "87aecf0df4ce6b30cd7de76e87673c49644bdf67",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "PaddlePaddle/PP-Chart2Table_safetensors",
+    "n_commits": 11,
+    "first": "2026-03-10",
+    "existed_before": true,
+    "rev": "8366f3c1ff9315fddaf1f133403da476adef5448",
+    "py": [],
+    "auto_map": true,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_ocrv5_mobile_rec",
+  "sha": "c55f65056becad6df5f7eef7ce74ac0811fdfac6",
+  "date": "2026-03-18",
+  "pr": "44808",
+  "title": "[Model] Add PP-OCRv5_server_rec and  PP-OCRv5_mobile_rec models Support (#44808)",
+  "checkpoints": [
+   "PaddlePaddle/PP-OCRv5_mobile_rec_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-OCRv5_mobile_rec_safetensors",
+    "n_commits": 6,
+    "first": "2026-03-18",
+    "existed_before": true,
+    "rev": "79a97bfff77acf2c5ea9bdbf67e34b22f468ee8b",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_ocrv5_server_rec",
+  "sha": "c55f65056becad6df5f7eef7ce74ac0811fdfac6",
+  "date": "2026-03-18",
+  "pr": "44808",
+  "title": "[Model] Add PP-OCRv5_server_rec and  PP-OCRv5_mobile_rec models Support (#44808)",
+  "checkpoints": [
+   "PaddlePaddle/PP-OCRv5_server_rec_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-OCRv5_server_rec_safetensors",
+    "n_commits": 7,
+    "first": "2026-03-17",
+    "existed_before": true,
+    "rev": "2267cd9ceaa67146a39981b703faf0a6fb04e216",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "jina_embeddings_v3",
+  "sha": "21950930a657cdc446188d38b6979b90513bab41",
+  "date": "2026-03-18",
+  "pr": "44251",
+  "title": "Add `Jina-Embeddings-V3` Model (#44251)",
+  "checkpoints": [
+   "jinaai/jina-embeddings-v3-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "jinaai/jina-embeddings-v3-hf",
+    "n_commits": 5,
+    "first": "2026-03-18",
+    "existed_before": true,
+    "rev": "4210b1df20a2489df1749b7fba81daa7b757079f",
+    "py": [
+     "custom_st.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "mistral4",
+  "sha": "3b5032739b0faa2a0ad16d7e47b8c986152943b8",
+  "date": "2026-03-16",
+  "pr": "44760",
+  "title": "Add Mistral 4 (#44760)",
+  "checkpoints": [
+   "mistralai/Mistral-Small-4-119B-2603"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "mistralai/Mistral-Small-4-119B-2603",
+    "n_commits": 13,
+    "first": "2026-03-16",
+    "existed_before": true,
+    "rev": "3559694a625b842d617c700bfd06c7865e852ea8",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pi0",
+  "sha": "0832773d6302beb3b2f0b0dda54fc51e4687ad39",
+  "date": "2026-03-16",
+  "pr": "44160",
+  "title": "Add model lerobot PI0 to transformers (#44160)",
+  "checkpoints": [
+   "lerobot/pi0_base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "lerobot/pi0_base",
+    "n_commits": 25,
+    "first": "2025-09-09",
+    "existed_before": true,
+    "rev": "26b99b9439acb1e352439e34ee9c67af0d76efa3",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_lcnet",
+  "sha": "036340b7bfb457f056c5ffa696cb11fcf3d098fd",
+  "date": "2026-03-13",
+  "pr": "43247",
+  "title": "[Model] Add PP-OCRV5_mobile_det Model Support  (#43247)",
+  "checkpoints": [
+   "PaddlePaddle/PP-LCNet_x1_0_doc_ori_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-LCNet_x1_0_doc_ori_safetensors",
+    "n_commits": 6,
+    "first": "2026-03-12",
+    "existed_before": true,
+    "rev": "55ee7d3fa02a4626fea1826e5920a079fafa8c79",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_lcnet_v3",
+  "sha": "036340b7bfb457f056c5ffa696cb11fcf3d098fd",
+  "date": "2026-03-13",
+  "pr": "43247",
+  "title": "[Model] Add PP-OCRV5_mobile_det Model Support  (#43247)",
+  "checkpoints": [
+   "PaddlePaddle/Not_yet_released"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/Not_yet_released",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "pp_ocrv5_mobile_det",
+  "sha": "036340b7bfb457f056c5ffa696cb11fcf3d098fd",
+  "date": "2026-03-13",
+  "pr": "43247",
+  "title": "[Model] Add PP-OCRV5_mobile_det Model Support  (#43247)",
+  "checkpoints": [
+   "PaddlePaddle/PP-OCRv5_mobile_det_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-OCRv5_mobile_det_safetensors",
+    "n_commits": 8,
+    "first": "2026-01-15",
+    "existed_before": true,
+    "rev": "ff60edb9f0f5c0b9dcefc08fe37be6d44cefb2ff",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_ocrv5_server_det",
+  "sha": "96a33c5a8ffb66b2b3fac71c48bcbabd519f31e6",
+  "date": "2026-03-12",
+  "pr": "43274",
+  "title": "[Model] Add PP-OCRV5_server_det Model Support (#43274)",
+  "checkpoints": [
+   "PaddlePaddle/PP-OCRv5_server_det_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-OCRv5_server_det_safetensors",
+    "n_commits": 8,
+    "first": "2026-01-16",
+    "existed_before": true,
+    "rev": "0978108a95f3d2184b7af8859333b44777be5d53",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "chmv2",
+  "sha": "08241d036d8212ed3fdafefdf053d003d26e72e0",
+  "date": "2026-03-11",
+  "pr": "44595",
+  "title": "Add CHMv2 (#44595)",
+  "checkpoints": [
+   "facebook/dinov3-vitl16-chmv2-dpt-head"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/dinov3-vitl16-chmv2-dpt-head",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "eurobert",
+  "sha": "7235d44257e7e4765317d475622e2085a09c9e3b",
+  "date": "2026-03-04",
+  "pr": "39455",
+  "title": "Add eurobert (#39455)",
+  "checkpoints": [
+   "EuroBERT/EuroBERT-210m"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "EuroBERT/EuroBERT-210m",
+    "n_commits": 41,
+    "first": "2025-02-21",
+    "existed_before": true,
+    "rev": "39b51e15dd1f1a06f58b5cbf6a8a188cec60bd0e",
+    "py": [
+     "configuration_eurobert.py",
+     "modeling_eurobert.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_eurobert.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "nemotron_h",
+  "sha": "5c1c72be5f864d10d0efe8ece0768d9ed6ee4fdd",
+  "date": "2026-03-03",
+  "pr": "44390",
+  "title": "add support for nemotron_3 (#44390)",
+  "checkpoints": [
+   "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+    "n_commits": 37,
+    "first": "2025-12-04",
+    "existed_before": true,
+    "rev": "5a48de7e98cce824b3456eb9857ded839c3b6475",
+    "py": [
+     "configuration_nemotron_h.py",
+     "modeling_nemotron_h.py",
+     "nano_v3_reasoning_parser.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_nemotron_h.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "vibevoice_asr",
+  "sha": "f2f0d17d160bc239de46771d6ad84a4e5c2bc2e2",
+  "date": "2026-03-02",
+  "pr": "43625",
+  "title": "Add VibeVoice ASR (#43625)",
+  "checkpoints": [
+   "microsoft/VibeVoice-ASR-HF"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "microsoft/VibeVoice-ASR-HF",
+    "n_commits": 6,
+    "first": "2026-03-02",
+    "existed_before": true,
+    "rev": "8623f431fb9c866aacdc5441c89222f355465a7a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "timesfm2_5",
+  "sha": "fe3cb66e51f03ebb7087f2ec44dddf66c9f3d8e2",
+  "date": "2026-02-27",
+  "pr": "41763",
+  "title": "Timesfm 2.5 (#41763)",
+  "checkpoints": [
+   "google/timesfm-2.5-200m-transformers"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/timesfm-2.5-200m-transformers",
+    "n_commits": 5,
+    "first": "2026-02-19",
+    "existed_before": true,
+    "rev": "dcd4b67ca0d64c955de20439969a6809e41edfa8",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_doclayout_v2",
+  "sha": "8e8b861c19c30c9bef73aa79ad7d0d2f0d9d9aeb",
+  "date": "2026-02-27",
+  "pr": "43018",
+  "title": "[Model] Add PP-DocLayoutV2 Model Support (#43018)",
+  "checkpoints": [
+   "PaddlePaddle/PP-DocLayoutV2_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-DocLayoutV2_safetensors",
+    "n_commits": 7,
+    "first": "2025-12-23",
+    "existed_before": true,
+    "rev": "b3d861a97864bf9f4f80b07a6e2180d20a24165a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "olmo_hybrid",
+  "sha": "a28c974c7ac74c83dbf379e93ceecc2661730f63",
+  "date": "2026-02-26",
+  "pr": "43358",
+  "title": "Add OLMo Hybrid model (#43358)",
+  "checkpoints": [
+   "allenai/Olmo-Hybrid-7B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "allenai/Olmo-Hybrid-7B",
+    "n_commits": 46,
+    "first": "2026-01-28",
+    "existed_before": true,
+    "rev": "1d3e5187765ed3f6ee9d3dcdb0332859ca832cb0",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "colmodernvbert",
+  "sha": "9f43e7b4e2e92044e56f4c68a60c17da1a514fed",
+  "date": "2026-02-23",
+  "pr": "42504",
+  "title": "Add ModernVBERT models (#42504)",
+  "checkpoints": [
+   "ModernVBERT/colmodernvbert-merged"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ModernVBERT/colmodernvbert-merged",
+    "n_commits": 11,
+    "first": "2025-10-20",
+    "existed_before": true,
+    "rev": "4a0a9f3ac7a7992fec410bfa8e3d080ac9a5bcee",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "modernvbert",
+  "sha": "9f43e7b4e2e92044e56f4c68a60c17da1a514fed",
+  "date": "2026-02-23",
+  "pr": "42504",
+  "title": "Add ModernVBERT models (#42504)",
+  "checkpoints": [
+   "ModernVBERT/modernvbert"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ModernVBERT/modernvbert",
+    "n_commits": 27,
+    "first": "2025-08-11",
+    "existed_before": true,
+    "rev": "894b7ab97e059c573ebeeed796112620b7375b9f",
+    "py": [
+     "configuration_modernvbert.py",
+     "modeling_modernvbert.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_modernvbert.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "higgs_audio_v2",
+  "sha": "1618d44b9295361607ec74d7be860ba886aac039",
+  "date": "2026-02-19",
+  "pr": "40294",
+  "title": "Add Higgs Audio V2 Model (#40294)",
+  "checkpoints": [
+   "bosonai/higgs-audio-v2-generation-3B-base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "bosonai/higgs-audio-v2-generation-3B-base",
+    "n_commits": 37,
+    "first": "2025-07-01",
+    "existed_before": true,
+    "rev": "10840182ca4ad5d9d9113b60b9bb3c1ef1ba3f84",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "higgs_audio_v2_tokenizer",
+  "sha": "1618d44b9295361607ec74d7be860ba886aac039",
+  "date": "2026-02-19",
+  "pr": "40294",
+  "title": "Add Higgs Audio V2 Model (#40294)",
+  "checkpoints": [
+   "bosonai/higgs-audio-v2-tokenizer"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "bosonai/higgs-audio-v2-tokenizer",
+    "n_commits": 21,
+    "first": "2025-06-23",
+    "existed_before": true,
+    "rev": "9d4988fbd4ad07b4cac3a5fa462741a41810dbec",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "voxtral_realtime",
+  "sha": "b768d8b157e227c7c84e57014f5183d461556579",
+  "date": "2026-02-16",
+  "pr": "43769",
+  "title": "Add Voxtral Realtime (#43769)",
+  "checkpoints": [
+   "mistralai/Voxtral-Mini-4B-Realtime-2602"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+    "n_commits": 23,
+    "first": "2026-02-04",
+    "existed_before": true,
+    "rev": "b3de5c8fa616d5377a3e262fe819667dd458837f",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "glm_moe_dsa",
+  "sha": "33a8e68d4955c13cf6d6c629e76f12fc81974fc5",
+  "date": "2026-02-09",
+  "pr": "43858",
+  "title": "Add GlmMoeDsa (#43858)",
+  "checkpoints": [
+   "zai-org/GLM-5"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-5",
+    "n_commits": 28,
+    "first": "2026-02-11",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "qwen3_5",
+  "sha": "fc9137225880a9d03f130634c20f9dbe36a7b8bf",
+  "date": "2026-02-09",
+  "pr": "43830",
+  "title": "Adding Support for Qwen3.5 (#43830)",
+  "checkpoints": [
+   "Qwen/Qwen3.5-27B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3.5-27B",
+    "n_commits": 27,
+    "first": "2026-02-24",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "qwen3_5_moe",
+  "sha": "fc9137225880a9d03f130634c20f9dbe36a7b8bf",
+  "date": "2026-02-09",
+  "pr": "43830",
+  "title": "Adding Support for Qwen3.5 (#43830)",
+  "checkpoints": [
+   "Qwen/Qwen3.5-35B-A3B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3.5-35B-A3B",
+    "n_commits": 25,
+    "first": "2026-02-24",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "vibevoice_acoustic_tokenizer",
+  "sha": "281eeef1bbe7442646892059f2d13ff27c03f4a0",
+  "date": "2026-02-06",
+  "pr": "43400",
+  "title": "Add VibeVoice Acoustic Tokenizer (#43400)",
+  "checkpoints": [
+   "microsoft/VibeVoice-1.5B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "microsoft/VibeVoice-1.5B",
+    "n_commits": 17,
+    "first": "2025-08-25",
+    "existed_before": true,
+    "rev": "c00898d257e6b46004e3e2866a47534085fb685a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "moonshine_streaming",
+  "sha": "ace7c370145a4a4861383672daa7095a0c8e43fc",
+  "date": "2026-02-04",
+  "pr": "43702",
+  "title": "Add moonshine streaming (#43702)",
+  "checkpoints": [
+   "UsefulSensors/moonshine-streaming-tiny"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "UsefulSensors/moonshine-streaming-tiny",
+    "n_commits": 10,
+    "first": "2026-01-06",
+    "existed_before": true,
+    "rev": "df6b3d795f70c6464bcb50eb835f151ad9e10cd8",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "exaone_moe",
+  "sha": "379ec6b9529becf0a464fa58ee783b6bdef4034a",
+  "date": "2026-02-03",
+  "pr": "43080",
+  "title": "Add EXAONE-MoE implementations (#43080)",
+  "checkpoints": [
+   "LGAI-EXAONE/K-EXAONE-236B-A23B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LGAI-EXAONE/K-EXAONE-236B-A23B",
+    "n_commits": 18,
+    "first": "2025-12-31",
+    "existed_before": true,
+    "rev": "adc21ca2c5bacacc7bd8f56e0878e4b6539e24a4",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "eomt_dinov3",
+  "sha": "751cff7c2cf564e551f6a779970a0ee285f90cdf",
+  "date": "2026-02-02",
+  "pr": "41212",
+  "title": "Add EoMT with DINOv3 backbone (#41212)",
+  "checkpoints": [
+   "tue-mps/coco_panoptic_eomt_large_640_dinov3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tue-mps/coco_panoptic_eomt_large_640_dinov3",
+    "n_commits": 5,
+    "first": "2025-09-15",
+    "existed_before": true,
+    "rev": "32c12b93c9c1553cd9a3c8aa0f9aa9c0e7c894c5",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pp_doclayout_v3",
+  "sha": "d196ee9077126cb0736de127e56c01992c198736",
+  "date": "2026-01-29",
+  "pr": "43098",
+  "title": "[Model] Add PP-DocLayoutV3 Model Support (#43098)",
+  "checkpoints": [
+   "PaddlePaddle/PP-DocLayoutV3_safetensors"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PP-DocLayoutV3_safetensors",
+    "n_commits": 15,
+    "first": "2026-01-20",
+    "existed_before": true,
+    "rev": "be10467e36689129684a7150b7b4560263676a9a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "youtu",
+  "sha": "be87564082c7d0fc1c6508652b4490ecc89ad9ff",
+  "date": "2026-01-28",
+  "pr": "43166",
+  "title": "Add Youtu-LLM model (#43166)",
+  "checkpoints": [
+   "tencent/Youtu-LLM-2B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tencent/Youtu-LLM-2B",
+    "n_commits": 20,
+    "first": "2025-12-31",
+    "existed_before": true,
+    "rev": "edfce07d3333a47df85e05870f3ea20bee7bdd14",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "glm_ocr",
+  "sha": "4854dbf9da4086731256496cf4a8e4ea45d4d54e",
+  "date": "2026-01-27",
+  "pr": "43391",
+  "title": "[GLM-OCR] GLM-OCR Support (#43391)",
+  "checkpoints": [
+   "zai-org/GLM-OCR"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-OCR",
+    "n_commits": 13,
+    "first": "2026-01-30",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "solar_open",
+  "sha": "93dd4fb9faad8c3b0f181e581f6e4ac061c0edfe",
+  "date": "2026-01-21",
+  "pr": "43244",
+  "title": "Add Solar-Open Model (#43244)",
+  "checkpoints": [
+   "upstage/Solar-Open-100B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "upstage/Solar-Open-100B",
+    "n_commits": 24,
+    "first": "2025-12-10",
+    "existed_before": true,
+    "rev": "4ad167d31f6ac3e788b6ba61651f8198a427fe07",
+    "py": [
+     "configuration_solar_open.py",
+     "modeling_solar_open.py",
+     "parallel_tool_call_logits_processor.py",
+     "solar_open_logits_processor.py",
+     "solar_open_reasoning_parser.py",
+     "solar_open_tool_parser.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_solar_open.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "lighton_ocr",
+  "sha": "3d276453a2b7c74f3259b1c136db3dd79c51756b",
+  "date": "2026-01-14",
+  "pr": "41621",
+  "title": "Add LightOnOCR model implementation (#41621)",
+  "checkpoints": [
+   "lightonai/LightOnOCR-1B-1025"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "lightonai/LightOnOCR-1B-1025",
+    "n_commits": 40,
+    "first": "2025-10-20",
+    "existed_before": true,
+    "rev": "3f63fd6dda3b441e44a31af6a052386db269d2b1",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "glm_image",
+  "sha": "136c621c00b2536d1f608ed3c6de59b9897afbb8",
+  "date": "2026-01-13",
+  "pr": "43100",
+  "title": "[GLM-Image] AR Model Support for GLM-Image (#43100)",
+  "checkpoints": [
+   "zai-org/GLM-Image"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-Image",
+    "n_commits": 16,
+    "first": "2026-01-08",
+    "existed_before": true,
+    "rev": "ffe84b94c3f32d7fbff016d4f8d1953fa1197c03",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "glm4_moe_lite",
+  "sha": "76732b4e7120808ff989edbd16401f61fa6a0afa",
+  "date": "2026-01-13",
+  "pr": "43031",
+  "title": "[GLM-4.7] GLM-Lite Supoort (#43031)",
+  "checkpoints": [
+   "zai-org/GLM-4.5"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-4.5",
+    "n_commits": 12,
+    "first": "2025-07-20",
+    "existed_before": true,
+    "rev": "cbb2c7cfb52fa128a9660cb1a7a78e017899e115",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "lw_detr",
+  "sha": "d8541c36a3fd4c173d8902be382508abf08e0521",
+  "date": "2026-01-12",
+  "pr": "40991",
+  "title": "Add LWDetr model (#40991)",
+  "checkpoints": [
+   "AnnaZhang/lwdetr_small_60e_coco"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "AnnaZhang/lwdetr_small_60e_coco",
+    "n_commits": 2,
+    "first": "2026-01-19",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "minimax_m2",
+  "sha": "7a2bf25f36264f3f5409d2743722e4f6b3504e86",
+  "date": "2026-01-09",
+  "pr": "42028",
+  "title": "Add support for MiniMax-M2 (#42028)",
+  "checkpoints": [
+   "MiniMaxAI/MiniMax-Text-01-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "MiniMaxAI/MiniMax-Text-01-hf",
+    "n_commits": 5,
+    "first": "2025-06-03",
+    "existed_before": true,
+    "rev": "f7ce01366e8585a8948f19aedc8e20628c6965e5",
+    "py": [
+     "main.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "glmasr",
+  "sha": "a7f29523361b2cc12e51c1f5133d95f122f6f45c",
+  "date": "2025-12-24",
+  "pr": "42875",
+  "title": "GLM-ASR  Support (#42875)",
+  "checkpoints": [
+   "zai-org/GLM-ASR-Nano-2512"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-ASR-Nano-2512",
+    "n_commits": 12,
+    "first": "2025-12-09",
+    "existed_before": true,
+    "rev": "8172188f128059b57f09686dda5b36edff1606dd",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "ernie4_5_vl_moe",
+  "sha": "a8a22624f5598167eb82a3e0bc4228021e5440f6",
+  "date": "2025-12-19",
+  "pr": "39585",
+  "title": "[`Ernie 4.5`] Ernie VL models (#39585)",
+  "checkpoints": [
+   "baidu/ERNIE-4.5-VL-28B-A3B-PT"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "baidu/ERNIE-4.5-VL-28B-A3B-PT",
+    "n_commits": 36,
+    "first": "2025-06-29",
+    "existed_before": true,
+    "rev": "0190f409b616d6a6f9d3422e3c3b49b024d6b517",
+    "py": [
+     "configuration_ernie4_5_vl.py",
+     "modeling_ernie4_5_vl.py",
+     "processing_ernie4_5_vl.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_ernie4_5_vl.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "pixio",
+  "sha": "a05e0e27ca1277a062344b93d4b6d2481ad1f601",
+  "date": "2025-12-17",
+  "pr": "42795",
+  "title": "Add Pixio pre-trained models (#42795)",
+  "checkpoints": [
+   "facebook/pixio-huge"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/pixio-huge",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "jais2",
+  "sha": "0dbf808573cb3433992a9d4177222fdccd67b4ee",
+  "date": "2025-12-17",
+  "pr": "42684",
+  "title": "adds jais2 model support (#42684)",
+  "checkpoints": [
+   "inceptionai/Jais-2-8B-Chat"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "inceptionai/Jais-2-8B-Chat",
+    "n_commits": 12,
+    "first": "2025-12-09",
+    "existed_before": true,
+    "rev": "c667d3aafddec48f60ae03d7193d54ec30a76648",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pe_audio",
+  "sha": "9aef5ca4d7d3e1a651c8a06071bda4aac094363c",
+  "date": "2025-12-16",
+  "pr": "42905",
+  "title": " Sam: Perception Encoder Audiovisual (#42905)",
+  "checkpoints": [
+   "facebook/pe-av-large"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/pe-av-large",
+    "n_commits": 25,
+    "first": "2025-09-12",
+    "existed_before": true,
+    "rev": "115ef33b875af25befaa10fa4f669c6dd4a446b2",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pe_audio_video",
+  "sha": "9aef5ca4d7d3e1a651c8a06071bda4aac094363c",
+  "date": "2025-12-16",
+  "pr": "42905",
+  "title": " Sam: Perception Encoder Audiovisual (#42905)",
+  "checkpoints": [
+   "facebook/pe-av-large"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/pe-av-large",
+    "n_commits": 25,
+    "first": "2025-09-12",
+    "existed_before": true,
+    "rev": "115ef33b875af25befaa10fa4f669c6dd4a446b2",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pe_video",
+  "sha": "9aef5ca4d7d3e1a651c8a06071bda4aac094363c",
+  "date": "2025-12-16",
+  "pr": "42905",
+  "title": " Sam: Perception Encoder Audiovisual (#42905)",
+  "checkpoints": [
+   "facebook/pe-av-large"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/pe-av-large",
+    "n_commits": 25,
+    "first": "2025-09-12",
+    "existed_before": true,
+    "rev": "115ef33b875af25befaa10fa4f669c6dd4a446b2",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "paddleocr_vl",
+  "sha": "8c84144bfc7dd0c9c5e336a6d89c9dcee2efc2a8",
+  "date": "2025-12-11",
+  "pr": "42178",
+  "title": "[Model] Add PaddleOCR-VL Model Support (#42178)",
+  "checkpoints": [
+   "PaddlePaddle/PaddleOCR-VL"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PaddlePaddle/PaddleOCR-VL",
+    "n_commits": 47,
+    "first": "2025-10-16",
+    "existed_before": true,
+    "rev": "7faba727a1c11ec07247fd41a52868ed966c7cb3",
+    "py": [
+     "configuration_paddleocr_vl.py",
+     "image_processing_paddleocr_vl.py",
+     "modeling_paddleocr_vl.py",
+     "processing_paddleocr_vl.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_paddleocr_vl.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "lasr",
+  "sha": "ff13eb668aa03f151ded71636d723f2e490ad967",
+  "date": "2025-12-05",
+  "pr": "42648",
+  "title": "Lasr model (#42648)",
+  "checkpoints": [
+   "google/medasr"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/medasr",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "fast_vlm",
+  "sha": "a649767573430f2f9dbc81ac3a801f8546740109",
+  "date": "2025-12-02",
+  "pr": "41112",
+  "title": "Add FastVLM (#41112)",
+  "checkpoints": [
+   "KamilaMila/FastVLM-7B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "KamilaMila/FastVLM-7B",
+    "n_commits": 5,
+    "first": "2025-09-24",
+    "existed_before": true,
+    "rev": "188ae63c204c762af941caabb7d32c221f54793d",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "ministral3",
+  "sha": "bf3f0ae70d0e902efab4b8517fce88f6697636ce",
+  "date": "2025-12-01",
+  "pr": "42498",
+  "title": "[Ministral 3] Add ministral 3 (#42498)",
+  "checkpoints": [
+   "mistralai/Ministral-3-8B-Base-2512"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "mistralai/Ministral-3-8B-Base-2512",
+    "n_commits": 5,
+    "first": "2025-12-02",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "t5gemma2",
+  "sha": "2375ddb426147f9e94e12be8d6a54f7a418e1e98",
+  "date": "2025-12-01",
+  "pr": "41834",
+  "title": "T5gemma2 (#41834)",
+  "checkpoints": [
+   "google/t5gemma-2-270m-270m"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/t5gemma-2-270m-270m",
+    "n_commits": 13,
+    "first": "2025-10-25",
+    "existed_before": true,
+    "rev": "f6246b48ef40cdfc12b0e4e62734ec37d538dc7a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "afmoe",
+  "sha": "cac0a28c83cf87b7a05495de3177099c635ba852",
+  "date": "2025-11-29",
+  "pr": "42168",
+  "title": "Add afmoe model (#42168)",
+  "checkpoints": [
+   "arcee-ai/Trinity-Mini"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "arcee-ai/Trinity-Mini",
+    "n_commits": 5,
+    "first": "2025-12-01",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "nanochat",
+  "sha": "7c8d72bde8fe7c362aa3294f4244a8dd67af0abf",
+  "date": "2025-11-27",
+  "pr": "41634",
+  "title": "[MODEL] Nanochat implementation (#41634)",
+  "checkpoints": [
+   "karpathy/nanochat-d32"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "karpathy/nanochat-d32",
+    "n_commits": 3,
+    "first": "2025-10-16",
+    "existed_before": true,
+    "rev": "016dba034c9c0ca9033ad1bc721bceff54680600",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "sam3",
+  "sha": "1fba72361e8e0e865d569f7cd15e5aa50b41ac9a",
+  "date": "2025-11-19",
+  "pr": "42285",
+  "title": "Add SAM3 to \ud83e\udd17 Transformers (#42285)",
+  "checkpoints": [
+   "facebook/sam3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sam3",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "sam3_tracker",
+  "sha": "1fba72361e8e0e865d569f7cd15e5aa50b41ac9a",
+  "date": "2025-11-19",
+  "pr": "42285",
+  "title": "Add SAM3 to \ud83e\udd17 Transformers (#42285)",
+  "checkpoints": [
+   "facebook/sam3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sam3",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "sam3_tracker_video",
+  "sha": "1fba72361e8e0e865d569f7cd15e5aa50b41ac9a",
+  "date": "2025-11-19",
+  "pr": "42285",
+  "title": "Add SAM3 to \ud83e\udd17 Transformers (#42285)",
+  "checkpoints": [
+   "facebook/sam3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sam3",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "sam3_video",
+  "sha": "1fba72361e8e0e865d569f7cd15e5aa50b41ac9a",
+  "date": "2025-11-19",
+  "pr": "42285",
+  "title": "Add SAM3 to \ud83e\udd17 Transformers (#42285)",
+  "checkpoints": [
+   "facebook/sam3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sam3",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "glm46v",
+  "sha": "66d57110f089789ae285cc9d54d3bf051123246b",
+  "date": "2025-11-15",
+  "pr": "42122",
+  "title": "GLM-V update with new processor (#42122)",
+  "checkpoints": [
+   "zai-org/GLM-4.1V-9B-Thinking"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-4.1V-9B-Thinking",
+    "n_commits": 12,
+    "first": "2025-06-28",
+    "existed_before": true,
+    "rev": "9e9a4c5e94f4a095c353f4152d520a2644a553b2",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "audioflamingo3",
+  "sha": "1709ed96e47f36fe926e2cd2556fa839b41c2afd",
+  "date": "2025-11-12",
+  "pr": "40290",
+  "title": "[models] Add AudioFlamingo3 integration (#40290)",
+  "checkpoints": [
+   "nvidia/audio-flamingo-3-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/audio-flamingo-3-hf",
+    "n_commits": 29,
+    "first": "2025-10-24",
+    "existed_before": true,
+    "rev": "2a267fe39e62cc38aecebec9991225b3b463ad6b",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "video_llama_3",
+  "sha": "cad74496ca19c463a5fcc0b35ef4a1c9da2b8c4e",
+  "date": "2025-10-13",
+  "pr": "40499",
+  "title": "[model] Add VideoLLaMA3 implementation (#40499)",
+  "checkpoints": [
+   "lkhl/VideoLLaMA3-2B-Image-HF"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "lkhl/VideoLLaMA3-2B-Image-HF",
+    "n_commits": 16,
+    "first": "2025-08-25",
+    "existed_before": true,
+    "rev": "8694f8ccf5df92ac306ed46149e1e96cb319d90e",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "cwm",
+  "sha": "0eae41ad36c2a9823bf3906eb9e332f125583998",
+  "date": "2025-10-09",
+  "pr": "41199",
+  "title": "Add Code World Model (CWM) (#41199)",
+  "checkpoints": [
+   "facebook/cwm"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/cwm",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "lfm2_moe",
+  "sha": "0c9a72e4576fe4c84077f066e585129c97bfd4e6",
+  "date": "2025-10-07",
+  "pr": "41401",
+  "title": "[Model] Lfm2Moe (#41401)",
+  "checkpoints": [
+   "LiquidAI/LFM2-8B-A1B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LiquidAI/LFM2-8B-A1B",
+    "n_commits": 33,
+    "first": "2025-10-07",
+    "existed_before": true,
+    "rev": "19a7cbaa0032db9a0f0e6c7ed5f0b5195424479e",
+    "py": [],
+    "auto_map": true,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "edgetam",
+  "sha": "bd37c453544e83eb875ed3608980a1660376007a",
+  "date": "2025-09-29",
+  "pr": "39800",
+  "title": "Add EdgeTAM (#39800)",
+  "checkpoints": [
+   "yonigozlan/EdgeTAM-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "yonigozlan/EdgeTAM-hf",
+    "n_commits": 4,
+    "first": "2025-09-26",
+    "existed_before": true,
+    "rev": "3bba6db2306211ec021b7bbd9e333f975f85dbce",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "edgetam_video",
+  "sha": "bd37c453544e83eb875ed3608980a1660376007a",
+  "date": "2025-09-29",
+  "pr": "39800",
+  "title": "Add EdgeTAM (#39800)",
+  "checkpoints": [
+   "yonigozlan/EdgeTAM-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "yonigozlan/EdgeTAM-hf",
+    "n_commits": 4,
+    "first": "2025-09-26",
+    "existed_before": true,
+    "rev": "3bba6db2306211ec021b7bbd9e333f975f85dbce",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "parakeet",
+  "sha": "a579de7f5e00a9fdb1e9828aa3ab78385959f231",
+  "date": "2025-09-25",
+  "pr": "39062",
+  "title": "Add Parakeet (#39062)",
+  "checkpoints": [
+   "nvidia/parakeet-ctc-1.1b",
+   "nvidia/parakeet-rnnt-0.6b",
+   "nvidia/parakeet-tdt-0.6b-v3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nvidia/parakeet-ctc-1.1b",
+    "n_commits": 16,
+    "first": "2023-12-28",
+    "existed_before": true,
+    "rev": "a707e818195cb97c8f7da2fc36b221a29f69a5db",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "nvidia/parakeet-rnnt-0.6b",
+    "n_commits": 12,
+    "first": "2023-12-28",
+    "existed_before": true,
+    "rev": "b8a90ce81e7b6d41486154c7b2d96935077806c8",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "nvidia/parakeet-tdt-0.6b-v3",
+    "n_commits": 28,
+    "first": "2025-08-04",
+    "existed_before": true,
+    "rev": "be0d803fd1970eca8627f5467c208118f0f6c171",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "qwen3_omni_moe",
+  "sha": "ebbcf00ad1b06fa87effe179d128e73390255844",
+  "date": "2025-09-21",
+  "pr": "41025",
+  "title": "Adding support for Qwen3Omni (#41025)",
+  "checkpoints": [
+   "Qwen/Qwen3-Omni-30B-A3B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+    "n_commits": 9,
+    "first": "2025-09-20",
+    "existed_before": true,
+    "rev": "06e43d97761b1e6cc0adc7746caef31d4d884e7f",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "blt",
+  "sha": "ddfa3d4402915b8aafd82b3135cb37af9a5d6b69",
+  "date": "2025-09-19",
+  "pr": "38579",
+  "title": "blt wip (#38579)",
+  "checkpoints": [
+   "itazap/blt-1b-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "itazap/blt-1b-hf",
+    "n_commits": 13,
+    "first": "2025-08-28",
+    "existed_before": true,
+    "rev": "91aa6b8e168046ad91e517d2191e1e974f50cc01",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "lfm2_vl",
+  "sha": "c532575795e4ccbf3c912a457528a9a60c0b94de",
+  "date": "2025-09-18",
+  "pr": "40624",
+  "title": "Add new model LFM2-VL (#40624)",
+  "checkpoints": [
+   "LiquidAI/LFM2-VL-1.6B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LiquidAI/LFM2-VL-1.6B",
+    "n_commits": 16,
+    "first": "2025-08-12",
+    "existed_before": true,
+    "rev": "057c4ae6a3cd3d09ac3e8e2a2a46dae6d9baf4c4",
+    "py": [
+     "modeling_lfm2_vl.py",
+     "processing_lfm2_vl.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_lfm2_vl.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "flex_olmo",
+  "sha": "449da6bb30911ad5bdc7d78d987c59d5db680aa0",
+  "date": "2025-09-18",
+  "pr": "40921",
+  "title": "Add FlexOlmo model (#40921)",
+  "checkpoints": [
+   "allenai/FlexOlmo-7x7B-1T"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "allenai/FlexOlmo-7x7B-1T",
+    "n_commits": 41,
+    "first": "2025-06-11",
+    "existed_before": true,
+    "rev": "47b9f7855a84c3e6f9da6f5bf81974f288a08d53",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "longcat_flash",
+  "sha": "6cade29278c4aee3f174f8950f97a3873bdb212f",
+  "date": "2025-09-17",
+  "pr": "40730",
+  "title": "Add LongCat-Flash (#40730)",
+  "checkpoints": [
+   "meituan-longcat/LongCat-Flash-Chat"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "meituan-longcat/LongCat-Flash-Chat",
+    "n_commits": 14,
+    "first": "2025-08-29",
+    "existed_before": true,
+    "rev": "426032a1247776af050b529af378f5232bc4f4d8",
+    "py": [
+     "configuration_longcat_flash.py",
+     "modeling_longcat_flash.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_longcat_flash.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "olmo3",
+  "sha": "d0af4269ec260b9c4aeeda24c346a469e44799e1",
+  "date": "2025-09-16",
+  "pr": "40778",
+  "title": "Add Olmo3 model (#40778)",
+  "checkpoints": [
+   "allenai/Olmo-3-7B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "allenai/Olmo-3-7B-Instruct",
+    "n_commits": 21,
+    "first": "2025-11-19",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "qwen3_vl",
+  "sha": "c0dbe095b0fdceff933dbca7978ed76716d97fb2",
+  "date": "2025-09-15",
+  "pr": "40795",
+  "title": "Adding Support for Qwen3-VL Series (#40795)",
+  "checkpoints": [
+   "Qwen/Qwen3-VL-4B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3-VL-4B-Instruct",
+    "n_commits": 9,
+    "first": "2025-10-11",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "qwen3_vl_moe",
+  "sha": "c0dbe095b0fdceff933dbca7978ed76716d97fb2",
+  "date": "2025-09-15",
+  "pr": "40795",
+  "title": "Adding Support for Qwen3-VL Series (#40795)",
+  "checkpoints": [
+   "Qwen/Qwen3-VL-30B-A3B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+    "n_commits": 6,
+    "first": "2025-09-30",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "vaultgemma",
+  "sha": "291772b6b5abb8966179be85af3b3b92acc5ecbf",
+  "date": "2025-09-12",
+  "pr": "40851",
+  "title": "add: differential privacy research model (#40851)",
+  "checkpoints": [
+   "google/vaultgemma-1b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/vaultgemma-1b",
+    "n_commits": 6,
+    "first": "2025-09-05",
+    "existed_before": true,
+    "rev": "f9624dafc1760cb2f6039e86e12055d6559d7abb",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "ministral",
+  "sha": "0f1b128d3359a26bd18be99c26d7f04fb3cba914",
+  "date": "2025-09-11",
+  "pr": "40247",
+  "title": "\u26a0\ufe0f \ud83d\udd34 Add ministral model (#40247)",
+  "checkpoints": [
+   "mistralai/Ministral-8B-Instruct-2410"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "mistralai/Ministral-8B-Instruct-2410",
+    "n_commits": 16,
+    "first": "2024-10-16",
+    "existed_before": true,
+    "rev": "2f494a194c5b980dfb9772cb92d26cbb671fce5a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "qwen3_next",
+  "sha": "b9282355bea846b54ed850a066901496b19da654",
+  "date": "2025-09-09",
+  "pr": "40771",
+  "title": "Adding Support for Qwen3-Next (#40771)",
+  "checkpoints": [
+   "Qwen/Qwen3-Next-80B-A3B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "n_commits": 13,
+    "first": "2025-09-09",
+    "existed_before": true,
+    "rev": "21dee279a2005c54c9823b5d498ea0a58d43f574",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "apertus",
+  "sha": "d10603f701986a892aa5172f1144d6becbb9297a",
+  "date": "2025-08-28",
+  "pr": "39381",
+  "title": "Add Apertus (#39381)",
+  "checkpoints": [
+   "swiss-ai/Apertus-8B-Instruct-2509"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "swiss-ai/Apertus-8B-Instruct-2509",
+    "n_commits": 20,
+    "first": "2025-08-13",
+    "existed_before": true,
+    "rev": "00e43f374398e5b379ef88bbe3791874a8bca4b1",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "seed_oss",
+  "sha": "56d68c6706ee052b445e1e476056ed92ac5eb383",
+  "date": "2025-08-22",
+  "pr": "40272",
+  "title": "Addiing ByteDance Seed Seed-OSS (#40272)",
+  "checkpoints": [
+   "ByteDance-Seed/Seed-OSS-36B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+    "n_commits": 9,
+    "first": "2025-08-20",
+    "existed_before": true,
+    "rev": "6f42c8b5bf8f3f687bd6fb28833da03a19867ce8",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "hunyuan_v1_dense",
+  "sha": "cf487cdf1f61dae1465b4dff20a693a9b6ad6aff",
+  "date": "2025-08-22",
+  "pr": "39606",
+  "title": "HunYuan opensource (#39606)",
+  "checkpoints": [
+   "tencent/Hunyuan-7B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tencent/Hunyuan-7B-Instruct",
+    "n_commits": 30,
+    "first": "2025-07-30",
+    "existed_before": true,
+    "rev": "01f52507589627ea5c871eaef7b3e11db8b854ac",
+    "py": [
+     "tokenization_hy.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "hunyuan_v1_moe",
+  "sha": "cf487cdf1f61dae1465b4dff20a693a9b6ad6aff",
+  "date": "2025-08-22",
+  "pr": "39606",
+  "title": "HunYuan opensource (#39606)",
+  "checkpoints": [
+   "tencent/Hunyuan-A13B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tencent/Hunyuan-A13B-Instruct",
+    "n_commits": 104,
+    "first": "2025-06-25",
+    "existed_before": true,
+    "rev": "290ddb9a56ed23c2c83a1c8081533e58925df952",
+    "py": [
+     "configuration_hunyuan.py",
+     "hunyuan.py",
+     "modeling_hunyuan.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_hunyuan.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "florence2",
+  "sha": "ca543f822f73ebc69b00835c74ae927d9730b6f5",
+  "date": "2025-08-20",
+  "pr": "38188",
+  "title": "Add support for Florence-2 (#38188)",
+  "checkpoints": [
+   "florence-community/Florence-2-base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "florence-community/Florence-2-base",
+    "n_commits": 6,
+    "first": "2025-09-11",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "metaclip_2",
+  "sha": "1d4609173780c973c2f52ee21249856724277922",
+  "date": "2025-08-20",
+  "pr": "39826",
+  "title": "Add MetaCLIP 2 (#39826)",
+  "checkpoints": [
+   "facebook/metaclip-2-worldwide-huge-quickgelu"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/metaclip-2-worldwide-huge-quickgelu",
+    "n_commits": 14,
+    "first": "2025-07-31",
+    "existed_before": true,
+    "rev": "c139061af7b10fdb2e754b60d2b1182a3d5526c2",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "kosmos2_5",
+  "sha": "5b3b7ea4720bec9775c28a986b038245eb7e9c36",
+  "date": "2025-08-19",
+  "pr": "31711",
+  "title": "Add Kosmos-2.5 (#31711)",
+  "checkpoints": [
+   "microsoft/kosmos-2.5",
+   "microsoft/kosmos2.5"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "microsoft/kosmos-2.5",
+    "n_commits": 19,
+    "first": "2024-05-13",
+    "existed_before": true,
+    "rev": "2e3368171ea9b5117da97128a063560715c2052b",
+    "py": [
+     "md.py",
+     "ocr.py"
+    ],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "microsoft/kosmos2.5",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "ovis2",
+  "sha": "47938f8f8df23c01248a417cd031c2b4b16a2da5",
+  "date": "2025-08-18",
+  "pr": "37088",
+  "title": "Add Ovis2 model and processor implementation (#37088)",
+  "checkpoints": [
+   "thisisiron/Ovis2-1B-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "thisisiron/Ovis2-1B-hf",
+    "n_commits": 6,
+    "first": "2025-03-28",
+    "existed_before": true,
+    "rev": "49766338d6d12008dfbeb900411c4b33536fb4fc",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "xcodec",
+  "sha": "3f4c85fef06549d8e5f11b1931f178419e1913cd",
+  "date": "2025-08-15",
+  "pr": "38248",
+  "title": "Add X-Codec model (#38248)",
+  "checkpoints": [
+   "Manel/X-Codec"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Manel/X-Codec",
+    "n_commits": 5,
+    "first": "2025-04-23",
+    "existed_before": true,
+    "rev": "12c89aed4c2c6ea9df96ca67e6d3848f8df8069d",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "dinov3_convnext",
+  "sha": "6f259bc83e518c281877cfc90efe61bf8a79bba0",
+  "date": "2025-08-14",
+  "pr": "40167",
+  "title": "Fix docs typo (#40167)",
+  "checkpoints": [
+   "facebook/dinov3-convnext-tiny-pretrain-lvd1689m"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/dinov3-convnext-tiny-pretrain-lvd1689m",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "dinov3_vit",
+  "sha": "6f259bc83e518c281877cfc90efe61bf8a79bba0",
+  "date": "2025-08-14",
+  "pr": "40167",
+  "title": "Fix docs typo (#40167)",
+  "checkpoints": [
+   "facebook/dinov3-vits16-pretrain-lvd1689m"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/dinov3-vits16-pretrain-lvd1689m",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "sam2",
+  "sha": "68a13cd4a65d0624a5b87827c6e0709a882613f0",
+  "date": "2025-08-13",
+  "pr": "32317",
+  "title": "Add Segment Anything 2 (SAM2) (#32317)",
+  "checkpoints": [
+   "facebook/sam2.1-hiera-tiny"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sam2.1-hiera-tiny",
+    "n_commits": 2,
+    "first": "2024-09-24",
+    "existed_before": true,
+    "rev": "36f406a75c9be63c7f429da63246273f028c6fd4",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "sam2_video",
+  "sha": "68a13cd4a65d0624a5b87827c6e0709a882613f0",
+  "date": "2025-08-13",
+  "pr": "32317",
+  "title": "Add Segment Anything 2 (SAM2) (#32317)",
+  "checkpoints": [
+   "facebook/sam2_video.1-hiera-tiny",
+   "facebook/sam2.1-hiera-tiny"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sam2_video.1-hiera-tiny",
+    "error": "RepositoryNotFoundError"
+   },
+   {
+    "repo": "facebook/sam2.1-hiera-tiny",
+    "n_commits": 2,
+    "first": "2024-09-24",
+    "existed_before": true,
+    "rev": "36f406a75c9be63c7f429da63246273f028c6fd4",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "glm4v_moe",
+  "sha": "7b20915f4e36a801873a26351b8b030c4d8d7b3b",
+  "date": "2025-08-08",
+  "pr": "39805",
+  "title": "GLM-4.5V Model Support (#39805)",
+  "checkpoints": [
+   "zai-org/GLM-4.5V",
+   "zai-org/GLM-4.1V-9B-Thinking"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-4.5V",
+    "n_commits": 13,
+    "first": "2025-08-10",
+    "existed_before": false
+   },
+   {
+    "repo": "zai-org/GLM-4.1V-9B-Thinking",
+    "n_commits": 12,
+    "first": "2025-06-28",
+    "existed_before": true,
+    "rev": "b627c82cd8fc9175ff2b82b33fb439eba260055f",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "gpt_oss",
+  "sha": "7c38d8fc23146e732d4098760bdcb27d7d12c90c",
+  "date": "2025-08-05",
+  "pr": "39923",
+  "title": "Add GPT OSS model from OpenAI  (#39923)",
+  "checkpoints": [
+   "openai/gpt-oss-20b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "openai/gpt-oss-20b",
+    "n_commits": 16,
+    "first": "2025-08-04",
+    "existed_before": true,
+    "rev": "bbf09307421df45099c1e7dcbd64e3106ce5b403",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "mm_grounding_dino",
+  "sha": "3951d4ad5d426b3e062e81fb71bf747cdfb357c1",
+  "date": "2025-08-01",
+  "pr": "37925",
+  "title": "Add MM Grounding DINO (#37925)",
+  "checkpoints": [
+   "openmmlab-community/mm_grounding_dino_tiny_o365v1_goldg_v3det"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "openmmlab-community/mm_grounding_dino_tiny_o365v1_goldg_v3det",
+    "n_commits": 5,
+    "first": "2025-04-24",
+    "existed_before": true,
+    "rev": "ef2053aa1e0cc9d9cee1df31ca919ee9aae4fc8e",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "cohere2_vision",
+  "sha": "e1688d28d3cce0b3e4c59e99fb970801970231c1",
+  "date": "2025-07-31",
+  "pr": "39810",
+  "title": "[Model] Cohere2 Vision (#39810)",
+  "checkpoints": [
+   "CohereLabs/command-a-vision-07-2025"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "CohereLabs/command-a-vision-07-2025",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "exaone4",
+  "sha": "c06d4cd6ce870ea353afec8d12678206a7f2ba61",
+  "date": "2025-07-25",
+  "pr": "39129",
+  "title": "Add EXAONE 4.0 model (#39129)",
+  "checkpoints": [
+   "LGAI-EXAONE/EXAONE-4.0-32B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LGAI-EXAONE/EXAONE-4.0-32B",
+    "n_commits": 11,
+    "first": "2025-07-15",
+    "existed_before": true,
+    "rev": "df31f67393fa1019d2ef736f2acffef9437b506c",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "xlstm",
+  "sha": "6630c5b714048206ce51306fdcff479803f7f4c2",
+  "date": "2025-07-25",
+  "pr": "39665",
+  "title": "Add xlstm model (#39665)",
+  "checkpoints": [
+   "NX-AI/xLSTM-7b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "NX-AI/xLSTM-7b",
+    "n_commits": 15,
+    "first": "2024-12-11",
+    "existed_before": true,
+    "rev": "8c5476860be2a57eb65634679fd6739d17edea7c",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "deepseek_vl",
+  "sha": "69cff312f5c8026fea13029bb45b139385a88b4c",
+  "date": "2025-07-25",
+  "pr": "36248",
+  "title": "Add support for DeepseekAI's DeepseekVL (#36248)",
+  "checkpoints": [
+   "deepseek-community/deepseek-vl-1.3b-chat"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "deepseek-community/deepseek-vl-1.3b-chat",
+    "n_commits": 6,
+    "first": "2025-06-12",
+    "existed_before": true,
+    "rev": "50681228a609f8a9036d7ef1f0be0136856f9cef",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "deepseek_vl_hybrid",
+  "sha": "69cff312f5c8026fea13029bb45b139385a88b4c",
+  "date": "2025-07-25",
+  "pr": "36248",
+  "title": "Add support for DeepseekAI's DeepseekVL (#36248)",
+  "checkpoints": [
+   "deepseek-community/deepseek-vl-7b-chat"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "deepseek-community/deepseek-vl-7b-chat",
+    "n_commits": 6,
+    "first": "2025-06-12",
+    "existed_before": true,
+    "rev": "a8bdcfa04ba22c4525ed36300fc6196df9c904cf",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "evolla",
+  "sha": "45c7bfb1571160d2c06b880073a5c73e6bfa3677",
+  "date": "2025-07-25",
+  "pr": "36232",
+  "title": "Add evolla rebase main (#36232)",
+  "checkpoints": [
+   "westlake-repl/Evolla-10B-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "westlake-repl/Evolla-10B-hf",
+    "n_commits": 21,
+    "first": "2025-02-14",
+    "existed_before": true,
+    "rev": "8b8c052e92a915ff81cbbbe961cc3641fe6bcd9c",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "efficientloftr",
+  "sha": "a88ea9cbc89ec1bb4f4ddba95b471a7fb89c14fe",
+  "date": "2025-07-22",
+  "pr": "36355",
+  "title": "Add EfficientLoFTR model (#36355)",
+  "checkpoints": [
+   "zju-community/efficientloftr"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zju-community/efficientloftr",
+    "n_commits": 7,
+    "first": "2025-07-17",
+    "existed_before": true,
+    "rev": "8f72bf23b71cf45fc643e6385819628ac82dae49",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "ernie4_5",
+  "sha": "b4115a426eb284ccf4494d90aba3d264ccbd6f25",
+  "date": "2025-07-21",
+  "pr": "39228",
+  "title": "[`Ernie 4.5`] Add ernie text models (#39228)",
+  "checkpoints": [
+   "baidu/ERNIE-4.5-0.3B-PT"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "baidu/ERNIE-4.5-0.3B-PT",
+    "n_commits": 26,
+    "first": "2025-06-28",
+    "existed_before": true,
+    "rev": "6f310457bc21bc0beb1b29e85815bc4c409268f1",
+    "py": [
+     "configuration_ernie4_5.py",
+     "modeling_ernie4_5.py",
+     "tokenization_ernie4_5.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_ernie4_5.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "ernie4_5_moe",
+  "sha": "b4115a426eb284ccf4494d90aba3d264ccbd6f25",
+  "date": "2025-07-21",
+  "pr": "39228",
+  "title": "[`Ernie 4.5`] Add ernie text models (#39228)",
+  "checkpoints": [
+   "baidu/ERNIE-4.5-21B-A3B-PT"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "baidu/ERNIE-4.5-21B-A3B-PT",
+    "n_commits": 38,
+    "first": "2025-06-28",
+    "existed_before": true,
+    "rev": "25a6467243b73405beb9fb1a327ec6368af6e82a",
+    "py": [
+     "configuration_ernie4_5_moe.py",
+     "modeling_ernie4_5_moe.py",
+     "tokenization_ernie4_5.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_ernie4_5_moe.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "glm4_moe",
+  "sha": "39ba5f3cc28b432113704167bc1c0cb5bd1cf671",
+  "date": "2025-07-21",
+  "pr": "39393",
+  "title": "GLM-4 Update (#39393)",
+  "checkpoints": [
+   "zai-org/GLM-4.5"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-4.5",
+    "n_commits": 12,
+    "first": "2025-07-20",
+    "existed_before": true,
+    "rev": "c066022c3011e90154313ffc7cdf44b945be69c5",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "voxtral",
+  "sha": "967045082faaaaf3d653bfe665080fd746b2bb60",
+  "date": "2025-07-18",
+  "pr": "39429",
+  "title": "Add voxtral (#39429)",
+  "checkpoints": [
+   "mistralai/Voxtral-Mini-3B-2507"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "mistralai/Voxtral-Mini-3B-2507",
+    "n_commits": 21,
+    "first": "2025-07-15",
+    "existed_before": true,
+    "rev": "c63c83ed2e3bbb75da6f2bf67f9a499690c1e689",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "modernbert_decoder",
+  "sha": "0e4b7938d0e965362973797f47ad2b85f605a96a",
+  "date": "2025-07-15",
+  "pr": "38967",
+  "title": "Add ModernBERT Decoder Models - ModernBERT, but trained with CLM! (#38967)",
+  "checkpoints": [
+   "blab-jhu/test-32m-dec"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "blab-jhu/test-32m-dec",
+    "n_commits": 8,
+    "first": "2025-01-28",
+    "existed_before": true,
+    "rev": "cad16cec272968e717fef59dee34fc33473bf731",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "perception_lm",
+  "sha": "bf607f6d3bd7bf95aaa1094c3a51c3476e4ddc29",
+  "date": "2025-07-11",
+  "pr": "37878",
+  "title": "PerceptionLM (#37878)",
+  "checkpoints": [
+   "facebook/Perception-LM-1B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/Perception-LM-1B",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "lfm2",
+  "sha": "9682d07f92bffcc2d091a32cfbb3692884e7cacd",
+  "date": "2025-07-10",
+  "pr": "39340",
+  "title": "LFM2 (#39340)",
+  "checkpoints": [
+   "LiquidAI/LFM2-1.2B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LiquidAI/LFM2-1.2B",
+    "n_commits": 31,
+    "first": "2025-07-10",
+    "existed_before": true,
+    "rev": "1f6a681771e28ba0ea43cb1538ba1b7b66bf865a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "deepseek_v2",
+  "sha": "c98090420431e49d5cab8f41b1cb5426a8b87e5a",
+  "date": "2025-07-09",
+  "pr": "36400",
+  "title": "Add DeepSeek V2 Model into Transformers (#36400)",
+  "checkpoints": [
+   "deepseek-ai/DeepSeek-V2-Lite"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "deepseek-ai/DeepSeek-V2-Lite",
+    "n_commits": 21,
+    "first": "2024-05-15",
+    "existed_before": true,
+    "rev": "604d5664dddd88a0433dbae533b7fe9472482de0",
+    "py": [
+     "configuration_deepseek.py",
+     "modeling_deepseek.py",
+     "tokenization_deepseek_fast.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_deepseek.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "aimv2",
+  "sha": "fbdaa7b099e4253be4175e0201cd477e9de05363",
+  "date": "2025-07-08",
+  "pr": "36625",
+  "title": "Add Aimv2 model (#36625)",
+  "checkpoints": [
+   "apple/aimv2-large-patch14-224-lit"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "apple/aimv2-large-patch14-224-lit",
+    "n_commits": 8,
+    "first": "2024-11-20",
+    "existed_before": true,
+    "rev": "b17c109df4f9dbb941074073ad3771c28df5c826",
+    "py": [
+     "configuration_aimv2.py",
+     "modeling_aimv2.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_aimv2.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "doge",
+  "sha": "d8590b4b0c84094277c1a7ffc2e8a9f3baa7f3a1",
+  "date": "2025-07-08",
+  "pr": "35891",
+  "title": "Add Doge model (#35891)",
+  "checkpoints": [
+   "SmallDoge/Doge-320M"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "SmallDoge/Doge-320M",
+    "n_commits": 21,
+    "first": "2025-03-10",
+    "existed_before": true,
+    "rev": "f98f3f9ad56ec252fd4ea82bcbd9ef7305561c52",
+    "py": [
+     "configuration_doge.py",
+     "modeling_doge.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_doge.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "eomt",
+  "sha": "1750c518dda15a8b81cff276292674d61152dbf5",
+  "date": "2025-06-27",
+  "pr": "37610",
+  "title": "\u2728 Add EoMT Model ||  \ud83d\udea8 Fix Mask2Former loss calculation (#37610)",
+  "checkpoints": [
+   "tue-mps/coco_panoptic_eomt_large_640"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tue-mps/coco_panoptic_eomt_large_640",
+    "n_commits": 14,
+    "first": "2025-03-26",
+    "existed_before": true,
+    "rev": "8e06a2928914e8a21a5058fcb19faaf503e7c0b0",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "gemma3n",
+  "sha": "c63cfd6a833d629a74c098933017c61dd755969d",
+  "date": "2025-06-26",
+  "pr": "39059",
+  "title": "Gemma 3n (#39059)",
+  "checkpoints": [
+   "google/gemma-3n-E4B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/gemma-3n-E4B",
+    "n_commits": 4,
+    "first": "2025-06-25",
+    "existed_before": true,
+    "rev": "562ec4763d7e12d9044493cc43df3e146d3b23fa",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "dia",
+  "sha": "583db52bc6d5415a205724776136d094ff70c9a4",
+  "date": "2025-06-26",
+  "pr": "38405",
+  "title": "Add Dia model (#38405)",
+  "checkpoints": [
+   "nari-labs/Dia-1.6B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "nari-labs/Dia-1.6B",
+    "n_commits": 24,
+    "first": "2025-04-20",
+    "existed_before": true,
+    "rev": "257bc72f9b78182ccc6fa07675a9ae4c1a44e2cd",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "smollm3",
+  "sha": "dad0e87c79d338f41176166b2e1e0591a87a81a1",
+  "date": "2025-06-25",
+  "pr": "38755",
+  "title": "Add SmolLM3 (#38755)",
+  "checkpoints": [
+   "HuggingFaceTB/SmolLM3-3B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "HuggingFaceTB/SmolLM3-3B",
+    "n_commits": 41,
+    "first": "2025-07-08",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "dots1",
+  "sha": "7503cb911356abce1fc3b614193bd4384fee89cc",
+  "date": "2025-06-25",
+  "pr": "38143",
+  "title": "[Model] add dots1 (#38143)",
+  "checkpoints": [
+   "rednote-hilab/dots.llm1.base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "rednote-hilab/dots.llm1.base",
+    "n_commits": 8,
+    "first": "2026-10-06",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "t5gemma",
+  "sha": "3ef889690649c082849c667be17b757c32955229",
+  "date": "2025-06-25",
+  "pr": "38332",
+  "title": "Encoder-Decoder Gemma (#38332)",
+  "checkpoints": [
+   "google/t5_gemma_module-7b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/t5_gemma_module-7b",
+    "error": "RepositoryNotFoundError"
+   }
+  ]
+ },
+ {
+  "model": "glm4v",
+  "sha": "af9870265e817e57541d90c1797cb68959eb7b1e",
+  "date": "2025-06-25",
+  "pr": "38431",
+  "title": "GLM-4.1V Model support (#38431)",
+  "checkpoints": [
+   "zai-org/GLM-4.1V-9B-Thinking"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-4.1V-9B-Thinking",
+    "n_commits": 12,
+    "first": "2025-06-28",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "stt",
+  "sha": "6bdd4ec95264e5d8f219cfe4ee29ea9b42474bb7",
+  "date": "2025-06-24",
+  "pr": "38909",
+  "title": "Add kyutai stt (#38909)",
+  "checkpoints": [],
+  "exists_now": false,
+  "hub": []
+ },
+ {
+  "model": "arcee",
+  "sha": "71de20b818c3aa9715fb3d0e26f448ec534b03d2",
+  "date": "2025-06-24",
+  "pr": "38621",
+  "title": "Add Arcee model support (#38621)",
+  "checkpoints": [
+   "arcee-ai/AFM-4.5B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "arcee-ai/AFM-4.5B",
+    "n_commits": 19,
+    "first": "2025-07-29",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "lightglue",
+  "sha": "e5a9ce48f711b1f26eef3f7047a13b8235e4a71b",
+  "date": "2025-06-17",
+  "pr": "31718",
+  "title": "Add LightGlue model (#31718)",
+  "checkpoints": [
+   "ETH-CVG/lightglue_superpoint"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ETH-CVG/lightglue_superpoint",
+    "n_commits": 12,
+    "first": "2025-02-20",
+    "existed_before": true,
+    "rev": "1887a6c2ae412d395037db99591ba4dc9a778066",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "vjepa2",
+  "sha": "84710a4291c3ca4d4b3d65d5a011ff83af243c1d",
+  "date": "2025-06-11",
+  "pr": "38746",
+  "title": "Add V-JEPA 2 (#38746)",
+  "checkpoints": [
+   "facebook/vjepa2-vitl-fpc64-256"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/vjepa2-vitl-fpc64-256",
+    "n_commits": 4,
+    "first": "2025-06-11",
+    "existed_before": true,
+    "rev": "782cad603941c8e1ab643579d1fcff514372b3f6",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "minimax",
+  "sha": "55736eea9939620b62e0f6660d1dd4f3e9e12ebd",
+  "date": "2025-06-04",
+  "pr": "35831",
+  "title": "Add support for MiniMax's MiniMax-Text-01 (#35831)",
+  "checkpoints": [
+   "MiniMaxAI/MiniMax-Text-01-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "MiniMaxAI/MiniMax-Text-01-hf",
+    "n_commits": 5,
+    "first": "2025-06-03",
+    "existed_before": true,
+    "rev": "4402802a3e8591f4fad45d0a949fa8926d4b2e01",
+    "py": [
+     "configuration_minimax_text_01.py",
+     "main.py",
+     "modeling_minimax_text_01.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_minimax_text_01.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "colqwen2",
+  "sha": "c72ba6944171e2e6dd4f4a93d61b24fa52b718f5",
+  "date": "2025-06-02",
+  "pr": "35778",
+  "title": "Add ColQwen2 to \ud83e\udd17 transformers (#35778)",
+  "checkpoints": [
+   "vidore/colqwen2-v1.0-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "vidore/colqwen2-v1.0-hf",
+    "n_commits": 19,
+    "first": "2025-02-11",
+    "existed_before": true,
+    "rev": "0d3e414967fde994dd99a0ccc29bcb34b5355712",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "falcon_h1",
+  "sha": "6829936ee0a32928f248f2d98341952c80f7572a",
+  "date": "2025-05-21",
+  "pr": "38249",
+  "title": "[MODEL] Add Falcon H1 (#38249)",
+  "checkpoints": [
+   "tiiuae/Falcon-H1-1.5B-Deep-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "tiiuae/Falcon-H1-1.5B-Deep-Instruct",
+    "n_commits": 14,
+    "first": "2025-05-01",
+    "existed_before": true,
+    "rev": "30bd55da1221b5d275f29a6ea1b7a46e9981378a",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "csm",
+  "sha": "798f948e88fd0b93fc515ec6b96e0503b78ad6ba",
+  "date": "2025-05-07",
+  "pr": "36719",
+  "title": "Add CSM model (#36719)",
+  "checkpoints": [
+   "sesame/csm-1b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "sesame/csm-1b",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "granitemoehybrid",
+  "sha": "471958b6208bb9e94e6305d279fad9a05aa42c36",
+  "date": "2025-05-06",
+  "pr": "37658",
+  "title": "Add GraniteMoeHybrid support for 4.0 (#37658)",
+  "checkpoints": [
+   "ibm-granite/granite-speech-3.2-8b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-speech-3.2-8b",
+    "n_commits": 43,
+    "first": "2025-03-26",
+    "existed_before": true,
+    "rev": "d5835026ead54ba48927de4f6ed12b67848444f3",
+    "py": [
+     "configuration_granite_speech.py",
+     "modeling_granite_speech.py",
+     "processing_granite_speech.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_granite_speech.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "d_fine",
+  "sha": "4abeb50f6e7b5ca7e63f80686cdd74e7b6b03e63",
+  "date": "2025-04-29",
+  "pr": "36261",
+  "title": "Add D-FINE Model into Transformers (#36261)",
+  "checkpoints": [
+   "ustc-community/dfine-xlarge-coco"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ustc-community/dfine-xlarge-coco",
+    "n_commits": 29,
+    "first": "2025-02-06",
+    "existed_before": true,
+    "rev": "034b9f91b082bc6daec24c7e05533e9f0b8026e6",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "hgnet_v2",
+  "sha": "4abeb50f6e7b5ca7e63f80686cdd74e7b6b03e63",
+  "date": "2025-04-29",
+  "pr": "36261",
+  "title": "Add D-FINE Model into Transformers (#36261)",
+  "checkpoints": [
+   "ustc-community/dfine_x_coco"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ustc-community/dfine_x_coco",
+    "n_commits": 29,
+    "first": "2025-02-06",
+    "existed_before": true,
+    "rev": "034b9f91b082bc6daec24c7e05533e9f0b8026e6",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "sam_hq",
+  "sha": "65e940208c38ebf82b5d7a2441eec361d2c968b1",
+  "date": "2025-04-28",
+  "pr": "35147",
+  "title": "Samhq model addition  (#35147)",
+  "checkpoints": [
+   "syscv-community/sam-hq-vit-base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "syscv-community/sam-hq-vit-base",
+    "n_commits": 11,
+    "first": "2025-02-18",
+    "existed_before": true,
+    "rev": "89ff8969ac8104bc92a38b598a0b78e3fb27bdd4",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "bitnet",
+  "sha": "b262680af446ce012f43a44f20d97f8a2abba3bd",
+  "date": "2025-04-28",
+  "pr": "37742",
+  "title": "Add Bitnet model (#37742)",
+  "checkpoints": [
+   "microsoft/bitnet-b1.58-2B-4T"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "microsoft/bitnet-b1.58-2B-4T",
+    "n_commits": 19,
+    "first": "2025-04-14",
+    "existed_before": true,
+    "rev": "3f27a63acb2519e394c0b31a37039d2ea6a31a34",
+    "py": [],
+    "auto_map": true,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "internvl",
+  "sha": "a245011252d18ba319d181f23b657a3b4862ff3c",
+  "date": "2025-04-18",
+  "pr": "35968",
+  "title": "Add InternVL (2.5 MPO) (#35968)",
+  "checkpoints": [
+   "OpenGVLab/InternVL3-1B-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "OpenGVLab/InternVL3-1B-hf",
+    "n_commits": 12,
+    "first": "2025-04-18",
+    "existed_before": true,
+    "rev": "8f04f4443b45cb6ded623af67a885b304e1c662e",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "janus",
+  "sha": "a2ef3cf5379d35da68e58c54e7981f7998ab8f1b",
+  "date": "2025-04-17",
+  "pr": "36053",
+  "title": "Add Janus model (#36053)",
+  "checkpoints": [
+   "deepseek-community/Janus-Pro-1B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "deepseek-community/Janus-Pro-1B",
+    "n_commits": 13,
+    "first": "2025-03-01",
+    "existed_before": true,
+    "rev": "d0e160b58810fb0982721619076f2cb50ec8d744",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "timesfm",
+  "sha": "a91020aed0b15794d0842e5799ec9d360e939f4e",
+  "date": "2025-04-16",
+  "pr": "34082",
+  "title": "Add TimesFM Time Series Forecasting Model (#34082)",
+  "checkpoints": [
+   "google/timesfm-2.0-500m-pytorch"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/timesfm-2.0-500m-pytorch",
+    "n_commits": 7,
+    "first": "2024-12-24",
+    "existed_before": true,
+    "rev": "dc2443792ce5516872b89b37cf1bc058c3bf0c10",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "mlcd",
+  "sha": "6f7ea1cf006414231610906e7710a84281960c24",
+  "date": "2025-04-15",
+  "pr": "36182",
+  "title": "Add MLCD model (#36182)",
+  "checkpoints": [
+   "DeepGlint-AI/mlcd-vit-bigG-patch14-336"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "DeepGlint-AI/mlcd-vit-bigG-patch14-336",
+    "n_commits": 7,
+    "first": "2025-01-26",
+    "existed_before": true,
+    "rev": "2ddb78b3b2e5c578aa9afbe1821d11ae3719d749",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "qwen2_5_omni",
+  "sha": "4b8c6d4cf8c779bf0895deb980669f5b2cb5d182",
+  "date": "2025-04-14",
+  "pr": "36752",
+  "title": "Add Qwen2.5-Omni (#36752)",
+  "checkpoints": [
+   "Qwen/Qwen2.5-Omni-7B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen2.5-Omni-7B",
+    "n_commits": 16,
+    "first": "2025-03-22",
+    "existed_before": true,
+    "rev": "dc4921a57347e9f81190db97fd9f73166f2229ea",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "granite_speech",
+  "sha": "623d395affc9099d0ad0223754097c1ad9b9f817",
+  "date": "2025-04-11",
+  "pr": "36801",
+  "title": "Add Granite Speech Support (#36801)",
+  "checkpoints": [
+   "ibm-granite/granite-speech-3.3-2b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-speech-3.3-2b",
+    "n_commits": 24,
+    "first": "2025-04-28",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "glm4",
+  "sha": "e3eda6d18864045c2e8a1884914dbeda4998acbe",
+  "date": "2025-04-09",
+  "pr": "37388",
+  "title": "Add glm4 (#37388)",
+  "checkpoints": [
+   "zai-org/GLM-OCR",
+   "THUDM/GLM-4-9B-0414"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "zai-org/GLM-OCR",
+    "n_commits": 13,
+    "first": "2026-01-30",
+    "existed_before": false
+   },
+   {
+    "repo": "THUDM/GLM-4-9B-0414",
+    "n_commits": 7,
+    "first": "2025-04-07",
+    "existed_before": true,
+    "rev": "b822ba476ebf7539c3c35c13488481f59dc8b436",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "llama4",
+  "sha": "25b7f272347a93d6fb73cad126f6f6dc88e8ce89",
+  "date": "2025-04-05",
+  "pr": "37307",
+  "title": "Add llama4 (#37307)",
+  "checkpoints": [
+   "meta-llama/Llama-4-Scout-17B-16E",
+   "meta-llama/Llama-3.2-11B-Vision"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "meta-llama/Llama-4-Scout-17B-16E",
+    "n_commits": 8,
+    "first": "2025-04-05",
+    "existed_before": true,
+    "rev": "52de2dc7f0d084cd31b159cdc77a387f223ab834",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "meta-llama/Llama-3.2-11B-Vision",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "qwen3",
+  "sha": "6acd5aecb34b579729c29a26aa470f92081d88fa",
+  "date": "2025-03-31",
+  "pr": "36878",
+  "title": "Adding Qwen3 and Qwen3MoE (#36878)",
+  "checkpoints": [
+   "Qwen/Qwen3-8B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3-8B",
+    "n_commits": 18,
+    "first": "2025-04-27",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "qwen3_moe",
+  "sha": "6acd5aecb34b579729c29a26aa470f92081d88fa",
+  "date": "2025-03-31",
+  "pr": "36878",
+  "title": "Adding Qwen3 and Qwen3MoE (#36878)",
+  "checkpoints": [
+   "Qwen/Qwen3-30B-A3B-Base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen3-30B-A3B-Base",
+    "n_commits": 11,
+    "first": "2025-04-28",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "deepseek_v3",
+  "sha": "eca74d13677e7bba69f7f7bcdc1d05e54f77a41a",
+  "date": "2025-03-28",
+  "pr": "35926",
+  "title": "[WIP] add deepseek-v3 (#35926)",
+  "checkpoints": [
+   "deepseek-ai/DeepSeek-V3",
+   "bzantium/tiny-deepseek-v3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "deepseek-ai/DeepSeek-V3",
+    "n_commits": 19,
+    "first": "2024-12-25",
+    "existed_before": true,
+    "rev": "e815299b0bcbac849fa540c768ef21845365c9eb",
+    "py": [
+     "configuration_deepseek.py",
+     "inference/convert.py",
+     "inference/fp8_cast_bf16.py",
+     "inference/generate.py",
+     "inference/kernel.py",
+     "inference/model.py",
+     "modeling_deepseek.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_deepseek.py"
+    ]
+   },
+   {
+    "repo": "bzantium/tiny-deepseek-v3",
+    "n_commits": 4,
+    "first": "2025-01-29",
+    "existed_before": true,
+    "rev": "634c1d1f51816415fa371e51281e435ce4422469",
+    "py": [
+     "configuration_deepseek.py",
+     "modeling_deepseek.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_deepseek.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "phi4_multimodal",
+  "sha": "4303d88c097d39e138f47a7946e46943d99bdfdf",
+  "date": "2025-03-25",
+  "pr": "36939",
+  "title": "Add Phi4 multimodal (#36939)",
+  "checkpoints": [
+   "microsoft/Phi-4-multimodal-instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "microsoft/Phi-4-multimodal-instruct",
+    "n_commits": 35,
+    "first": "2025-02-24",
+    "existed_before": true,
+    "rev": "49434512b7724a18ba0631ca296ed4dfbd9e29c9",
+    "py": [
+     "configuration_phi4mm.py",
+     "modeling_phi4mm.py",
+     "processing_phi4mm.py",
+     "sample_finetune_speech.py",
+     "sample_finetune_vision.py",
+     "sample_inference_phi4mm.py",
+     "speech_conformer_encoder.py",
+     "vision_siglip_navit.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_phi4mm.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "prompt_depth_anything",
+  "sha": "6515c259532d50ee022f211eab8afbd765a5f89c",
+  "date": "2025-03-20",
+  "pr": "35401",
+  "title": "Add Prompt Depth Anything Model (#35401)",
+  "checkpoints": [
+   "LiheYoung/depth-anything-small-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "LiheYoung/depth-anything-small-hf",
+    "n_commits": 13,
+    "first": "2024-01-22",
+    "existed_before": true,
+    "rev": "25216a913fa218ccb7d58cce818d52b728b6c1f6",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "shieldgemma2",
+  "sha": "487dab1b2b2d0c4e3ca32ec713766cc25673006e",
+  "date": "2025-03-20",
+  "pr": "36678",
+  "title": "Shieldgemma2 (#36678)",
+  "checkpoints": [
+   "google/shieldgemma-2-4b-it"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/shieldgemma-2-4b-it",
+    "n_commits": 11,
+    "first": "2025-03-12",
+    "existed_before": true,
+    "rev": "eec747987ad00925041d453bbeb85c01937e63a7",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "mistral3",
+  "sha": "e959530b8f0011098246572e1777cac06e4bfe73",
+  "date": "2025-03-18",
+  "pr": "36790",
+  "title": "Add Mistral3 (#36790)",
+  "checkpoints": [
+   "mistralai/Mistral-Small-3.1-24B-Instruct-2503"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+    "n_commits": 21,
+    "first": "2025-03-17",
+    "existed_before": true,
+    "rev": "c350966a50352fe27a31df53bdc832ff2320d16c",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "gemma3",
+  "sha": "50d3530aa04e7a7d003e6b255a98f79fd0447357",
+  "date": "2025-03-12",
+  "pr": "36658",
+  "title": "Gemma3 (#36658)",
+  "checkpoints": [
+   "google/gemma-3-4b-it"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/gemma-3-4b-it",
+    "n_commits": 6,
+    "first": "2025-03-12",
+    "existed_before": true,
+    "rev": "dbd91bbaf64a0e591f4340ce8b66fd1dba9ab6bd",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "aya_vision",
+  "sha": "84f0186e8971a21bcda9b446a8a74f0f1a958f1c",
+  "date": "2025-03-04",
+  "pr": "36521",
+  "title": "Add aya (#36521)",
+  "checkpoints": [
+   "CohereForAI/aya-vision-8b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "CohereForAI/aya-vision-8b",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "siglip2",
+  "sha": "a957b7911a758d54597914b4479fe6e81424d64f",
+  "date": "2025-02-21",
+  "pr": "36323",
+  "title": "Add SigLIP 2 (#36323)",
+  "checkpoints": [
+   "google/siglip2-base-patch16-naflex"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "google/siglip2-base-patch16-naflex",
+    "n_commits": 7,
+    "first": "2025-02-18",
+    "existed_before": true,
+    "rev": "b53b807d3a2d5e2b3911292f2d69e5341cdc064c",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "smolvlm",
+  "sha": "4397dfcb7107508ab1ff1a8f644f248b84a9e912",
+  "date": "2025-02-20",
+  "pr": "36126",
+  "title": "SmolVLM2 (#36126)",
+  "checkpoints": [
+   "HuggingFaceTB/SmolVLM2-2.2B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "n_commits": 22,
+    "first": "2025-02-08",
+    "existed_before": true,
+    "rev": "06ac4f8c3212dd292c348acd9b381d975093b936",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "granitemoeshared",
+  "sha": "a570e2ba87329cf3fb4b52286b33cb87d75c6c33",
+  "date": "2025-02-14",
+  "pr": "35894",
+  "title": "add shared experts for upcoming Granite 4.0 language models (#35894)",
+  "checkpoints": [
+   "ibm-granite/granite-speech-3.2-8b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-speech-3.2-8b",
+    "n_commits": 43,
+    "first": "2025-03-26",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "depth_pro",
+  "sha": "9a6be63fdb77af107b340cfbdcc3f0d9d47d7c9c",
+  "date": "2025-02-10",
+  "pr": "34583",
+  "title": "Add Apple's Depth-Pro for depth estimation (#34583)",
+  "checkpoints": [
+   "apple/DepthPro",
+   "apple/DepthPro-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "apple/DepthPro",
+    "n_commits": 8,
+    "first": "2024-10-03",
+    "existed_before": true,
+    "rev": "5cd9cba89554dff59f43d5161eef999c666d60f8",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   },
+   {
+    "repo": "apple/DepthPro-hf",
+    "n_commits": 28,
+    "first": "2024-11-27",
+    "existed_before": true,
+    "rev": "3934990dead8f85c1c8ccd8a3bcc0077d206e64d",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "rt_detr_v2",
+  "sha": "006d9249ec0270ff6c4d3840979d23fe94bdc763",
+  "date": "2025-02-06",
+  "pr": "34773",
+  "title": "Adding RT-DETRv2 for object detection (#34773)",
+  "checkpoints": [
+   "PekingU/rtdetr_r18vd"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "PekingU/rtdetr_r18vd",
+    "n_commits": 18,
+    "first": "2024-05-21",
+    "existed_before": true,
+    "rev": "ac77a11ff0170a41b771c03264987f8ce2b0d753",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "dab_detr",
+  "sha": "8d73a38606bc342b370afe1f42718b4828d95aaa",
+  "date": "2025-02-04",
+  "pr": "30803",
+  "title": "Add DAB-DETR for object detection (#30803)",
+  "checkpoints": [
+   "IDEA-Research/dab-detr-resnet-50"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "IDEA-Research/dab-detr-resnet-50",
+    "n_commits": 55,
+    "first": "2024-05-29",
+    "existed_before": true,
+    "rev": "d8e2856ee1f7a28088f0b8069ceebf2a44cb5042",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "got_ocr2",
+  "sha": "2b4694319539a006fdd89a85b0d91b4960b2e1ef",
+  "date": "2025-01-31",
+  "pr": "34721",
+  "title": "Add GOT-OCR 2.0 to Transformers (#34721)",
+  "checkpoints": [
+   "facebook/sam-vit-huge"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/sam-vit-huge",
+    "n_commits": 29,
+    "first": "2023-04-10",
+    "existed_before": true,
+    "rev": "87aecf0df4ce6b30cd7de76e87673c49644bdf67",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "zamba2",
+  "sha": "33cb1f7b615f59f3d18de1f13bddfcbfa6b863a5",
+  "date": "2025-01-27",
+  "pr": "34517",
+  "title": "Add Zamba2 (#34517)",
+  "checkpoints": [
+   "Zyphra/Zamba2-2.7B"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Zyphra/Zamba2-2.7B",
+    "n_commits": 50,
+    "first": "2024-07-09",
+    "existed_before": true,
+    "rev": "932ec40970b00b6049829387b6201d0c2bd4cbaf",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "qwen2_5_vl",
+  "sha": "f3f6c86582611976e72be054675e2bf0abb5f775",
+  "date": "2025-01-23",
+  "pr": "35569",
+  "title": "add qwen2.5vl (#35569)",
+  "checkpoints": [
+   "Qwen/Qwen2-VL-7B-Instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Qwen/Qwen2-VL-7B-Instruct",
+    "n_commits": 18,
+    "first": "2024-08-28",
+    "existed_before": true,
+    "rev": "a28a094eb66a9f2ac70eef346f040d8a79977472",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "superglue",
+  "sha": "abe57b6f17f91acb5adab28b40d0cbc85b497b5f",
+  "date": "2025-01-20",
+  "pr": "29886",
+  "title": "Add SuperGlue model (#29886)",
+  "checkpoints": [
+   "magic-leap-community/superglue_indoor"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "magic-leap-community/superglue_indoor",
+    "n_commits": 14,
+    "first": "2024-11-17",
+    "existed_before": true,
+    "rev": "302b0bd888bec7ccd2619c8ee8e0c46a5384e2ab",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "helium",
+  "sha": "c23a1c19322152dbc89cfaa5f22310bd0afb92d0",
+  "date": "2025-01-13",
+  "pr": "35669",
+  "title": "Add-helium (#35669)",
+  "checkpoints": [
+   "kyutai/helium-1-preview"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "kyutai/helium-1-preview",
+    "n_commits": 10,
+    "first": "2025-01-13",
+    "existed_before": true,
+    "rev": "e7107e22ea57bca47950747e2860361fbdfc701e",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "emu3",
+  "sha": "52e1f87c7d2fdaf147aa625c169ad440672cb3cb",
+  "date": "2025-01-10",
+  "pr": "33770",
+  "title": "[WIP] Emu3: add model (#33770)",
+  "checkpoints": [
+   "Emu3-community/Emu3-Chat-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Emu3-community/Emu3-Chat-hf",
+    "n_commits": 15,
+    "first": "2024-10-24",
+    "existed_before": true,
+    "rev": "443d34daedfbfa517b78dd7325e45d1381710d5d",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "moonshine",
+  "sha": "5f087d1335e327187ab4edec746d3d5339a68a79",
+  "date": "2025-01-10",
+  "pr": "34784",
+  "title": "Add Moonshine  (#34784)",
+  "checkpoints": [
+   "UsefulSensors/moonshine-tiny"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "UsefulSensors/moonshine-tiny",
+    "n_commits": 15,
+    "first": "2024-10-30",
+    "existed_before": true,
+    "rev": "9b6356d5ec08ebed9698c0e9fda374f35cf74cce",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "vitpose",
+  "sha": "8490d3159ce37087151e30211e33f59008a44233",
+  "date": "2025-01-08",
+  "pr": "30530",
+  "title": "Add ViTPose (#30530)",
+  "checkpoints": [
+   "usyd-community/vitpose-base-simple"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "usyd-community/vitpose-base-simple",
+    "n_commits": 5,
+    "first": "2025-01-08",
+    "existed_before": true,
+    "rev": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "vitpose_backbone",
+  "sha": "8490d3159ce37087151e30211e33f59008a44233",
+  "date": "2025-01-08",
+  "pr": "30530",
+  "title": "Add ViTPose (#30530)",
+  "checkpoints": [
+   "usyd-community/vitpose-base-simple"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "usyd-community/vitpose-base-simple",
+    "n_commits": 5,
+    "first": "2025-01-08",
+    "existed_before": true,
+    "rev": "a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "textnet",
+  "sha": "7176e06b52bc27bf7fcaba6ca56e65ff17157e78",
+  "date": "2025-01-08",
+  "pr": "34979",
+  "title": "Add TextNet (#34979)",
+  "checkpoints": [
+   "czczup/textnet-base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "czczup/textnet-base",
+    "n_commits": 4,
+    "first": "2024-12-24",
+    "existed_before": true,
+    "rev": "6d2531fd3c7cb367bbfd570ca94ea7a0784b3099",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "diffllama",
+  "sha": "96bf3d6cc56548b38b13b881d920b38d406c8df1",
+  "date": "2025-01-07",
+  "pr": "34083",
+  "title": "Add diffllama (#34083)",
+  "checkpoints": [
+   "kajuma/DiffLlama-0.3B-handcut"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "kajuma/DiffLlama-0.3B-handcut",
+    "n_commits": 3,
+    "first": "2024-10-29",
+    "existed_before": true,
+    "rev": "c2ad1209f1c1ebd4d4ab2eaf5c8002b541b87140",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "dinov2_with_registers",
+  "sha": "6e0515e99c39444caae39472ee1b2fd76ece32f1",
+  "date": "2024-12-24",
+  "pr": "35348",
+  "title": "Add DINOv2 with registers (#35348)",
+  "checkpoints": [
+   "facebook/dinov2-with-registers-base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/dinov2-with-registers-base",
+    "n_commits": 4,
+    "first": "2024-12-20",
+    "existed_before": true,
+    "rev": "a1d738ccfa7ae170945f210395d99dde8adb1805",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "modernbert",
+  "sha": "667ed5635e6fd7e2df4fc23012746b1c0cbb7575",
+  "date": "2024-12-19",
+  "pr": "35158",
+  "title": "Add ModernBERT to Transformers (#35158)",
+  "checkpoints": [
+   "answerdotai/ModernBERT-base"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "answerdotai/ModernBERT-base",
+    "n_commits": 28,
+    "first": "2024-12-11",
+    "existed_before": true,
+    "rev": "5756c58a31a2478f9e62146021f48295a92c3da5",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "bamba",
+  "sha": "9613933b022ddbf085e2c593ed4ceea4c734179a",
+  "date": "2024-12-18",
+  "pr": "34982",
+  "title": "Add the Bamba Model (#34982)",
+  "checkpoints": [
+   "ibm-fms/Bamba-9.8b-2.2T-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-fms/Bamba-9.8b-2.2T-hf",
+    "n_commits": 23,
+    "first": "2024-12-03",
+    "existed_before": true,
+    "rev": "43f21514c01057cdbfbd5e3fbc97bd3df3360aba",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "colpali",
+  "sha": "f33a0cebb37454a25af3d0be44832ea53c39733d",
+  "date": "2024-12-17",
+  "pr": "33736",
+  "title": "Add ColPali to \ud83e\udd17 transformers (#33736)",
+  "checkpoints": [
+   "vidore/colpali-v1.2"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "vidore/colpali-v1.2",
+    "n_commits": 30,
+    "first": "2024-08-26",
+    "existed_before": true,
+    "rev": "4908f0b96dd3d786a8b23916684f4413d864e582",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "cohere2",
+  "sha": "64478c76313d20cac925aab5ad762a110e704774",
+  "date": "2024-12-13",
+  "pr": "35224",
+  "title": "Add Cohere2 model (#35224)",
+  "checkpoints": [
+   "CohereForAI/c4ai-command-r-v01"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "CohereForAI/c4ai-command-r-v01",
+    "n_commits": 66,
+    "first": "2024-03-11",
+    "existed_before": true,
+    "rev": "a256abdd298948cfbb57346dada151088beca259",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "timm_wrapper",
+  "sha": "5fcf6286bff90a2ba3b7a4b45fdf8542ea404dbe",
+  "date": "2024-12-11",
+  "pr": "34564",
+  "title": "Add TimmWrapper (#34564)",
+  "checkpoints": [
+   "timm/resnet50.a1_in1k"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "timm/resnet50.a1_in1k",
+    "n_commits": 5,
+    "first": "2023-04-05",
+    "existed_before": true,
+    "rev": "5d9e13b8fdab4d9718bcf2c8f5c3af01878367e8",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "aria",
+  "sha": "9ad4c93536855d78bcc3ea56a95bd53dc95d1a8e",
+  "date": "2024-12-06",
+  "pr": "34157",
+  "title": "Add Aria (#34157)",
+  "checkpoints": [
+   "rhymes-ai/Aria"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "rhymes-ai/Aria",
+    "n_commits": 40,
+    "first": "2024-09-26",
+    "existed_before": true,
+    "rev": "4844f0b5ff678e768236889df5accbe4967ec845",
+    "py": [
+     "configuration_aria.py",
+     "modeling_aria.py",
+     "moe_lm.py",
+     "processing_aria.py",
+     "projector.py",
+     "vision_encoder.py",
+     "vision_processor.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_aria.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "ijepa",
+  "sha": "50189e36a6840c0a3863cb912378fae6ffdb83f4",
+  "date": "2024-12-05",
+  "pr": "33125",
+  "title": "Add I-JEPA (#33125)",
+  "checkpoints": [
+   "facebook/ijepa_vith14_1k"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "facebook/ijepa_vith14_1k",
+    "n_commits": 9,
+    "first": "2024-08-25",
+    "existed_before": true,
+    "rev": "973dbab2f91c91f9ca9219d92ec005bca969e744",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "olmo_1124",
+  "sha": "3ee24e220863fca88468c1670399eecfe15582c0",
+  "date": "2024-11-18",
+  "pr": "34551",
+  "title": "Add OLMo November 2024 (#34551)",
+  "checkpoints": [],
+  "exists_now": false,
+  "hub": []
+ },
+ {
+  "model": "glm",
+  "sha": "66047640076a60e27c031726ec489e0b79143150",
+  "date": "2024-10-18",
+  "pr": "33823",
+  "title": "add Glm (#33823)",
+  "checkpoints": [
+   "THUDM/glm-4-9b-chat",
+   "THUDM/glm-4-9b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "THUDM/glm-4-9b-chat",
+    "n_commits": 41,
+    "first": "2024-06-04",
+    "existed_before": true,
+    "rev": "eb55a443d66541f30869f6caac5ad0d2e95bcbaa",
+    "py": [
+     "configuration_chatglm.py",
+     "modeling_chatglm.py",
+     "tokenization_chatglm.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_chatglm.py"
+    ]
+   },
+   {
+    "repo": "THUDM/glm-4-9b",
+    "n_commits": 26,
+    "first": "2024-06-04",
+    "existed_before": true,
+    "rev": "fb328f2c433b39486fe26fe2fb707912f7856701",
+    "py": [
+     "configuration_chatglm.py",
+     "modeling_chatglm.py",
+     "tokenization_chatglm.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_chatglm.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "moshi",
+  "sha": "9ba021ea758429e5bed27a0a405dabf565235802",
+  "date": "2024-10-16",
+  "pr": "33624",
+  "title": "Moshi integration (#33624)",
+  "checkpoints": [
+   "kmhf/hf-moshika"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "kmhf/hf-moshika",
+    "n_commits": 8,
+    "first": "2024-10-01",
+    "existed_before": true,
+    "rev": "76da40229d1efa01b9597b01790b77534b6b4c7e",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "myt5",
+  "sha": "1bd604d11c405dfb8b78bda4062d88fc75c17de0",
+  "date": "2024-10-06",
+  "pr": "31286",
+  "title": "[WIP] Add Tokenizer for MyT5 Model (#31286)",
+  "checkpoints": [],
+  "exists_now": true,
+  "hub": []
+ },
+ {
+  "model": "zamba",
+  "sha": "f319ba16fa89d4a48864af94d1da4abb98c4a8ab",
+  "date": "2024-10-04",
+  "pr": "30950",
+  "title": "Add Zamba (#30950)",
+  "checkpoints": [
+   "Zyphra/Zamba-7B-v1"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "Zyphra/Zamba-7B-v1",
+    "n_commits": 61,
+    "first": "2024-04-17",
+    "existed_before": true,
+    "rev": "b8c9e7ede2f60ef36c21328bcf578932318db771",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "phimoe",
+  "sha": "e3775539c845a2bb1c3d4283da73eae3ea05a55f",
+  "date": "2024-10-04",
+  "pr": "33363",
+  "title": "PhiMoE (#33363)",
+  "checkpoints": [
+   "microsoft/Phi-3.5-MoE-instruct"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "microsoft/Phi-3.5-MoE-instruct",
+    "n_commits": 14,
+    "first": "2024-08-17",
+    "existed_before": true,
+    "rev": "a722adb013510fae4746117358c2e4be3cafea10",
+    "py": [
+     "configuration_phimoe.py",
+     "modeling_phimoe.py",
+     "sample_finetune.py"
+    ],
+    "auto_map": true,
+    "modeling_py": [
+     "modeling_phimoe.py"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "idefics3",
+  "sha": "f2c388e3f946862f657acc1e21b272ec946fc66c",
+  "date": "2024-09-25",
+  "pr": "32473",
+  "title": "Add Idefics 3! (#32473)",
+  "checkpoints": [
+   "HuggingFaceM4/Idefics3-8B-Llama3"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "HuggingFaceM4/Idefics3-8B-Llama3",
+    "n_commits": 35,
+    "first": "2024-08-05",
+    "existed_before": true,
+    "rev": "ebde0d84c1268eac588f2fa74194303b76aebf36",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "mllama",
+  "sha": "19d58d31f19049e8280ccb62a5b098d89909bf5a",
+  "date": "2024-09-25",
+  "pr": "33703",
+  "title": "Add MLLama (#33703)",
+  "checkpoints": [
+   "meta-llama/Llama-3.2-11B-Vision"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "meta-llama/Llama-3.2-11B-Vision",
+    "error": "GatedRepoError"
+   }
+  ]
+ },
+ {
+  "model": "omdet_turbo",
+  "sha": "94f18cf23c128055a984ffbe9c57df133c1f6cc7",
+  "date": "2024-09-25",
+  "pr": "31843",
+  "title": "Add OmDet-Turbo (#31843)",
+  "checkpoints": [
+   "omlab/omdet-turbo-swin-tiny-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "omlab/omdet-turbo-swin-tiny-hf",
+    "n_commits": 4,
+    "first": "2024-09-24",
+    "existed_before": true,
+    "rev": "6baee35c88efe113124c742774f5e7873e673cc7",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "granitemoe",
+  "sha": "e472e077c24d6f6f080f5535f01c48f09164ec62",
+  "date": "2024-09-21",
+  "pr": "33207",
+  "title": "Granitemoe (#33207)",
+  "checkpoints": [
+   "ibm-granite/granite-speech-3.2-8b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "ibm-granite/granite-speech-3.2-8b",
+    "n_commits": 43,
+    "first": "2025-03-26",
+    "existed_before": false
+   }
+  ]
+ },
+ {
+  "model": "mimi",
+  "sha": "5af7d41e49bbfc8319f462eb45253dcb3863dfb7",
+  "date": "2024-09-18",
+  "pr": "33565",
+  "title": "Codec integration (#33565)",
+  "checkpoints": [
+   "kyutai/mimi"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "kyutai/mimi",
+    "n_commits": 8,
+    "first": "2024-09-10",
+    "existed_before": true,
+    "rev": "c0afa378a0ed35d3b176f848d80705fe37ae20a4",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "pixtral",
+  "sha": "8bd2b1e8c23234cd607ca8d63f53c1edfea27462",
+  "date": "2024-09-14",
+  "pr": "33449",
+  "title": "Add support for Pixtral (#33449)",
+  "checkpoints": [
+   "mistral-labs/pixtral-12b"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "mistral-labs/pixtral-12b",
+    "n_commits": 23,
+    "first": "2024-09-13",
+    "existed_before": true,
+    "rev": "c67706c45923c5e78c74de36d8e33b507eb70789",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "llava_onevision",
+  "sha": "43df47d8e78238021a4273746fc469336f948314",
+  "date": "2024-09-05",
+  "pr": "32673",
+  "title": "Llava Onevision: add model (#32673)",
+  "checkpoints": [
+   "llava-hf/llava-onevision-qwen2-7b-ov-hf"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "llava-hf/llava-onevision-qwen2-7b-ov-hf",
+    "n_commits": 21,
+    "first": "2024-08-13",
+    "existed_before": true,
+    "rev": "e520c77a552ac97d1215e7677f0b1e1b2a0dd47e",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ },
+ {
+  "model": "olmoe",
+  "sha": "ecd61c62862f925a18b4f063dc17fcaf01826e25",
+  "date": "2024-09-03",
+  "pr": "32406",
+  "title": "Add OLMoE (#32406)",
+  "checkpoints": [
+   "allenai/OLMoE-1B-7B-0924"
+  ],
+  "exists_now": true,
+  "hub": [
+   {
+    "repo": "allenai/OLMoE-1B-7B-0924",
+    "n_commits": 36,
+    "first": "2024-07-20",
+    "existed_before": true,
+    "rev": "810676a8a07f4afc96778934a2bb6f33e2837ce0",
+    "py": [],
+    "auto_map": false,
+    "modeling_py": []
+   }
+  ]
+ }
+]

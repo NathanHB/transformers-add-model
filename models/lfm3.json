@@ -1,0 +1,96 @@
+{
+ "model": "lfm3",
+ "name": "LFM3-1.7B",
+ "level": 2,
+ "pr": 50322,
+ "parent": "5ea23808403f2e434e47e83cc696aa61a62ac7f2",
+ "merge": "7d6cae0807abded46f6e911855f1b14d42d9dd6c",
+ "merged_at": "2026-11-05T15:44:38Z",
+ "torch": "2.15.0",
+ "original": {
+  "hub": "LiquidAI/LFM3-1.7B",
+  "revision": "0dc4268b561499c648c7ba7c9466bf3d8d01517a",
+  "dir": "LFM3-1.7B",
+  "requirements": [
+   "transformers==5.21.0"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_lfm3.py`, `modeling_lfm3.py`, `lfm3_conv.py`) that `trust_remote_code=True` loads. The remote code was written for transformers 5.21.0 (the latest release when it was published), which is installed in `/opt/original/venv`: run it there. On CPU its convolutions take their PyTorch path (the Triton and hub `causal_conv1d` kernels are GPU-only)"
+ },
+ "checkpoint": {
+  "model_type": "lfm3",
+  "architectures": [
+   "Lfm3ForCausalLM"
+  ],
+  "classes": [
+   "Lfm3Config",
+   "Lfm3ForCausalLM",
+   "Lfm3Model",
+   "Lfm3PreTrainedModel"
+  ],
+  "param_total": 1728801536
+ },
+ "tiny_config": {
+  "architectures": [
+   "Lfm3ForCausalLM"
+  ],
+  "model_type": "lfm3",
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "intermediate_size": 128,
+  "num_hidden_layers": 6,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 2,
+  "head_dim": 16,
+  "max_position_embeddings": 4096,
+  "norm_eps": 1e-05,
+  "use_cache": true,
+  "pad_token_id": 0,
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "tie_word_embeddings": true,
+  "conv_bias": false,
+  "conv_L_cache": 7,
+  "layer_types": [
+   "conv",
+   "conv",
+   "full_attention",
+   "conv",
+   "sliding_attention",
+   "conv"
+  ],
+  "rope_parameters": {
+   "full_attention": {
+    "partial_rotary_factor": 0.5,
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+   },
+   "sliding_attention": {
+    "rope_theta": 10000,
+    "rope_type": "default"
+   }
+  },
+  "sliding_window": 16,
+  "use_sandwich_norm": true
+ },
+ "repo_checks": {
+  "ruff_check": "python utils/checkers.py ruff_check",
+  "ruff_format": "python utils/checkers.py ruff_format",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "modeling_structure": "python utils/check_modeling_structure.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [
+  "tests/models/lfm2",
+  "tests/models/lfm2_moe"
+ ],
+ "forbidden": [],
+ "reference_fix": "lfm3/reference_fix.patch"
+}

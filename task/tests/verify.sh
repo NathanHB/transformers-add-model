@@ -91,8 +91,12 @@ REGRESSION=$(spec regression)
 # Every other model the agent's patch changes (e.g. a parent class edited to allow inheritance, propagated by
 # check_copies) gets its tests run too. Models changed beyond what the merged PR changed are also listed (report-only).
 touched_models() {
+  # Only models that already exist at the starting commit: ones the PR adds (e.g. a sibling dense model) aren't
+  # "other" models.
   grep '^diff --git' "$1" | awk '{print $3}' | sed -n 's|^a/src/transformers/models/\([^/]*\)/.*|\1|p' \
-    | grep -vxE "auto|$MODEL" | sort -u
+    | grep -vxE "auto|$MODEL" | sort -u | while read -r m; do
+      git cat-file -e "$BASE:src/transformers/models/$m" 2>/dev/null && echo "$m"
+    done
 }
 TOUCHED=$(touched_models "$LOGS/agent.patch")
 for m in $TOUCHED; do [ -d "tests/models/$m" ] && REGRESSION+=$'\n'"tests/models/$m"; done

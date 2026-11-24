@@ -1,0 +1,85 @@
+{
+ "model": "hyperclovax",
+ "name": "HyperCLOVAX-SEED-Think-14B",
+ "level": 2,
+ "pr": 44956,
+ "parent": "ebac5e520c1831fff5083c7cd24f5300a7c5a19b",
+ "merge": "0f90c8e3cba006d29b5d2399a19cdd6aa71435dc",
+ "merged_at": "2026-05-07T18:11:26Z",
+ "torch": "2.11.0",
+ "original": {
+  "hub": "naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+  "revision": "ddcb423f12db90bf4a27f97028c4b3f8b6c3c25c",
+  "dir": "HyperCLOVAX-SEED-Think-14B",
+  "requirements": [
+   "transformers==4.52.4"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, README, and the remote code (`configuration_hyperclovax.py`, `modeling_hyperclovax.py`) that `trust_remote_code=True` loads. The remote code was written for transformers 4.52.4, which is installed in `/opt/original/venv`: run it there"
+ },
+ "checkpoint": {
+  "model_type": "hyperclovax",
+  "architectures": [
+   "HyperCLOVAXForCausalLM"
+  ],
+  "classes": [
+   "HyperCLOVAXConfig",
+   "HyperCLOVAXForCausalLM",
+   "HyperCLOVAXModel",
+   "HyperCLOVAXPreTrainedModel"
+  ],
+  "param_total": 14748112896
+ },
+ "tiny_config": {
+  "architectures": [
+   "HyperCLOVAXForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "attention_multiplier": 0.0625,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null,
+  "embedding_multiplier": 10.0,
+  "head_dim": 16,
+  "hidden_act": "silu",
+  "hidden_size": 64,
+  "initializer_range": 0.02,
+  "intermediate_size": 128,
+  "logits_scaling": 0.125,
+  "max_position_embeddings": 131072,
+  "mlp_bias": false,
+  "model_type": "hyperclovax",
+  "num_attention_heads": 4,
+  "num_hidden_layers": 2,
+  "num_key_value_heads": 2,
+  "pretraining_tp": 1,
+  "residual_multiplier": 1.0,
+  "rms_norm_eps": 1e-05,
+  "rope_scaling": null,
+  "rope_theta": 100000000,
+  "tie_word_embeddings": false,
+  "use_cache": true,
+  "use_post_norm": true,
+  "vocab_size": 512
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "modeling_structure": "python utils/check_modeling_structure.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "a03175b59a",
+  "9b74e35d4c"
+ ]
+}

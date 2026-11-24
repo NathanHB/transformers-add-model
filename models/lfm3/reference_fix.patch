@@ -1,0 +1,32 @@
+diff --git a/src/transformers/models/lfm3/configuration_lfm3.py b/src/transformers/models/lfm3/configuration_lfm3.py
+index 46a9635e61..93daad04ab 100644
+--- a/src/transformers/models/lfm3/configuration_lfm3.py
++++ b/src/transformers/models/lfm3/configuration_lfm3.py
+@@ -96,6 +96,11 @@ class Lfm3Config(PreTrainedConfig):
+                 "full_attention" if i % 4 == 2 else "sliding_attention" if i % 4 == 0 and i > 0 else "conv"
+                 for i in range(self.num_hidden_layers)
+             ]
++        # Released checkpoints declare the full-attention RoPE as `default` with a `partial_rotary_factor`, which LFM3
++        # applies as a zero tail over the full head dimension: that is the `proportional` RoPE.
++        for params in self.rope_parameters.values():
++            if params.get("rope_type") == "default" and params.get("partial_rotary_factor", 1.0) < 1.0:
++                params["rope_type"] = "proportional"
+ 
+         super().__post_init__(**kwargs)
+ 
+diff --git a/src/transformers/models/lfm3/modular_lfm3.py b/src/transformers/models/lfm3/modular_lfm3.py
+index aaf0816929..96b482e500 100644
+--- a/src/transformers/models/lfm3/modular_lfm3.py
++++ b/src/transformers/models/lfm3/modular_lfm3.py
+@@ -120,6 +120,11 @@ class Lfm3Config(Lfm2Config):
+                 "full_attention" if i % 4 == 2 else "sliding_attention" if i % 4 == 0 and i > 0 else "conv"
+                 for i in range(self.num_hidden_layers)
+             ]
++        # Released checkpoints declare the full-attention RoPE as `default` with a `partial_rotary_factor`, which LFM3
++        # applies as a zero tail over the full head dimension: that is the `proportional` RoPE.
++        for params in self.rope_parameters.values():
++            if params.get("rope_type") == "default" and params.get("partial_rotary_factor", 1.0) < 1.0:
++                params["rope_type"] = "proportional"
+ 
+         PreTrainedConfig.__post_init__(self, **kwargs)
+ 
