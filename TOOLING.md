@@ -152,3 +152,28 @@ Each tool is checked on data we already have before it ships in an image:
   - Compare: reward, then judge load (2–3 samples per patch, same judge for both arms), the tool's own findings
     on the final patch, other models touched, and tokens/time.
 - **Next:** an A/B on one revise round.
+
+## First A/B result and what changed (2026-11-24)
+
+Without the tool: 4/7 passed. With it: 3/7 (BLT left out). Every failure traced:
+- **Dead config fields (`config_attributes`):** 4 trials (Hunyuan without the tool, MiMo both arms, A.X-K1 both arms).
+  `config` listed most of the fields, but among 16–20 suggestions, and missed some of the check's own (e.g.
+  `num_key_value_heads`, `layer_types`). **All four agents added their fields to the check's allowlist** in
+  `utils/check_config_attributes.py`; the grader runs the starting commit's scripts, so that never counts.
+- **MiniCPM3, with the tool:** a 2e-4 drift after a refactor prompted by `parents`. The agent's own parity check
+  was weaker than the grader's.
+- **LFM3, with the tool:** the padded row failed, because the prompt's padding rule wrongly forbade the library's
+  conv-layer padding mask.
+- **A.X-K1 equivalence:** an environment bug (the reference added a correction bias the original doesn't use);
+  fixed with a reference fix.
+
+Changes:
+- **`checks`** (new, first in the output, "FAIL GRADING"): runs the graded repo checks with the starting
+  commit's scripts swapped in, plus modular conversion, auto mappings and checkpoint fidelity, exactly as the
+  grader runs them. It reproduces all the failures above.
+- **`parity`** (`/opt/tools/parity/parity.sh`, for plain remote-code originals): the grader's comparison, with
+  the agent's model against the original. It catches MiniCPM3 (1.97e-4) and LFM3 (padded 4.1965); a MiniCPM3
+  re-run with it scored 1, bitwise.
+- **`scope`:** a check-script edit now says it never counts and points to `checks`.
+- **Prompt:** conv/recurrent layers zero padded states (`apply_mask_to_padding_states`); nothing else treats
+  pads specially.
