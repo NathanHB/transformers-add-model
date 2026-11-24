@@ -101,5 +101,6 @@
  "regression": [],
  "forbidden": [
   "(?i:hf\\-internal\\-testing/tiny\\-axk1)"
- ]
+ ],
+ "reference_fix": "axk1/reference_fix.patch"
 }

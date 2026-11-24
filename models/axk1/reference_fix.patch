@@ -1,0 +1,63 @@
+diff --git a/src/transformers/models/axk1/modeling_axk1.py b/src/transformers/models/axk1/modeling_axk1.py
+index 5e8c332f20..75f388e50d 100644
+--- a/src/transformers/models/axk1/modeling_axk1.py
++++ b/src/transformers/models/axk1/modeling_axk1.py
+@@ -167,7 +167,9 @@ class AXK1TopkRouter(nn.Module):
+         hidden_states = hidden_states.view(-1, self.hidden_dim)
+         router_logits = F.linear(hidden_states.type(torch.float32), self.weight.type(torch.float32))
+         scores = router_logits.sigmoid()
+-        scores_for_choice = scores + self.e_score_correction_bias
++        # Environment fix: the released config uses topk_method "none", for which the original code applies no
++        # correction bias (the checkpoint has none either), so the reference must not add one.
++        scores_for_choice = scores
+         group_scores = (
+             scores_for_choice.view(-1, self.num_group, self.num_experts // self.num_group)
+             .topk(2, dim=-1)[0]
+diff --git a/src/transformers/models/axk1/modular_axk1.py b/src/transformers/models/axk1/modular_axk1.py
+index 52d34c0722..a5a76c981c 100644
+--- a/src/transformers/models/axk1/modular_axk1.py
++++ b/src/transformers/models/axk1/modular_axk1.py
+@@ -20,6 +20,7 @@ the experts, and the model / causal-LM scaffolding — is inherited unchanged fr
+ """
+ 
+ import torch
++import torch.nn.functional as F
+ from huggingface_hub.dataclasses import strict
+ 
+ from ... import initialization as init
+@@ -116,7 +117,34 @@ class AXK1MLP(DeepseekV3MLP):
+ 
+ 
+ class AXK1TopkRouter(DeepseekV3TopkRouter):
+-    pass
++    def forward(self, hidden_states):
++        hidden_states = hidden_states.view(-1, self.hidden_dim)
++        router_logits = F.linear(hidden_states.type(torch.float32), self.weight.type(torch.float32))
++        scores = router_logits.sigmoid()
++        # Environment fix: the released config uses topk_method "none", for which the original code applies no
++        # correction bias (the checkpoint has none either), so the reference must not add one.
++        scores_for_choice = scores
++        group_scores = (
++            scores_for_choice.view(-1, self.num_group, self.num_experts // self.num_group)
++            .topk(2, dim=-1)[0]
++            .sum(dim=-1)
++        )
++        group_idx = torch.topk(group_scores, k=self.topk_group, dim=-1, sorted=False)[1]
++        group_mask = torch.zeros_like(group_scores)
++        group_mask.scatter_(1, group_idx, 1)
++        score_mask = (
++            group_mask.unsqueeze(-1)
++            .expand(-1, self.num_group, self.num_experts // self.num_group)
++            .reshape(-1, self.num_experts)
++        )
++        scores_for_choice = scores_for_choice.masked_fill(~score_mask.bool(), float("-inf"))
++        topk_indices = torch.topk(scores_for_choice, k=self.top_k, dim=-1, sorted=False)[1]
++        topk_weights = scores.gather(1, topk_indices)
++        if self.norm_topk_prob:
++            denominator = topk_weights.sum(dim=-1, keepdim=True) + 1e-20
++            topk_weights /= denominator
++        topk_weights = topk_weights * self.routed_scaling_factor
++        return router_logits, topk_weights, topk_indices
+ 
+ 
+ class AXK1Experts(DeepseekV3Experts):
