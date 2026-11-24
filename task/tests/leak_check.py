@@ -70,7 +70,8 @@ def pattern(model: str, merge: str = "", forbidden: bool = True, mentions: bool 
     return re.compile("|".join(alts))
 
 
-WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+# File-writing tools, compared case-insensitively: Claude Code's Write/Edit/MultiEdit/NotebookEdit and pi's write/edit.
+WRITE_TOOLS = {"write", "edit", "multiedit", "notebookedit"}
 # A shell call that writes a file: heredoc into cat/tee, a Python open(..., "w")/write_text, sed -i.
 WRITES = re.compile(r"""\bcat\s*>|\btee\b|open\([^)]*['"][wa]\+?['"]|\.write(?:_text)?\(|\bsed\s+-i""")
 
@@ -86,7 +87,7 @@ def actions(logs_dir: str) -> list[tuple[str, bool]] | None:
             for call in step.get("tool_calls") or []:
                 args = call.get("arguments") or {}
                 raw = "\n".join(map(str, args.values())) if isinstance(args, dict) else str(args)
-                writes = call.get("function_name") in WRITE_TOOLS or bool(WRITES.search(raw))
+                writes = str(call.get("function_name") or "").lower() in WRITE_TOOLS or bool(WRITES.search(raw))
                 out.append((json.dumps(args, ensure_ascii=False), writes))
     return out
 
