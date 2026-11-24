@@ -17,6 +17,8 @@ infra/                HF infra: task images as Spaces, bucket staging, HF Jobs l
 tasks/  .cache/       generated
 ```
 
+Adding a new model: follow `ENV_BUILDING.md` (workflow, pitfalls, fixes). Agent tooling: `TOOLING.md`.
+
 ## A task
 
 `tasks/<m>/` is a plain Harbor task:
