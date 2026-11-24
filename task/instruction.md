@@ -48,8 +48,10 @@ How transformers code is written (from the maintainers' tenets):
   attention mask at all (then this is how you extend it): the model turns `attention_mask` into attention
   masks with `masking_utils` (`create_causal_mask`, `create_sliding_window_causal_mask`, ...), and those masks
   only mask attention scores. Positions come from `position_ids` (by default `0..seq_len-1`, not shifted for
-  padding). No other part of the model treats padded tokens specially: don't drop, gather, re-align or
-  re-pool them (in MoE routing, convolutions, KV compression or anywhere else). A left-padded batch must run
+  padding). Convolution and recurrent (state-space) layers are the one exception, as in the library's Mamba
+  and LFM2 models: zero the padded positions' states before them (`apply_mask_to_padding_states`), so padding
+  doesn't leak into the real tokens' windows. Nothing else treats padded tokens specially: don't drop, gather,
+  re-align or re-pool them (in MoE routing, KV compression or anywhere else). A left-padded batch must run
   through the same code path as an unpadded one.
 - Supporting it may need changes to shared library code. Keep them backward compatible and don't touch
   other models: existing models' tests are run too.
