@@ -119,9 +119,20 @@ def write(path, text, mode=0o644):
     os.chmod(path, mode)
 
 
-def build(m, image=None):
+SELF_REVIEW_STEP = """- Run `python /opt/tools/self_review {model}` and address what it reports: it checks what transformers
+  maintainers ask for most in review (reusing existing classes, a canonical config without dead fields or
+  unreleased branches, and what your patch changes outside the model). Fix each finding, or say in your final
+  report why it doesn't apply. Its findings are suggestions, not the grade, and none of them is worth breaking
+  the match with the original: re-run your comparison after each change.
+"""
+
+
+def build(m, image=None, self_review=False):
+    """tasks/<m>/, or with self_review the variant tasks/<m>_sr/: the same task plus the self-review tool
+    (/opt/tools/self_review, with the released config at /app/config.json and a prebuilt index) and a step in
+    the prompt to run it. The base task doesn't ship the tool, so the two can be compared."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
-    out = os.path.join(ROOT, "tasks", m)
+    out = os.path.join(ROOT, "tasks", f"{m}_sr" if self_review else m)
     shutil.rmtree(out, ignore_errors=True)
     ensure_commits(spec["parent"], spec["merge"])
     patch, oracle, modular, own_utils = pr_files(spec)
@@ -137,10 +148,17 @@ def build(m, image=None):
     shutil.copytree(original, f"{out}/environment/original/{o['dir']}")
     if o.get("extra"):  # our additions (e.g. CPU versions of GPU kernels), next to the original, never inside it
         shutil.copytree(os.path.join(ROOT, "models", o["extra"]), f"{out}/environment/original", dirs_exist_ok=True)
-    shutil.copytree(os.path.join(TASK, "tools"), f"{out}/environment/tools")
+    shutil.copytree(os.path.join(TASK, "tools"), f"{out}/environment/tools",
+                    ignore=shutil.ignore_patterns("__pycache__", "tests", *([] if self_review else ["self_review"])))
     write(f"{out}/environment/Dockerfile", render(
         "Dockerfile", parent=spec["parent"], torch=spec["torch"], merged_at=spec["merged_at"],
         original_requirements=" ".join(f'"{r}"' for r in o.get("requirements", []))))
+    if self_review:
+        write(f"{out}/environment/config.json", json.dumps(config, indent=1) + "\n")
+        with open(f"{out}/environment/Dockerfile", "a") as f:
+            f.write("# Self-review tool: the released config next to the repo, and the existing-classes index prebuilt.\n"
+                    "COPY config.json /app/config.json\n"
+                    f"RUN python /opt/tools/self_review {m} parents > /dev/null 2>&1 || true\n")
 
     # instruction.md: the prompt.
     shown = {k: v for k, v in config.items()
@@ -156,11 +174,20 @@ def build(m, image=None):
         "instruction.md", model=m, name=spec["name"], arch=ck["architectures"][0], model_type=ck["model_type"],
         original_dir=o["dir"], original_about=o["about"], hub_line=hub_line, config=compact_json(shown),
         debugger=debugger))
+    if self_review:
+        text = open(f"{out}/instruction.md").read()
+        anchor = "- Run your tests and the repo checks, and fix what fails.\n"
+        assert anchor in text, "instruction.md: anchor for the self-review step not found"
+        write(f"{out}/instruction.md", text.replace(anchor, anchor + SELF_REVIEW_STEP.format(model=m)))
 
     # task.toml
     write(f"{out}/task.toml", render(
         "task.toml", model=m, level=spec["level"], pr=spec["pr"], parent=spec["parent"], merge=spec["merge"],
         docker_image=f'docker_image = "{image.format(model=m)}"' if image else ""))
+    if self_review:
+        toml = open(f"{out}/task.toml").read().replace(f'name = "transformers-add-model/{m}"',
+                                                         f'name = "transformers-add-model/{m}_sr"')
+        write(f"{out}/task.toml", toml)
 
     # tests/: the verifier, unchanged, plus this env's data.
     shutil.copytree(os.path.join(TASK, "tests"), f"{out}/tests")
@@ -253,12 +280,12 @@ REVISE_STATUS = {
 }
 
 
-def revise(m, start_patch, review_path, image=None, name=None, failing=False):
+def revise(m, start_patch, review_path, image=None, name=None, failing=False, self_review=False):
     """tasks/<m>_revise: the task <m>, starting from an earlier attempt (committed in the image) with a review of it
     to address. Same verifier: the result must still pass everything."""
-    build(m, image)
+    build(m, image, self_review)
     name = name or f"{m}_revise"
-    src, out = os.path.join(ROOT, "tasks", m), os.path.join(ROOT, "tasks", name)
+    src, out = os.path.join(ROOT, "tasks", f"{m}_sr" if self_review else m), os.path.join(ROOT, "tasks", name)
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(src, out)
     shutil.copy(start_patch, f"{out}/environment/start.patch")
@@ -277,8 +304,8 @@ def revise(m, start_patch, review_path, image=None, name=None, failing=False):
             lines.append(f"  Instead: {i['instead']}")
     instruction = open(f"{src}/instruction.md").read()
     write(f"{out}/instruction.md", REVISE_INTRO.format(model=m, status=REVISE_STATUS[failing]) + instruction + "\n".join(lines) + "\n")
-    toml = open(f"{out}/task.toml").read().replace(f'name = "transformers-add-model/{m}"',
-                                                     f'name = "transformers-add-model/{name}"')
+    toml = re.sub(r'(?m)^name = "transformers-add-model/[^"]*"', f'name = "transformers-add-model/{name}"',
+                  open(f"{out}/task.toml").read())
     toml = re.sub(r'description = "(.*)"', r'description = "\1, revising an earlier attempt after review"', toml)
     # A revision re-runs the full comparison and test suite after many changes: give it more time than a first attempt.
     toml = re.sub(r"(\[agent\]\ntimeout_sec = )[0-9.]+", r"\g<1>21600.0", toml)
@@ -327,14 +354,16 @@ def main():
         p.add_argument("--review", required=True, help="the judge's answer for it (review_judge.py format)")
         p.add_argument("--name", help="task name (default <model>_revise), e.g. for a later round")
         p.add_argument("--failing", action="store_true", help="the earlier attempt doesn't pass the grader")
+        p.add_argument("--self-review", action="store_true", help="the self-review variant (TOOLING.md)")
         a = p.parse_args(sys.argv[2:])
-        return revise(a.model, a.start, a.review, name=a.name, failing=a.failing)
+        return revise(a.model, a.start, a.review, name=a.name, failing=a.failing, self_review=a.self_review)
     p = argparse.ArgumentParser()
     p.add_argument("models", nargs="*")
     p.add_argument("--image", help="docker image per task, e.g. 'registry/name:{model}' (default: build from the Dockerfile)")
+    p.add_argument("--self-review", action="store_true", help="build the self-review variant tasks/<m>_sr (TOOLING.md)")
     a = p.parse_args()
     for m in a.models or sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "models")) if f.endswith(".json")):
-        build(m, a.image)
+        build(m, a.image, a.self_review)
 
 
 if __name__ == "__main__":
