@@ -134,8 +134,8 @@ Each tool is checked on data we already have before it ships in an image:
 
 | tool | state |
 |---|---|
-| 1. parents | prototype in `~/repos/modular-parent-finder` (stages 1–2); to port |
-| 2. config | partially covered by `review_checks.py` (dead_config_fields, config_branches, needs the reference); to build reference-free |
-| 3. scope | `verify.sh` `other_models` (report-only) exists; to build agent-side |
+| 1. parents | being ported from `~/repos/modular-parent-finder` (stages 1–2) |
+| 2. config | being built (reference-free; `review_checks.py`'s dead_config_fields/config_branches need the reference) |
+| 3. scope | **built** (`task/tools/self_review/scope.py`, 6c7cabb): DeepSeek round 5 → 0 other models, round 6 → the 31 it refactored; not yet shipped in images |
 | 4. standards | to build |
 | 5. tests_docs | partly in `review_checks.py` (no_bc_shims); to build |
