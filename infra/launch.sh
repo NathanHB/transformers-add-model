@@ -23,6 +23,6 @@ hf jobs run --flavor cpu-basic --secrets-file "$SF" --secrets HF_TOKEN --timeout
   --env FLAVOR="${FLAVOR:-cpu-upgrade}" --env MODEL="${MODEL:-anthropic/claude-sonnet-4-5-20250929}" \
   --env TASKS="${TASKS:-tasks_v2}" --env IMAGE_PREFIX="${IMAGE_PREFIX:-SaylorTwift/tme2}" \
   --env DATASET="${DATASET-SaylorTwift/transformers-add-model}" --env AGENT="$AGENT" \
-  --env CTX="${CTX:-}" --env MAX_OUT="${MAX_OUT:-}" \
+  --env CTX="${CTX:-}" --env MAX_OUT="${MAX_OUT:-}" --env PI_PROVIDER="${PI_PROVIDER:-}" \
   --label project=transformers-add-model --label run="$JOB" \
   -d python:3.12 bash /data/job.sh 2>&1 | grep -o 'id=[a-f0-9]*'

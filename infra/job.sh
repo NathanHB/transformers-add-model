@@ -68,8 +68,15 @@ elif [ "$AGENT" = pi ]; then
   PIK=()
   [ -n "${CTX:-}" ] && PIK+=(--ak context_window="$CTX")
   [ -n "${MAX_OUT:-}" ] && PIK+=(--ak max_output_tokens="$MAX_OUT")
-  harbor run --path /work/tasks --agent pi -m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions ${PIK[@]+"${PIK[@]}"} \
-    --ae OPENAI_API_KEY="$HF_INFERENCE_TOKEN" --ae OPENAI_BASE_URL=https://router.huggingface.co/v1 \
+  # PI_PROVIDER=huggingface: pi's built-in Hugging Face provider, which knows its catalog models' context window and
+  # output cap (Harbor 0.24 can't pass them for a custom endpoint). Otherwise: the router as an OpenAI endpoint.
+  if [ "${PI_PROVIDER:-}" = huggingface ]; then
+    PIM=(-m "huggingface/${MODEL:?Hub model id}" --ae HF_TOKEN="$HF_INFERENCE_TOKEN")
+  else
+    PIM=(-m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions ${PIK[@]+"${PIK[@]}"}
+         --ae OPENAI_API_KEY="$HF_INFERENCE_TOKEN" --ae OPENAI_BASE_URL=https://router.huggingface.co/v1)
+  fi
+  harbor run --path /work/tasks --agent pi "${PIM[@]}" \
     --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=7h \
     --n-attempts "${ATTEMPTS:-1}" "${RETRY[@]}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
   if grep -rlF "$HF_INFERENCE_TOKEN" "/data/$JOB" > /tmp/leaked 2>/dev/null; then
