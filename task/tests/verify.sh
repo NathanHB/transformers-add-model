@@ -66,7 +66,7 @@ modular_regen_unchanged() {
   "$PY" utils/modular_model_converter.py $flag $MODULAR || return 1
   local rc=0
   for f in $MODULAR; do
-    d=$(dirname "$f"); diff -r "$tmp/$(basename "$d")" "$d" || rc=1
+    d=$(dirname "$f"); diff -r -x __pycache__ "$tmp/$(basename "$d")" "$d" || rc=1
     rm -rf "$d" && cp -R "$tmp/$(basename "$d")" "$d"
   done
   return $rc
