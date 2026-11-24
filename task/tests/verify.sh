@@ -71,7 +71,10 @@ modular_regen_unchanged() {
   done
   return $rc
 }
-if grep -q -- "--check_all" utils/check_modular_conversion.py; then
+# Only when the merged PR has a modular file (some models, e.g. xlstm, were added without one).
+if [ -z "$MODULAR" ]; then
+  :
+elif grep -q -- "--check_all" utils/check_modular_conversion.py; then
   run modular_conversion "$PY" utils/check_modular_conversion.py --files $MODULAR --check_all --num_workers 1
 else
   run modular_conversion modular_regen_unchanged
