@@ -123,7 +123,11 @@ SELF_REVIEW_STEP = """- Run `python /opt/tools/self_review {model}` and address 
   maintainers ask for most in review (reusing existing classes, a canonical config without dead fields or
   unreleased branches, and what your patch changes outside the model). Fix each finding, or say in your final
   report why it doesn't apply. Its findings are suggestions, not the grade, and none of them is worth breaking
-  the match with the original: re-run your comparison after each change.
+  the match with the original: re-run your comparison after each change. The full run takes several minutes (its
+  last section runs the graded repo checks): give it a timeout of at least 20 minutes, or run one section at a time
+  (`... {model} scope`, `config`, `parents`, `checks`). `make check-repo` and `utils/check_modular_conversion.py`
+  without `--files` also take minutes; one killed by a timeout leaves `*_temp_pattern__.py` files in other models,
+  so delete those.
 """
 
 

@@ -13,6 +13,7 @@ allowed mapping changes, checkpoint), config.json (the released config), and the
 
 import json
 import os
+import signal
 import subprocess
 import sys
 
@@ -66,6 +67,23 @@ def run(ctx):
     findings, results = [], []
     saved = swapped_scripts(ctx, own_utils)
     py_env = {"PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
+
+    def restore():
+        for path, text in saved.items():  # put the agent's own files back
+            full = os.path.join(ctx.repo, path)
+            if text is None:
+                if os.path.exists(full):
+                    os.remove(full)
+            else:
+                with open(full, "w") as f:
+                    f.write(text)
+
+    def on_signal(signum, frame):  # killed by a timeout: restore before exiting
+        restore()
+        sys.exit(128 + signum)
+
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(sig, on_signal)
     try:
         for path in saved:  # the starting commit's versions, as the grader uses
             with open(os.path.join(ctx.repo, path), "w") as f:
@@ -80,13 +98,7 @@ def run(ctx):
                        "--num_workers", "1"]
                 results.append(("modular_conversion", *run_cmd(cmd, ctx.repo, py_env)))
     finally:
-        for path, text in saved.items():  # restore the agent's files
-            full = os.path.join(ctx.repo, path)
-            if text is None:
-                os.remove(full)
-            else:
-                with open(full, "w") as f:
-                    f.write(text)
+        restore()
     results.append(("auto_mappings", *run_cmd(
         [sys.executable, os.path.join(GRADED, "auto_mappings_check.py"), ctx.repo, ctx.base, env_path], ctx.repo,
         py_env)))

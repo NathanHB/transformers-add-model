@@ -5,6 +5,7 @@ shared-code change a maintainer will question: other models (including edits tha
 converter propagate), shared library code, repo tooling, and model-specific branches inside shared code.
 """
 
+import os
 import re
 
 from common import Finding
@@ -77,7 +78,16 @@ def run(ctx):
     findings, names = [], model_names(ctx)
     name_re = re.compile("|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)), re.I) if names else None
     others = {}
+    stray = [p for p in ctx.changed_files() if "_temp_pattern__" in os.path.basename(p)]
+    if stray:
+        findings.append(Finding(
+            TOOL, "stray_temp_files", ", ".join(stray[:6]) + (" ..." if len(stray) > 6 else ""),
+            f"{len(stray)} temporary file(s) left by an interrupted utils/check_modular_conversion.py run",
+            "delete them (they count as changes to other models). That script checks every model when run without "
+            "--files and takes minutes: give it a long timeout, or pass --files <your modular file>"))
     for path in ctx.changed_files():
+        if "_temp_pattern__" in os.path.basename(path):
+            continue
         kind = classify(ctx, path)
         if kind in ("own", "new_model", "docs"):
             continue

@@ -15,7 +15,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import Context, render  # noqa: E402
 
-TOOLS = ["checks", "scope", "parents", "config", "standards", "tests_docs"]
+# Cheapest first; `checks` (the graded repo checks, minutes) last. Each section prints as soon as it finishes, so a
+# run stopped early still shows everything before it.
+TOOLS = ["scope", "config", "parents", "standards", "tests_docs", "checks"]
 
 
 def main():
@@ -30,13 +32,21 @@ def main():
     config = a.config or next((c for c in ("/app/config.json",) if os.path.isfile(c)), None)
     ctx = Context(repo=a.repo, model=a.model, config=config, base_override=a.base)
     findings = []
-    for name in TOOLS if a.tool == "all" else [a.tool]:
+    names = TOOLS if a.tool == "all" else [a.tool]
+    if "checks" in names and not a.json:
+        print("(self_review: the `checks` section runs the graded repo checks and takes several minutes; give this command "
+              "a timeout of at least 20 minutes)", flush=True)
+    for name in names:
         try:
             mod = importlib.import_module(name)
         except ModuleNotFoundError:
             continue  # not built yet
-        findings += mod.run(ctx)
-    print(render(findings, a.json))
+        found = mod.run(ctx)
+        findings += found
+        if not a.json:
+            print(render(found) if found else f"## {name}: no findings\n", flush=True)
+    if a.json:
+        print(render(findings, True))
 
 
 if __name__ == "__main__":
