@@ -98,10 +98,16 @@ def run(ctx):
             continue
         label = {"shared": "shared library code", "tooling": "repo tooling (utils/)",
                  "shared_tests": "shared test code", "other": "a file outside the library"}[kind]
-        findings.append(Finding(
-            TOOL, f"{kind}_changed", path, f"{label} changed: +{len(added)} -{len(removed)} lines",
-            "keep it only if your model can't work without it, keep it generic and backward compatible, and "
-            "justify it in your final report; otherwise revert it"))
+        if kind == "tooling" and (path.startswith("utils/check_") or path == "pyproject.toml"):
+            suggest = ("revert it: the grader runs the starting commit's check scripts, so editing a check (or adding "
+                       "your model to one of its allowlists) never makes it pass. Fix what the check reports in your "
+                       "model's files (e.g. remove config fields the model doesn't read); `self_review checks` "
+                       "shows what the grader will see")
+        else:
+            suggest = ("keep it only if your model can't work without it, keep it generic and backward compatible, "
+                       "and justify it in your final report; otherwise revert it")
+        findings.append(Finding(TOOL, f"{kind}_changed", path, f"{label} changed: +{len(added)} -{len(removed)} lines",
+                                suggest))
         if kind == "shared" and name_re:
             for line, text in added:
                 if name_re.search(text) and not text.strip().startswith("#"):
