@@ -149,7 +149,7 @@ def build(m, image=None, self_review=False):
     if o.get("extra"):  # our additions (e.g. CPU versions of GPU kernels), next to the original, never inside it
         shutil.copytree(os.path.join(ROOT, "models", o["extra"]), f"{out}/environment/original", dirs_exist_ok=True)
     shutil.copytree(os.path.join(TASK, "tools"), f"{out}/environment/tools",
-                    ignore=shutil.ignore_patterns("__pycache__", "tests", *([] if self_review else ["self_review"])))
+                    ignore=shutil.ignore_patterns("__pycache__", ".cache", "tests", *([] if self_review else ["self_review"])))
     write(f"{out}/environment/Dockerfile", render(
         "Dockerfile", parent=spec["parent"], torch=spec["torch"], merged_at=spec["merged_at"],
         original_requirements=" ".join(f'"{r}"' for r in o.get("requirements", []))))

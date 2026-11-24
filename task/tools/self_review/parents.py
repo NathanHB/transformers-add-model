@@ -11,7 +11,8 @@ starting tree it could inherit, ranked by methods left to override, and findings
 Methods are compared as normalized ASTs (the modular converter's renaming, no docstrings/type hints, locals
 renamed), so equal means "the converter would generate the same code". Computation that is equal but written
 differently is not detected. The index of the starting tree is built once (~15 s) and cached in
-$SELF_REVIEW_CACHE (default /tmp/self_review).
+$SELF_REVIEW_CACHE (default: .cache next to this tool, so an index prebuilt in the image survives; the
+sandbox's /tmp is not the image's).
 """
 
 import ast
@@ -32,7 +33,7 @@ import zlib
 from common import Finding
 
 TOOL = "parents"
-CACHE_DIR = os.environ.get("SELF_REVIEW_CACHE", "/tmp/self_review")
+CACHE_DIR = os.environ.get("SELF_REVIEW_CACHE", os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cache"))
 INDEX_VERSION = 3
 SHARED = ("src/transformers/modeling_layers.py", "src/transformers/modeling_utils.py",
           "src/transformers/generation/utils.py")
