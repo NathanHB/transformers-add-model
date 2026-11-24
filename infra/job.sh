@@ -63,7 +63,12 @@ if [ "$AGENT" = claude-code ]; then
     echo "token scan: clean"
   fi
 elif [ "$AGENT" = pi ]; then
-  harbor run --path /work/tasks --agent pi -m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions \
+  # pi only knows context window and output cap for models in its own catalog; for the others set them (CTX: the
+  # model's smallest provider context window), or its compaction fails early and ends the run.
+  PIK=()
+  [ -n "${CTX:-}" ] && PIK+=(--ak context_window="$CTX")
+  [ -n "${MAX_OUT:-}" ] && PIK+=(--ak max_output_tokens="$MAX_OUT")
+  harbor run --path /work/tasks --agent pi -m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions ${PIK[@]+"${PIK[@]}"} \
     --ae OPENAI_API_KEY="$HF_INFERENCE_TOKEN" --ae OPENAI_BASE_URL=https://router.huggingface.co/v1 \
     --env hf-sandbox --ek flavor="${FLAVOR:-cpu-upgrade}" --ek job_timeout=7h \
     --n-attempts "${ATTEMPTS:-1}" "${RETRY[@]}" --job-name "${JOB:?}" --jobs-dir . --n-concurrent "${CONC:-4}" -y || echo "harbor exited $?"
