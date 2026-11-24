@@ -134,8 +134,15 @@ Each tool is checked on data we already have before it ships in an image:
 
 | tool | state |
 |---|---|
-| 1. parents | being ported from `~/repos/modular-parent-finder` (stages 1–2) |
-| 2. config | being built (reference-free; `review_checks.py`'s dead_config_fields/config_branches need the reference) |
-| 3. scope | **built** (`task/tools/self_review/scope.py`, 6c7cabb): DeepSeek round 5 → 0 other models, round 6 → the 31 it refactored; not yet shipped in images |
+| 1. parents | **built** (0faeeca). Recall vs judges' reuse issues 34/41 (MiniMax 11/11, DeepSeek 23/30); merged PRs 0–7 small-override findings; 1–4 s (30 s first index). Misses: equal computation written differently, duplication inside the new model, design issues |
+| 2. config | **built**. Recall vs judges' config/released-path issues 28/32; merged PRs 2–21 findings, mostly real debt (e.g. DeepSeek's merged config has 8 unread fields); 2–3 s. Misses: TP plans, inherited code reading undefined fields, validated-but-unbranched knobs |
+| 3. scope | **built** (6c7cabb): DeepSeek round 5 → 0 other models, round 6 → the 31 it refactored; not yet shipped in images |
 | 4. standards | to build |
 | 5. tests_docs | partly in `review_checks.py` (no_bc_shims); to build |
+
+## Shipping (next)
+
+- `build.py`: write the released config to `/app/config.json` in every image (BLT's isn't a file today), and
+  prewarm the `parents` index at image build time.
+- Prompt ("Before you finish"): run `python /opt/tools/self_review <model>`, fix the findings or explain why not.
+- Ship as a task variant first, and compare one first-attempt and one revise round with the tool against without it.
