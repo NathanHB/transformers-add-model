@@ -101,7 +101,10 @@ def _serialize_tensor_like_io(
             path_to_value += ".safetensors"
 
         filepath = os.path.join(debug_path, path_to_value) if debug_path else path_to_value
-        save_file({"data": value.contiguous().detach().cpu()}, filepath)
+        data = value.contiguous().detach().cpu()
+        if data.is_complex():  # safetensors has no complex dtypes (e.g. a freqs_cis): store (real, imag) pairs
+            data = torch.view_as_real(data).contiguous()
+        save_file({"data": data}, filepath)
         value_out = f"./{path_to_value}"
     else:
         raise ValueError(f"{use_repr=} and {path_to_value=} cannot both be falsy.")
