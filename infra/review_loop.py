@@ -40,15 +40,18 @@ def log(path, **entry):
     print(json.dumps(entry), flush=True)
 
 
+SERIES = ""  # suffix for a restarted series of rounds (--series), so names don't clash with earlier rounds
+
+
 def task_name(model, n):
-    return f"{model}_revise" if n == 1 else f"{model}_revise{n}"
+    return f"{model}_revise" if n == 1 else f"{model}_revise{n}{SERIES}"
 
 
 JOB_PREFIX = {"deepseek_v4": "tam-ds-kimik31-dsv4-revise", "minimax_m2": "tam-ds-kimik31-revise"}
 
 
 def job_name(model, n):
-    return f"{JOB_PREFIX[model]}{n}"
+    return f"{JOB_PREFIX[model]}{n}{SERIES}"
 
 
 def wait_job(job):
@@ -129,12 +132,24 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("model")
     p.add_argument("--round", type=int, required=True)
-    p.add_argument("--job", required=True)
+    p.add_argument("--job", help="the running job of round N (or use --launch-from)")
+    p.add_argument("--launch-from", help="instead of waiting for a job: the finished round N's directory (agent.patch, "
+                   "reward.txt) and --review, used to build and launch round N+1")
+    p.add_argument("--review", help="the judge's answer for --launch-from")
+    p.add_argument("--series", default="", help="suffix for this series' task and job names, e.g. b")
     p.add_argument("--max-rounds", type=int, default=8)
     p.add_argument("--stop-load", type=float, default=5.0)
     a = p.parse_args()
     logf = f"{OUT}/{a.model}_loop.jsonl"
+    global SERIES
+    SERIES = a.series
     n, job, history, retried = a.round, a.job, [], False
+    if a.launch_from:
+        src = a.launch_from
+        reward = int((open(f"{src}/reward.txt").read().strip() if os.path.isfile(f"{src}/reward.txt") else "") or 0)
+        n += 1
+        job = launch_next(a.model, n, f"{src}/agent.patch", a.review, failing=reward == 0)
+        log(logf, round=n, launched=job, task=task_name(a.model, n), launched_from=src)
     while True:
         stage = wait_job(job)
         dest = fetch(job_name(a.model, n), f"{OUT}/{task_name(a.model, n)}")
@@ -149,7 +164,8 @@ def main():
             log(logf, round=n, relaunched=job)
             continue
         retried = False
-        reward = int(open(f"{dest}/reward.txt").read().strip() or 0)
+        # No reward.txt (e.g. the verifier timed out) counts as 0.
+        reward = int((open(f"{dest}/reward.txt").read().strip() if os.path.isfile(f"{dest}/reward.txt") else "") or 0)
         details = json.load(open(f"{dest}/details.json"))
         failed = [c["name"] for c in details.get("checks", []) if c.get("ok") is False]
         for attempt in range(4):

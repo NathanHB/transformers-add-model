@@ -226,6 +226,13 @@ better. The model must match the original exactly: after each change, re-run you
 original (log-probabilities, the left-padded batch, generation with and without the cache) and the repo checks, and
 fix what you broke before moving on. The rest of this prompt is the original task, which still applies.
 
+Reuse means inheriting what already exists. Changing an existing model or a parent class so that this model can
+inherit from it is a shared-code change: keep any such change minimal, never refactor other models to fit this one
+(edits that `check_copies` or the modular converter would propagate to other models count as changing them), and
+prefer overriding in this model's own files. Every other model your patch changes has its tests run. If the review
+names a helper, hook or class that doesn't exist in this repository, don't create it in shared code to satisfy the
+review: check the repository, and say in your final report which review points you didn't apply and why.
+
 """
 
 

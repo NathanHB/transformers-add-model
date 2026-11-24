@@ -88,6 +88,17 @@ run auto_mappings "$PY" "$HERE/auto_mappings_check.py" "$REPO" "$BASE" "$HERE/en
 # model builds (meta device) with the checkpoint's parameter total.
 run fidelity "$PY" "$HERE/fidelity_check.py" "$HERE"
 REGRESSION=$(spec regression)
+# Every other model the agent's patch changes (e.g. a parent class edited to allow inheritance, propagated by
+# check_copies) gets its tests run too. Models changed beyond what the merged PR changed are also listed (report-only).
+touched_models() {
+  grep '^diff --git' "$1" | awk '{print $3}' | sed -n 's|^a/src/transformers/models/\([^/]*\)/.*|\1|p' \
+    | grep -vxE "auto|$MODEL" | sort -u
+}
+TOUCHED=$(touched_models "$LOGS/agent.patch")
+for m in $TOUCHED; do [ -d "tests/models/$m" ] && REGRESSION+=$'\n'"tests/models/$m"; done
+REGRESSION=$(sort -u <<< "$REGRESSION" | grep -v '^$')
+EXTRA=$(comm -23 <(echo "$TOUCHED") <(touched_models "$HERE/reference.patch") | tr '\n' ' ')
+info other_models bash -c '[ -z "${1// }" ] || { echo "models changed beyond the merged PR: $1"; exit 1; }' _ "$EXTRA"
 if [ -n "$REGRESSION" ]; then
   run regression "$PY" -m pytest $REGRESSION -m "not slow" -k "$PYTEST_K" -q -p no:cacheprovider \
     -n "${PYTEST_WORKERS:-4}" --timeout "${PYTEST_TIMEOUT:-900}"
