@@ -127,6 +127,12 @@ SELF_REVIEW_STEP = """- Run `python /opt/tools/self_review {model}` and address 
 """
 
 
+PARITY_STEP = """- `bash /opt/tools/parity/parity.sh` compares your model with the original exactly the way the grader does
+  (batch and left-padded log-probabilities, generation with and without the cache, tolerance included). Run it
+  after every change, refactors for review findings included, and before you finish: it must print PARITY OK.
+"""
+
+
 def build(m, image=None, self_review=False):
     """tasks/<m>/, or with self_review the variant tasks/<m>_sr/: the same task plus the self-review tool
     (/opt/tools/self_review, with the released config at /app/config.json and a prebuilt index) and a step in
@@ -149,10 +155,21 @@ def build(m, image=None, self_review=False):
     if o.get("extra"):  # our additions (e.g. CPU versions of GPU kernels), next to the original, never inside it
         shutil.copytree(os.path.join(ROOT, "models", o["extra"]), f"{out}/environment/original", dirs_exist_ok=True)
     shutil.copytree(os.path.join(TASK, "tools"), f"{out}/environment/tools",
-                    ignore=shutil.ignore_patterns("__pycache__", ".cache", "tests", *([] if self_review else ["self_review"])))
+                    ignore=shutil.ignore_patterns("__pycache__", ".cache", "tests", *([] if self_review else ["self_review", "parity"])))
     write(f"{out}/environment/Dockerfile", render(
         "Dockerfile", parent=spec["parent"], torch=spec["torch"], merged_at=spec["merged_at"],
         original_requirements=" ".join(f'"{r}"' for r in o.get("requirements", []))))
+    # Parity tool (self-review variant): the grader's own comparison, with the agent's model as the reference and the
+    # original remote code checked against it. Only for originals that run as plain remote code (no extra runner).
+    parity = self_review and "hub" in o and not o.get("extra")
+    if parity:
+        d = f"{out}/environment/tools/parity"
+        for f in ("grade.py", "equivalence.py", "model_debugging_utils.py"):
+            shutil.copy(os.path.join(TASK, "tests", f), d)
+        write(f"{d}/tiny_config.json", json.dumps(spec["tiny_config"], indent=1) + "\n")
+        write(f"{d}/env.json", json.dumps({"original": f"/app/original/{o['dir']}"}) + "\n")
+    elif os.path.isdir(f"{out}/environment/tools/parity"):
+        shutil.rmtree(f"{out}/environment/tools/parity")
     if self_review:
         write(f"{out}/environment/config.json", json.dumps(config, indent=1) + "\n")
         with open(f"{out}/environment/Dockerfile", "a") as f:
@@ -178,7 +195,8 @@ def build(m, image=None, self_review=False):
         text = open(f"{out}/instruction.md").read()
         anchor = "- Run your tests and the repo checks, and fix what fails.\n"
         assert anchor in text, "instruction.md: anchor for the self-review step not found"
-        write(f"{out}/instruction.md", text.replace(anchor, anchor + SELF_REVIEW_STEP.format(model=m)))
+        step = SELF_REVIEW_STEP.format(model=m) + (PARITY_STEP if parity else "")
+        write(f"{out}/instruction.md", text.replace(anchor, anchor + step))
 
     # task.toml
     write(f"{out}/task.toml", render(
