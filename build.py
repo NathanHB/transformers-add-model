@@ -124,7 +124,10 @@ def build(m, image=None):
     patch, modular, own_utils = pr_files(spec)
     o = spec["original"]
     original = fetch_original(o)
-    config = json.load(open(os.path.join(original, "config.json")))
+    # The checkpoint's config.json: the original's, or (spec "config", a path under models/) the transformers-format
+    # one the released checkpoint was converted to, when the original's own config is in another format.
+    config = json.load(open(os.path.join(ROOT, "models", spec["config"]) if spec.get("config")
+                            else os.path.join(original, "config.json")))
     ck = spec["checkpoint"]
 
     # environment/: the image (repo at the parent commit + original code + its venv + tools).

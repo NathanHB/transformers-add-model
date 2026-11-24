@@ -1,0 +1,15 @@
+diff --git a/src/transformers/models/blt/configuration_blt.py b/src/transformers/models/blt/configuration_blt.py
+index 0bc6718e5b..e632dbabcc 100644
+--- a/src/transformers/models/blt/configuration_blt.py
++++ b/src/transformers/models/blt/configuration_blt.py
+@@ -403,6 +403,10 @@ class BltConfig(PretrainedConfig):
+         elif isinstance(global_config, BltGlobalTransformerConfig):
+             self.global_config = global_config
+ 
++        # Generation builds its KV cache from this config: the local encoder and decoder layers share the cache's
++        # layer indices, so it needs as many layers as the larger of the two.
++        self.num_hidden_layers = max(self.encoder_config.num_hidden_layers, self.decoder_config.num_hidden_layers)
++
+         # Determine if token embedding projection is needed based on dimension mismatch (7b)
+         encoder_cross_output_size = self.encoder_config.hidden_size * self.cross_attn_k
+         self.global_config.encoder_cross_output_size = (

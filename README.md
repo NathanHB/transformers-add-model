@@ -67,7 +67,9 @@ Spec fields (`models/minimax_m2.json` is a complete example):
 | `reference_fix` | optional patch (path under `models/`) applied on top of the merged code where it disagrees with the released model |
 | `debugger_builtin` | `false` for trees older than transformers' built-in model debugger (2025-03) |
 
-The config.json the agent sees and the fidelity check uses is the original's (`original/<dir>/config.json`).
+The config.json the agent sees and the fidelity check uses is the original's (`original/<dir>/config.json`), or
+`config` (a path under `models/`) when the original's config isn't in transformers' format (e.g. BLT: the
+transformers-format config the released checkpoint was converted to).
 
 `validate` needs a Python env with the tree's dependencies, e.g. a venv with transformers installed
 editable at the parent commit (torch, ruff, libcst, pytest). The repo under test is passed via `PYTHONPATH`.
