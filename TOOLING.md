@@ -140,9 +140,15 @@ Each tool is checked on data we already have before it ships in an image:
 | 4. standards | to build |
 | 5. tests_docs | partly in `review_checks.py` (no_bc_shims); to build |
 
-## Shipping (next)
+## Shipping
 
-- `build.py`: write the released config to `/app/config.json` in every image (BLT's isn't a file today), and
-  prewarm the `parents` index at image build time.
-- Prompt ("Before you finish"): run `python /opt/tools/self_review <model>`, fix the findings or explain why not.
-- Ship as a task variant first, and compare one first-attempt and one revise round with the tool against without it.
+- **Variant built** (74b5a57): `python build.py <m> --self-review` → `tasks/<m>_sr/` (also `revise --self-review`). It is the
+  same task plus `/opt/tools/self_review`, the released config at `/app/config.json`, the `parents` index prebuilt
+  in the image, and one "Before you finish" step in the prompt. The base task doesn't ship the tool. A full run on
+  the Solar-Open oracle takes 5.5 s.
+- **A/B, first attempt (2026-11-24):** the 8 tier-1 envs, Kimi K3.1 Pro on pi, 1 attempt each.
+  - Without the tool: job `tam-ds-kimik31-tier1`.
+  - With the tool: job `tam-ds-kimik31-tier1-sr`.
+  - Compare: reward, then judge load (2–3 samples per patch, same judge for both arms), the tool's own findings
+    on the final patch, other models touched, and tokens/time.
+- **Next:** an A/B on one revise round.
