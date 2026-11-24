@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import Context, render  # noqa: E402
 
-TOOLS = ["scope", "parents", "config", "standards", "tests_docs"]
+TOOLS = ["checks", "scope", "parents", "config", "standards", "tests_docs"]
 
 
 def main():

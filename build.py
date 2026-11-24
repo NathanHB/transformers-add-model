@@ -220,6 +220,14 @@ def build(m, image=None, self_review=False):
            "repo_checks": spec["repo_checks"], "regression": spec.get("regression", []),
            "forbidden": spec.get("forbidden", []), "allowed_installs": pins, "checkpoint": ck}
     write(f"{out}/tests/env.json", json.dumps(env, indent=1) + "\n")
+    if self_review:  # the graded checks for /opt/tools/self_review checks: the same data and scripts the grader uses
+        g = f"{out}/environment/tools/self_review/graded"
+        os.makedirs(g, exist_ok=True)
+        write(f"{g}/env.json", json.dumps({k: env[k] for k in (
+            "model", "modular", "own_utils", "allowed_mapping_changes", "repo_checks", "checkpoint")}, indent=1) + "\n")
+        write(f"{g}/config.json", json.dumps(config, indent=1) + "\n")
+        for f in ("fidelity_check.py", "auto_mappings_check.py"):
+            shutil.copy(os.path.join(TASK, "tests", f), g)
     write(f"{out}/tests/config.json", json.dumps(config, indent=1) + "\n")
     write(f"{out}/tests/tiny_config.json", json.dumps(spec["tiny_config"], indent=1) + "\n")
     write(f"{out}/tests/reference.patch", patch)

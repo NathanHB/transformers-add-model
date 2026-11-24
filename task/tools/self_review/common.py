@@ -65,8 +65,9 @@ def render(findings, as_json=False):
     out, by_tool = [], {}
     for f in findings:
         by_tool.setdefault(f.tool, []).append(f)
+    titles = {"checks": "checks: FAIL GRADING as is (fix these first)"}
     for tool, fs in by_tool.items():
-        out.append(f"## {tool} ({len(fs)})\n")
+        out.append(f"## {titles.get(tool, tool + ': suggestions')} ({len(fs)})\n")
         for f in fs:
             out.append(f"- [ ] **{f.kind}** `{f.where}`: {f.what}")
             if f.suggest:
