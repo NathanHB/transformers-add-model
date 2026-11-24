@@ -22,6 +22,10 @@ RUN cd transformers && uv pip install --system --no-cache \
 # Python (e.g. librosa -> numba -> llvmlite) must not break the whole install.
 RUN cd transformers && for p in accelerate scipy timm sentencepiece protobuf tiktoken librosa soundfile av num2words; do \
       uv pip install --system --no-cache --exclude-newer $merged_at "$$p" || echo "optional dep $$p skipped"; done
+# torchaudio matching torch, best effort: audio-capable models' processor tests (e.g. gemma3n) need it to import,
+# and they run as regression tests when a PR touches those models.
+RUN uv pip install --system --no-cache torchaudio==$torch --index-url https://download.pytorch.org/whl/cpu \
+ || echo "optional dep torchaudio skipped"
 # The original code, as released, and a separate venv with what it was written for, so it runs as its
 # authors ran it, next to the repo's own transformers.
 COPY original/ /app/original/
