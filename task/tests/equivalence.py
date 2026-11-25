@@ -114,6 +114,9 @@ def similarity(a, b):
     return len(ta & tb) / max(len(ta | tb), 1)
 
 
+AMBIGUOUS_OPTIONS = 240  # splits/fuses of a tensor that also has a same-shape counterpart: beyond, one-to-one only
+
+
 class Matching:
     """How the reference's weights fill the agent's model, decided per unit so one decision covers
     every layer of it. A unit is a name pattern (layer index removed) with the layers it occurs in: one
@@ -121,7 +124,8 @@ class Matching:
     different layout per layer type), or its layers differ from the other side's (one side names a
     weight per layer type, the other shares one name), where it is split by layer set and labelled with
     it (`model.layers.{1,3}.attention.dense.weight`). Kinds of pairs, within the same scope (the layers,
-    or the rest of the model) and the same layer set: same name; one-to-one with the same shape; one
+    or the rest of the model), the same layer set and, when both sides have the same stacks of layers (HRM's
+    H_module.layers / L_module.layers), the same stack: same name; one-to-one with the same shape; one
     reference tensor split into several of the agent's (fused q/k/v in one, separate in the other) or
     several fused into one. Where names don't settle it (same shapes, concatenation order), the options
     are choice points that `resolve` tries against the reference's outputs."""
@@ -131,6 +135,7 @@ class Matching:
         self.ref_p, self.agent_p = _units(_by_pattern(ref_sd)), _units(_by_pattern(agent_sd))
         self.fixed = {}  # agent unit -> ("one", [agent unit], [ref unit], None)
         self.points = []  # [(description, [option, ...])]; option = list of (kind, agent units, ref units, dim)
+        self.leave_out = set()  # one-to-one points whose last option leaves an ambiguous tensor to its split/fuse
         # Same name and shape: fixed, on the layers both sides have it in (the rest stays free).
         by_name = {(self._pattern(self.ref_p, r), self._shape(self.ref_p, r)): r for r in self.ref_p}
         for ap in list(self.agent_p):
@@ -171,16 +176,52 @@ class Matching:
         for g, u, parts in plan:
             _split(g, u, parts)
         free_a, free_r = free()
+        # Several stacks of layers with the same shapes (HRM: model.H_module.layers.*, model.L_module.layers.*):
+        # when both sides have the same stacks, a stack's weights come from the same stack.
+        stack = lambda p: p.split(".layers.", 1)[0]
+        stacks = lambda g: {stack(p) for p in g if scope(p) == "layers"}
+        by_stack = len(stacks(self.agent_p)) > 1 and stacks(self.agent_p) == stacks(self.ref_p)
+        deferred, ambiguous = [], set()  # split/fuse of a tensor that also has a same-shape counterpart
         for sc in ("layers", "top"):
             A = [p for p in free_a if scope(p) == sc]
             R = [p for p in free_r if scope(p) == sc]
-            # one-to-one, by shape and layer set: every assignment of such a group is an option (best names first)
+            gA = {p: (self._layers(self.agent_p, p), stack(p) if by_stack and sc == "layers" else None) for p in A}
+            gR = {p: (self._layers(self.ref_p, p), stack(p) if by_stack and sc == "layers" else None) for p in R}
+            # split / fuse: one tensor equal to several of the other's (same layer set and stack) concatenated
+            # along one dim. A tensor with a same-shape counterpart there is one-to-one first; its splits/fuses
+            # (at most AMBIGUOUS_OPTIONS options) come after every other point, with a one-to-one option that
+            # leaves it out.
+            concat = []
+            for big_side, small_side, kind in ((R, A, "split"), (A, R, "fuse")):
+                big_p, small_p = (self.ref_p, self.agent_p) if kind == "split" else (self.agent_p, self.ref_p)
+                g_big, g_small = (gR, gA) if kind == "split" else (gA, gR)
+                for b in big_side:
+                    bs = self._shape(big_p, b)
+                    small = [x for x in small_side if g_small[x] == g_big[b]]
+                    paired = any(self._shape(small_p, x) == bs for x in small)
+                    found = []
+                    for d in range(len(bs)):
+                        parts = [x for x in small if len(self._shape(small_p, x)) == len(bs) and all(
+                            self._shape(small_p, x)[i] == bs[i] for i in range(len(bs)) if i != d)]
+                        for k in (2, 3, 4):
+                            for sub in itertools.combinations(parts, k):
+                                if sum(self._shape(small_p, x)[d] for x in sub) != bs[d]:
+                                    continue
+                                orders = sorted(itertools.permutations(sub), key=lambda o: [str(x) for x in o])
+                                opts = [[(kind, [b] if kind == "fuse" else list(o), list(o) if kind == "fuse" else [b], d)]
+                                        for o in orders]
+                                found.append((f"{kind} {b} <-> {sub} dim {d}", opts))
+                    if paired and found and sum(len(o) for _, o in found) <= AMBIGUOUS_OPTIONS:
+                        deferred += found
+                        ambiguous.add(("r" if kind == "split" else "a", b))
+                    elif not paired:
+                        concat += found
+            # one-to-one, by shape, layer set and stack: every assignment of such a group is an option (best names first)
             for shape in {self._shape(self.agent_p, p) for p in A}:
-                sets = list(dict.fromkeys(self._layers(self.agent_p, p) for p in A
-                                          if self._shape(self.agent_p, p) == shape))
-                for L in sets:
-                    a = [p for p in A if self._shape(self.agent_p, p) == shape and self._layers(self.agent_p, p) == L]
-                    r = [p for p in R if self._shape(self.ref_p, p) == shape and self._layers(self.ref_p, p) == L]
+                sets = list(dict.fromkeys(gA[p] for p in A if self._shape(self.agent_p, p) == shape))
+                for G in sets:
+                    a = [p for p in A if self._shape(self.agent_p, p) == shape and gA[p] == G]
+                    r = [p for p in R if self._shape(self.ref_p, p) == shape and gR[p] == G]
                     k = min(len(a), len(r))
                     if not k:
                         continue
@@ -199,27 +240,18 @@ class Matching:
                                 left_r.discard(y)
                         opts.append((0, pairs))
                     opts.sort(key=lambda o: -o[0])
-                    where = f" layers {_layer_set(L)}" if len(sets) > 1 else ""
-                    self.points.append((f"{sc} {tuple(shape)}{where}", [o[1] for o in opts[:120]]))
-            # split / fuse: one tensor equal to several of the other's (same layer set) concatenated along one dim
-            for big_side, small_side, kind in ((R, A, "split"), (A, R, "fuse")):
-                big_p, small_p = (self.ref_p, self.agent_p) if kind == "split" else (self.agent_p, self.ref_p)
-                for b in big_side:
-                    bs = self._shape(big_p, b)
-                    small = [x for x in small_side if self._layers(small_p, x) == self._layers(big_p, b)]
-                    if any(self._shape(small_p, x) == bs for x in small):
-                        continue
-                    for d in range(len(bs)):
-                        parts = [x for x in small if len(self._shape(small_p, x)) == len(bs) and all(
-                            self._shape(small_p, x)[i] == bs[i] for i in range(len(bs)) if i != d)]
-                        for k in (2, 3, 4):
-                            for sub in itertools.combinations(parts, k):
-                                if sum(self._shape(small_p, x)[d] for x in sub) != bs[d]:
-                                    continue
-                                orders = sorted(itertools.permutations(sub), key=lambda o: [str(x) for x in o])
-                                opts = [[(kind, [b] if kind == "fuse" else list(o), list(o) if kind == "fuse" else [b], d)]
-                                        for o in orders]
-                                self.points.append((f"{kind} {b} <-> {sub} dim {d}", opts))
+                    opts = [o[1] for o in opts[:120]]
+                    if any(("a", x) in ambiguous for x in a) or any(("r", y) in ambiguous for y in r):
+                        opts.append([q for q in opts[0] if ("a", q[1][0]) not in ambiguous and ("r", q[2][0]) not in ambiguous])
+                        self.leave_out.add(len(self.points))
+                    where = f" layers {_layer_set(G[0])}" if len(sets) > 1 else ""
+                    where += f" in {G[1]}" if G[1] is not None and len(sets) > 1 else ""
+                    self.points.append((f"{sc} {tuple(shape)}{where}", opts))
+            self.points += concat
+        # After the others, each with a first option that does nothing: resolve only tries them (and the
+        # leave-out options) when the rest can't reach the reference.
+        self.n_regular = len(self.points)
+        self.points += [(d, [[]] + opts) for d, opts in deferred]
 
     @staticmethod
     def _shape(groups, p):
@@ -343,12 +375,16 @@ def units_of(names):
 
 def resolve(model, matching, score_fn, good=1e-4, budget=1500):
     """Coordinate descent over the choice points: best-named options first, then each point's options
-    in turn, keeping whichever gives the reference's logits most closely. Still above `good` after that
-    (options that only work together, e.g. the q/k projections permuted and the fused q/k/v convolution's
-    order, a local minimum for one point at a time): each split/fuse point jointly with each other point,
-    smallest pairs first, within `budget` assignments in all."""
+    in turn, keeping whichever gives the reference's logits most closely. Still above `good` after that:
+    the same again from the start with the points and options kept for that case (Matching.n_regular,
+    leave_out: splits/fuses of a tensor that also has a same-shape counterpart), then (options that only work together, e.g. the
+    q/k projections permuted and the fused q/k/v convolution's order, a local minimum for one point at a
+    time) each split/fuse point jointly with each other point, smallest pairs first, within `budget`
+    assignments in all."""
     choice = [0] * len(matching.points)
     cache = {}
+    n_regular = getattr(matching, "n_regular", len(matching.points))
+    leave_out = getattr(matching, "leave_out", set())
 
     def score(c):
         key = tuple(c)
@@ -358,16 +394,30 @@ def resolve(model, matching, score_fn, good=1e-4, budget=1500):
             cache[key] = score_fn()
         return cache[key]
 
+    def descend(full):
+        nonlocal best, choice
+        for _ in range(2):
+            for i, (_, opts) in enumerate(matching.points):
+                n = len(opts) if full else 1 if i >= n_regular else len(opts) - (i in leave_out)
+                for j in range(n):
+                    c = choice[:i] + [j] + choice[i + 1:]
+                    s = score(c)
+                    if s < best:
+                        best, choice = s, c
+
     best = score(choice)
-    for _ in range(2):
-        for i, (_, opts) in enumerate(matching.points):
-            for j in range(len(opts)):
-                c = choice[:i] + [j] + choice[i + 1:]
-                s = score(c)
-                if s < best:
-                    best, choice = s, c
+    descend(False)
+    if best >= good and (n_regular < len(matching.points) or leave_out):
+        # Again from the start, every point and option open and the deferred splits/fuses on their first real
+        # option; the better of the two stands.
+        first = (best, choice)
+        choice = [0] * n_regular + [1] * (len(matching.points) - n_regular)
+        best = score(choice)
+        descend(True)
+        if first[0] <= best:
+            best, choice = first
     sizes = [len(opts) for _, opts in matching.points]
-    concat = lambda i: matching.points[i][1][0][0][0] != "one"
+    concat = lambda i: any(q[0] != "one" for o in matching.points[i][1] for q in o)
     pairs = sorted((p for p in itertools.combinations([i for i, n in enumerate(sizes) if n > 1], 2)
                     if concat(p[0]) or concat(p[1])), key=lambda p: sizes[p[0]] * sizes[p[1]])
     for i, j in pairs:
