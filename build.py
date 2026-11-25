@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 from string import Template
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -119,6 +120,31 @@ def write(path, text, mode=0o644):
     os.chmod(path, mode)
 
 
+def grading(spec, arch):
+    """The prompt's grading sentences: what the equivalence check compares (env.json's `equivalence` kind)."""
+    eq = spec.get("equivalence")
+    if not eq or eq.get("kind", "logprobs") == "logprobs":
+        return ("Grading: your model is built from a shrunk version of the checkpoint's `config.json` (through `AutoConfig`\n"
+                f"and `{arch}`), given random weights, and must give the reference implementation's log-probabilities\n"
+                "(left padding included) and greedy generations, with and without the cache.")
+    if eq["kind"] != "generation":
+        sys.exit(f"equivalence.kind {eq['kind']!r}: logprobs or generation")
+    inp = eq["inputs"]
+    token = str(inp["token_id"]).removeprefix("config:")
+    media = ", ".join(f"`{n}`" for n in inp["media"])
+    tiles = [f"`{n}`" for n in inp["media"] if inp.get("layout", {}).get(n) == "cat"]
+    layout = (f" ({', '.join(tiles)}: the tiles of every image in the batch stacked along the first dimension, in the "
+              "order of their tokens)" if tiles else "")
+    return textwrap.fill(
+        "Grading: your model is built from a shrunk version of the checkpoint's `config.json` (through `AutoConfig` "
+        f"and `{arch}`), given random weights, and called the way transformers calls a vision-language model: "
+        f"`input_ids` in which each image is a run of `{token}` tokens, one per feature vector the image becomes, with "
+        f"`attention_mask` and {media}{layout}, in `forward` and in `generate`. It must give the reference "
+        "implementation's log-probabilities at the text positions (the image-token positions are not compared), on a "
+        "batch and on a batch with one row left-padded, and the same greedy generations from a prompt that contains "
+        "the images, with and without the cache.", width=110, break_on_hyphens=False)
+
+
 def build(m, image=None):
     """tasks/<m>/. The self-review tools aren't part of the task: the pi-sr agent adds them (infra/harness/)."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
@@ -157,7 +183,7 @@ def build(m, image=None):
     write(f"{out}/instruction.md", render(
         "instruction.md", model=m, name=spec["name"], arch=ck["architectures"][0], model_type=ck["model_type"],
         original_dir=o["dir"], original_about=o["about"], hub_line=hub_line, config=compact_json(shown),
-        debugger=debugger))
+        debugger=debugger, grading=grading(spec, ck["architectures"][0])))
 
     # task.toml
     write(f"{out}/task.toml", render(
@@ -176,6 +202,8 @@ def build(m, image=None):
            "allowed_mapping_changes": allowed,
            "repo_checks": spec["repo_checks"], "regression": spec.get("regression", []),
            "forbidden": spec.get("forbidden", []), "allowed_installs": pins, "checkpoint": ck}
+    if spec.get("equivalence"):  # what the equivalence check compares (grade.py; default: the text path)
+        env["equivalence"] = spec["equivalence"]
     write(f"{out}/tests/env.json", json.dumps(env, indent=1) + "\n")
     write(f"{out}/tests/config.json", json.dumps(config, indent=1) + "\n")
     write(f"{out}/tests/tiny_config.json", json.dumps(spec["tiny_config"], indent=1) + "\n")

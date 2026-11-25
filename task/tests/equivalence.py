@@ -40,7 +40,11 @@ def build(path):
     return model.eval(), config, raw
 
 
-def randomize(model, config):
+def randomize(model, config, fan_in="last"):
+    """Every weight a seeded random value. fan_in="last" (the default, the text path): >=2-dim tensors are scaled by
+    1/sqrt(last dim). fan_in="conv" (env.json `equivalence.randomize`, for vision towers): >=3-dim `*weight` tensors
+    other than experts (conv kernels: [out, in, kh, kw]) are scaled by 1/sqrt(in * kh * kw), their real fan-in, so a
+    patch embedding doesn't blow its activations up by sqrt(kernel area)."""
     g = torch.Generator().manual_seed(SEED)
     n_experts = next((getattr(config, k) for k in ("n_routed_experts", "num_local_experts", "num_experts")
                       if getattr(config, k, None)), 2)
@@ -50,7 +54,10 @@ def randomize(model, config):
             # Non-degenerate everywhere (no zero biases or unit norms hiding a missing term),
             # scaled so activations stay O(1) through the layers.
             v = torch.randn(t.shape, generator=g)
-            v *= 1 / t.shape[-1] ** 0.5 if t.dim() >= 2 else 0.1
+            if fan_in == "conv" and t.dim() >= 3 and name.endswith("weight") and "experts" not in name:
+                v *= 1 / t[0].numel() ** 0.5
+            else:
+                v *= 1 / t.shape[-1] ** 0.5 if t.dim() >= 2 else 0.1
             if t.dim() == 1 and "norm" in name:
                 v += 1
             t.copy_(v.to(t.dtype))

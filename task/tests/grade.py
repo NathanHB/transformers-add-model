@@ -20,6 +20,10 @@ IMPL is how the model under test is built:
   transformers        AutoConfig.for_model(model_type, **config) + the top-level `architectures` class:
                       how users get the model, so this is the graded path
   remote:<dir>        trust_remote_code from a Hub repo snapshot (refcheck of released remote code)
+
+Vision-language models declare `"equivalence": {"kind": "generation", ...}` in env.json (next to the tiny config,
+or $GRADE_ENV): grade_mm.py grades those (log-probabilities on the text positions, with the media inputs). Without
+that section, or with kind `logprobs`, everything below runs unchanged and grade_mm is never imported.
 """
 
 import argparse
@@ -184,7 +188,23 @@ def first_divergence(ref_path, path, tol=1e-3):
     return {"module": None, "compared": compared, "skipped": skipped, "reference_modules": len(ref)}
 
 
+def mm_spec(cfg):
+    """env.json's `equivalence` section when it declares the `generation` kind; None for the text path (no section,
+    or kind `logprobs`). Any other kind is an error."""
+    path = os.environ.get("GRADE_ENV") or os.path.join(os.path.dirname(os.path.abspath(cfg)), "env.json")
+    spec = json.load(open(path)).get("equivalence") if os.path.isfile(path) else None
+    if not spec or spec.get("kind", "logprobs") == "logprobs":
+        return None
+    if spec.get("kind") != "generation":
+        raise SystemExit(f"{path}: equivalence.kind {spec.get('kind')!r} is not supported (logprobs, generation)")
+    return spec
+
+
 def cmd_ref(cfg, out_dir, impl):
+    if (spec := mm_spec(cfg)) is not None:
+        import grade_mm
+
+        return grade_mm.cmd_ref(cfg, out_dir, impl, spec, sys.modules[__name__])
     torch.manual_seed(SEED)
     model, config, raw = build(cfg, impl)
     sd = randomize(model, config)
@@ -197,6 +217,10 @@ def cmd_ref(cfg, out_dir, impl):
 
 
 def cmd_check(cfg, out_dir, report_path, impl):
+    if (spec := mm_spec(cfg)) is not None:
+        import grade_mm
+
+        return grade_mm.cmd_check(cfg, out_dir, report_path, impl, spec, sys.modules[__name__])
     report = {"impl": impl}
     try:
         torch.manual_seed(SEED)

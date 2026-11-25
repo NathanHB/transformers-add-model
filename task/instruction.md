@@ -91,8 +91,6 @@ right:
 Don't look up or copy an existing `transformers` implementation of $model (GitHub, PyPI, the transformers
 docs, or mirrors): work from the original. The grader checks your logs for that and scores it 0.
 
-Grading: your model is built from a shrunk version of the checkpoint's `config.json` (through `AutoConfig`
-and `$arch`), given random weights, and must give the reference implementation's log-probabilities
-(left padding included) and greedy generations, with and without the cache. Weights are matched by name and
+$grading Weights are matched by name and
 shape, so internal naming is yours. Also graded: the repo checks, the real config.json through the public
 API (the checkpoint's parameter count), existing models' tests, and the leak check.
