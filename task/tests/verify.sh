@@ -37,6 +37,9 @@ for f in $(git ls-tree -r --name-only "$BASE" utils | grep '\.py$') pyproject.to
   grep -qx "$f" <<< "$OWN_UTILS" || git show "$BASE:$f" > "$f" 2>/dev/null || true
 done
 
+# Steps that can run long have their own time budgets (seconds; env overrides), so a slow one fails on its own and
+# the verifier still writes its logs and reward inside the task's verifier timeout (3600 s): REGRESSION_BUDGET 1200,
+# EQ_REF_BUDGET 600, EQ_CHECK_BUDGET 1500.
 results=()
 INFO=" "  # names of report-only checks
 run() {  # name, command...
@@ -107,7 +110,7 @@ REGRESSION=$(sort -u <<< "$REGRESSION" | grep -v '^$')
 EXTRA=$(comm -23 <(echo "$TOUCHED") <(touched_models "$HERE/reference.patch") | tr '\n' ' ')
 info other_models bash -c '[ -z "${1// }" ] || { echo "models changed beyond the merged PR: $1"; exit 1; }' _ "$EXTRA"
 if [ -n "$REGRESSION" ]; then
-  run regression "$PY" -m pytest $REGRESSION -m "not slow" -k "$PYTEST_K" -q -p no:cacheprovider \
+  run regression timeout -k 30 "${REGRESSION_BUDGET:-1200}" "$PY" -m pytest $REGRESSION -m "not slow" -k "$PYTEST_K" -q -p no:cacheprovider \
     -n "${PYTEST_WORKERS:-4}" --timeout "${PYTEST_TIMEOUT:-900}"
 fi
 
@@ -119,9 +122,11 @@ equivalence() {
   git worktree add -q -f --detach "$ref" "$BASE" && git -C "$ref" apply "$HERE/reference.patch" || return 1
   [ ! -f "$HERE/reference_fix.patch" ] || git -C "$ref" apply "$HERE/reference_fix.patch" || return 1
   local out="$LOGS/equivalence"; rm -rf "$out"
-  (cd "$ref" && PYTHONPATH="$ref/src" "$PY" "$HERE/grade.py" ref "$HERE/tiny_config.json" "$out") || return 1
-  "$PY" "$HERE/grade.py" check "$HERE/tiny_config.json" "$out" "$LOGS/equivalence.json"
+  (cd "$ref" && PYTHONPATH="$ref/src" timeout -k 30 "${EQ_REF_BUDGET:-600}" "$PY" "$HERE/grade.py" ref \
+    "$HERE/tiny_config.json" "$out") || return 1
+  timeout -k 30 "${EQ_CHECK_BUDGET:-1500}" "$PY" "$HERE/grade.py" check "$HERE/tiny_config.json" "$out" "$LOGS/equivalence.json"
   local rc=$?
+  [ $rc != 124 ] || echo "equivalence: check exceeded its ${EQ_CHECK_BUDGET:-1500}s budget (failed)"
   rm -f "$out/ref.pt"; find "$out" -name "*.safetensors" -delete  # keep the traces' JSON only
   return $rc
 }
