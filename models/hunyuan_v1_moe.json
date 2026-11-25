@@ -67,9 +67,9 @@
   "model_type": "hunyuan_v1_moe",
   "moe_drop_tokens": false,
   "moe_intermediate_size": [
-   32,
-   32,
-   32
+   64,
+   64,
+   64
   ],
   "moe_layer_num_skipped": 0,
   "moe_random_routing_dropped_token": false,
