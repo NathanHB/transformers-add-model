@@ -3,7 +3,8 @@
 # ($TOKEN_FILE, default .claude_token at the repo root) goes to HF Jobs as an encrypted job secret via a
 # temporary 600 file, never on a command line.
 #   infra/launch.sh <job-name> [model ...]
-#   AGENT=pi MODEL=<hub model id> TOKEN_FILE=<inference-only token file> infra/launch.sh <job-name> [model ...]
+#   AGENT=pi|pi-sr MODEL=<hub model id> TOKEN_FILE=<inference-only token file> infra/launch.sh <job-name> [model ...]
+#   (pi-sr: pi plus the self-review tools, infra/harness/)
 # ATTEMPTS (trials per task), CONC, FLAVOR, MODEL, DATASET (tasks source; empty = the bucket's $TASKS), TASKS, IMAGE_PREFIX and TIMEOUT
 # are passed through from the environment.
 set -eu
@@ -12,7 +13,7 @@ JOB=${1:?job name}; shift
 ENVS="$*"
 SF=$(mktemp); trap 'rm -f "$SF"' EXIT
 AGENT=${AGENT:-claude-code}
-if [ "$AGENT" = pi ]; then  # a fine-grained token that can only call Inference Providers: the agent can read it
+if [ "$AGENT" = pi ] || [ "$AGENT" = pi-sr ]; then  # a fine-grained token that can only call Inference Providers: the agent can read it
   ( umask 077; printf 'HF_INFERENCE_TOKEN=%s\n' "$(tr -d '\n' < "${TOKEN_FILE:-.hf_inference_token}")" > "$SF" )
 else
   ( umask 077; printf 'CLAUDE_CODE_OAUTH_TOKEN=%s\n' "$(tr -d '\n' < "${TOKEN_FILE:-.claude_token}")" > "$SF" )

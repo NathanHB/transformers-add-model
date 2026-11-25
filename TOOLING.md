@@ -142,16 +142,19 @@ Each tool is checked on data we already have before it ships in an image:
 
 ## Shipping
 
-- **Variant built** (74b5a57): `python build.py <m> --self-review` → `tasks/<m>_sr/` (also `revise --self-review`). It is the
-  same task plus `/opt/tools/self_review`, the released config at `/app/config.json`, the `parents` index prebuilt
-  in the image, and one "Before you finish" step in the prompt. The base task doesn't ship the tool. A full run on
-  the Solar-Open oracle takes 5.5 s.
-- **A/B, first attempt (2026-11-24):** the 8 tier-1 envs, Kimi K3.1 Pro on pi, 1 attempt each.
-  - Without the tool: job `tam-ds-kimik31-tier1`.
-  - With the tool: job `tam-ds-kimik31-tier1-sr`.
-  - Compare: reward, then judge load (2–3 samples per patch, same judge for both arms), the tool's own findings
-    on the final patch, other models touched, and tokens/time.
-- **Next:** an A/B on one revise round.
+**Since 2026-11-25 the tools ship with the agent, not the task:** `AGENT=pi-sr` (`infra/harness/`) is Harbor's pi plus
+a pi extension. Both arms run the same tasks, and with or without the tool is chosen at launch. That replaced the
+`<m>_sr` task variants of the first two A/B rounds.
+- **`pi_sr.py` (`PiSelfReview`):** finds the trial's task folder by its instruction, then builds the per-task data
+  from its `tests/`: the graded checks (env.json subset, released config, fidelity and auto-mapping checks), and
+  `parity/` for plain remote-code originals. It uploads them to `/opt/harness` in the sandbox, prebuilds the
+  `parents` index, and runs pi with `--extension /opt/harness/self_review.ts`.
+- **`self_review.ts`:** registers `self_review` (sections all/scope/config/parents/checks, 30 min limit) and
+  `parity` (20 min) as pi tools, and appends one "Self-review tools" step to the system prompt. Because they are
+  tools, there is no shell timeout for the agent to set too short. (In round 2, DeepSeek-V4-Pro killed the shell
+  command and never saw the output.)
+- **Staging:** `infra/publish.sh` puts `infra/harness/` plus `task/tools/self_review` and `parity.sh` under
+  `harness/` in the jobs bucket, and `job.sh` copies them for `pi-sr`.
 
 ## First A/B result and what changed (2026-11-24)
 

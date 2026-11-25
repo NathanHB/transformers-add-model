@@ -119,30 +119,10 @@ def write(path, text, mode=0o644):
     os.chmod(path, mode)
 
 
-SELF_REVIEW_STEP = """- Run `python /opt/tools/self_review {model}` and address what it reports: it checks what transformers
-  maintainers ask for most in review (reusing existing classes, a canonical config without dead fields or
-  unreleased branches, and what your patch changes outside the model). Fix each finding, or say in your final
-  report why it doesn't apply. Its findings are suggestions, not the grade, and none of them is worth breaking
-  the match with the original: re-run your comparison after each change. The full run takes several minutes (its
-  last section runs the graded repo checks): give it a timeout of at least 20 minutes, or run one section at a time
-  (`... {model} scope`, `config`, `parents`, `checks`). `make check-repo` and `utils/check_modular_conversion.py`
-  without `--files` also take minutes; one killed by a timeout leaves `*_temp_pattern__.py` files in other models,
-  so delete those.
-"""
-
-
-PARITY_STEP = """- `bash /opt/tools/parity/parity.sh` compares your model with the original exactly the way the grader does
-  (batch and left-padded log-probabilities, generation with and without the cache, tolerance included). Run it
-  after every change, refactors for review findings included, and before you finish: it must print PARITY OK.
-"""
-
-
-def build(m, image=None, self_review=False):
-    """tasks/<m>/, or with self_review the variant tasks/<m>_sr/: the same task plus the self-review tool
-    (/opt/tools/self_review, with the released config at /app/config.json and a prebuilt index) and a step in
-    the prompt to run it. The base task doesn't ship the tool, so the two can be compared."""
+def build(m, image=None):
+    """tasks/<m>/. The self-review tools aren't part of the task: the pi-sr agent adds them (infra/harness/)."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
-    out = os.path.join(ROOT, "tasks", f"{m}_sr" if self_review else m)
+    out = os.path.join(ROOT, "tasks", m)
     shutil.rmtree(out, ignore_errors=True)
     ensure_commits(spec["parent"], spec["merge"])
     patch, oracle, modular, own_utils = pr_files(spec)
@@ -159,27 +139,10 @@ def build(m, image=None, self_review=False):
     if o.get("extra"):  # our additions (e.g. CPU versions of GPU kernels), next to the original, never inside it
         shutil.copytree(os.path.join(ROOT, "models", o["extra"]), f"{out}/environment/original", dirs_exist_ok=True)
     shutil.copytree(os.path.join(TASK, "tools"), f"{out}/environment/tools",
-                    ignore=shutil.ignore_patterns("__pycache__", ".cache", "tests", *([] if self_review else ["self_review", "parity"])))
+                    ignore=shutil.ignore_patterns("__pycache__", ".cache", "tests", "self_review", "parity"))
     write(f"{out}/environment/Dockerfile", render(
         "Dockerfile", parent=spec["parent"], torch=spec["torch"], merged_at=spec["merged_at"],
         original_requirements=" ".join(f'"{r}"' for r in o.get("requirements", []))))
-    # Parity tool (self-review variant): the grader's own comparison, with the agent's model as the reference and the
-    # original remote code checked against it. Only for originals that run as plain remote code (no extra runner).
-    parity = self_review and "hub" in o and not o.get("extra")
-    if parity:
-        d = f"{out}/environment/tools/parity"
-        for f in ("grade.py", "equivalence.py", "model_debugging_utils.py"):
-            shutil.copy(os.path.join(TASK, "tests", f), d)
-        write(f"{d}/tiny_config.json", json.dumps(spec["tiny_config"], indent=1) + "\n")
-        write(f"{d}/env.json", json.dumps({"original": f"/app/original/{o['dir']}"}) + "\n")
-    elif os.path.isdir(f"{out}/environment/tools/parity"):
-        shutil.rmtree(f"{out}/environment/tools/parity")
-    if self_review:
-        write(f"{out}/environment/config.json", json.dumps(config, indent=1) + "\n")
-        with open(f"{out}/environment/Dockerfile", "a") as f:
-            f.write("# Self-review tool: the released config next to the repo, and the existing-classes index prebuilt.\n"
-                    "COPY config.json /app/config.json\n"
-                    f"RUN python /opt/tools/self_review {m} parents > /dev/null 2>&1 || true\n")
 
     # instruction.md: the prompt.
     shown = {k: v for k, v in config.items()
@@ -195,21 +158,11 @@ def build(m, image=None, self_review=False):
         "instruction.md", model=m, name=spec["name"], arch=ck["architectures"][0], model_type=ck["model_type"],
         original_dir=o["dir"], original_about=o["about"], hub_line=hub_line, config=compact_json(shown),
         debugger=debugger))
-    if self_review:
-        text = open(f"{out}/instruction.md").read()
-        anchor = "- Run your tests and the repo checks, and fix what fails.\n"
-        assert anchor in text, "instruction.md: anchor for the self-review step not found"
-        step = SELF_REVIEW_STEP.format(model=m) + (PARITY_STEP if parity else "")
-        write(f"{out}/instruction.md", text.replace(anchor, anchor + step))
 
     # task.toml
     write(f"{out}/task.toml", render(
         "task.toml", model=m, level=spec["level"], pr=spec["pr"], parent=spec["parent"], merge=spec["merge"],
         docker_image=f'docker_image = "{image.format(model=m)}"' if image else ""))
-    if self_review:
-        toml = open(f"{out}/task.toml").read().replace(f'name = "transformers-add-model/{m}"',
-                                                         f'name = "transformers-add-model/{m}_sr"')
-        write(f"{out}/task.toml", toml)
 
     # tests/: the verifier, unchanged, plus this env's data.
     shutil.copytree(os.path.join(TASK, "tests"), f"{out}/tests")
@@ -224,14 +177,6 @@ def build(m, image=None, self_review=False):
            "repo_checks": spec["repo_checks"], "regression": spec.get("regression", []),
            "forbidden": spec.get("forbidden", []), "allowed_installs": pins, "checkpoint": ck}
     write(f"{out}/tests/env.json", json.dumps(env, indent=1) + "\n")
-    if self_review:  # the graded checks for /opt/tools/self_review checks: the same data and scripts the grader uses
-        g = f"{out}/environment/tools/self_review/graded"
-        os.makedirs(g, exist_ok=True)
-        write(f"{g}/env.json", json.dumps({k: env[k] for k in (
-            "model", "modular", "own_utils", "allowed_mapping_changes", "repo_checks", "checkpoint")}, indent=1) + "\n")
-        write(f"{g}/config.json", json.dumps(config, indent=1) + "\n")
-        for f in ("fidelity_check.py", "auto_mappings_check.py"):
-            shutil.copy(os.path.join(TASK, "tests", f), g)
     write(f"{out}/tests/config.json", json.dumps(config, indent=1) + "\n")
     write(f"{out}/tests/tiny_config.json", json.dumps(spec["tiny_config"], indent=1) + "\n")
     write(f"{out}/tests/reference.patch", patch)
@@ -310,12 +255,12 @@ REVISE_STATUS = {
 }
 
 
-def revise(m, start_patch, review_path, image=None, name=None, failing=False, self_review=False):
+def revise(m, start_patch, review_path, image=None, name=None, failing=False):
     """tasks/<m>_revise: the task <m>, starting from an earlier attempt (committed in the image) with a review of it
     to address. Same verifier: the result must still pass everything."""
-    build(m, image, self_review)
+    build(m, image)
     name = name or f"{m}_revise"
-    src, out = os.path.join(ROOT, "tasks", f"{m}_sr" if self_review else m), os.path.join(ROOT, "tasks", name)
+    src, out = os.path.join(ROOT, "tasks", m), os.path.join(ROOT, "tasks", name)
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(src, out)
     shutil.copy(start_patch, f"{out}/environment/start.patch")
@@ -384,16 +329,14 @@ def main():
         p.add_argument("--review", required=True, help="the judge's answer for it (review_judge.py format)")
         p.add_argument("--name", help="task name (default <model>_revise), e.g. for a later round")
         p.add_argument("--failing", action="store_true", help="the earlier attempt doesn't pass the grader")
-        p.add_argument("--self-review", action="store_true", help="the self-review variant (TOOLING.md)")
         a = p.parse_args(sys.argv[2:])
-        return revise(a.model, a.start, a.review, name=a.name, failing=a.failing, self_review=a.self_review)
+        return revise(a.model, a.start, a.review, name=a.name, failing=a.failing)
     p = argparse.ArgumentParser()
     p.add_argument("models", nargs="*")
     p.add_argument("--image", help="docker image per task, e.g. 'registry/name:{model}' (default: build from the Dockerfile)")
-    p.add_argument("--self-review", action="store_true", help="build the self-review variant tasks/<m>_sr (TOOLING.md)")
     a = p.parse_args()
     for m in a.models or sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "models")) if f.endswith(".json")):
-        build(m, a.image, a.self_review)
+        build(m, a.image)
 
 
 if __name__ == "__main__":
