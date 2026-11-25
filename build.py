@@ -126,7 +126,9 @@ def grading(spec, arch):
     if not eq or eq.get("kind", "logprobs") == "logprobs":
         return ("Grading: your model is built from a shrunk version of the checkpoint's `config.json` (through `AutoConfig`\n"
                 f"and `{arch}`), given random weights, and must give the reference implementation's log-probabilities\n"
-                "(left padding included) and greedy generations, with and without the cache.")
+                "(left padding included) and greedy generations, with and without the cache. The shrunk config has the\n"
+                "checkpoint config's keys, plus, for some models, fields the original's code derives (such as `head_dim`),\n"
+                "with the meaning the original gives them.")
     if eq["kind"] != "generation":
         sys.exit(f"equivalence.kind {eq['kind']!r}: logprobs or generation")
     inp = eq["inputs"]
