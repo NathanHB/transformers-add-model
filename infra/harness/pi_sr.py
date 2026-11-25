@@ -43,13 +43,21 @@ class PiSelfReviewOptions(PiOptions):
 
 
 def find_task(tasks_dir: str | Path, instruction: str) -> Path:
-    """The task folder whose instruction.md is this instruction."""
+    """The task folder whose instruction.md is this instruction: in tasks_dir (a local `harbor run --path`), or in
+    Harbor's task cache (`harbor run --repo ...` downloads each task to ~/.cache/harbor/tasks/<id>/<task>/)."""
+    from harbor.constants import TASK_CACHE_DIR
+
     want = instruction.strip()
-    for d in sorted(Path(tasks_dir).iterdir()):
-        f = d / "instruction.md"
-        if f.is_file() and f.read_text().strip() == want:
-            return d
-    raise RuntimeError(f"pi-sr: no task in {tasks_dir} has this instruction (is --ak tasks_dir the run's --path?)")
+    roots = [Path(tasks_dir)] + (sorted(p for p in Path(TASK_CACHE_DIR).iterdir() if p.is_dir())
+                                 if Path(TASK_CACHE_DIR).is_dir() else [])
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for d in sorted(root.iterdir()):
+            f = d / "instruction.md"
+            if f.is_file() and f.read_text().strip() == want:
+                return d
+    raise RuntimeError(f"pi-sr: no task in {tasks_dir} or Harbor's task cache has this instruction")
 
 
 def stage(task: Path, tools: Path, out: Path, originals: list[str]) -> dict:
