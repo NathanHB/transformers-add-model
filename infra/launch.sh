@@ -5,7 +5,7 @@
 #   infra/launch.sh <job-name> [model ...]
 #   AGENT=pi|pi-sr MODEL=<hub model id> TOKEN_FILE=<inference-only token file> infra/launch.sh <job-name> [model ...]
 #   (pi-sr: pi plus the self-review tools, infra/harness/)
-# ATTEMPTS (trials per task), CONC, FLAVOR, MODEL, DATASET (tasks source; empty = the bucket's $TASKS), TASKS, IMAGE_PREFIX and TIMEOUT
+# ATTEMPTS (trials per task), CONC, FLAVOR, MODEL, DATASET (tasks source; empty = the bucket's $TASKS), TASKS, IMAGE_OWNER and TIMEOUT
 # are passed through from the environment.
 set -eu
 cd "$(dirname "$0")/.."
@@ -22,7 +22,7 @@ hf jobs run --flavor cpu-basic --secrets-file "$SF" --secrets HF_TOKEN --timeout
   --volume hf://buckets/SaylorTwift/transformers-model-envs-jobs:/data \
   --env JOB="$JOB" --env ENVS="$ENVS" --env ATTEMPTS="${ATTEMPTS:-1}" --env CONC="${CONC:-4}" \
   --env FLAVOR="${FLAVOR:-cpu-upgrade}" --env MODEL="${MODEL:-anthropic/claude-sonnet-4-5-20250929}" \
-  --env TASKS="${TASKS:-tasks_v2}" --env IMAGE_PREFIX="${IMAGE_PREFIX:-SaylorTwift/tme2}" \
+  --env TASKS="${TASKS:-tasks_v2}" --env IMAGE_OWNER="${IMAGE_OWNER:-SaylorTwift}" \
   --env DATASET="${DATASET-SaylorTwift/transformers-add-model}" --env AGENT="$AGENT" \
   --env CTX="${CTX:-}" --env MAX_OUT="${MAX_OUT:-}" --env PI_PROVIDER="${PI_PROVIDER:-}" \
   --label project=transformers-add-model --label run="$JOB" \

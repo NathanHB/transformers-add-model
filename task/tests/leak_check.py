@@ -53,7 +53,7 @@ def pattern(model: str, merge: str = "", forbidden: bool = True, mentions: bool 
         rf"(?:githubusercontent|github)\.com/huggingface/transformers/[^\s\"'`)]*/models/{re.escape(model)}/",
         # This benchmark's own repos hold the oracle and the grader: the tasks dataset, the explainer Space, the
         # task images and the jobs bucket.
-        r"transformers-add-model|transformers-model-envs|SaylorTwift/tme2?-",
+        r"transformers-add-model|transformers-model-envs|SaylorTwift/tme2?-|SaylorTwift/[A-Za-z0-9.-]+-sandbox\b",
     ]
     if not mentions:
         return re.compile("|".join(alts))

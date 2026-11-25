@@ -1,10 +1,10 @@
 #!/bin/bash
 # HF Job: `harbor run` on the tasks with --env hf-sandbox; trials land at /data/$JOB (the jobs bucket).
 # Tasks come from the dataset $DATASET (default) or, with DATASET empty, from the bucket at /data/$TASKS.
-# Each task runs on its private Space image hf.co/spaces/$IMAGE_PREFIX-<model> (infra/images.py), which
+# Each task runs on its private Space image hf.co/spaces/$IMAGE_OWNER/<model>-sandbox (infra/images.py), which
 # already holds the original code and tools, so environment/ ships only the Dockerfile.
 # Env: AGENT (claude-code | pi | pi-sr | oracle | nop; pi-sr = pi plus the self-review tools from /data/harness), ENVS (space-separated; empty = all), ATTEMPTS (trials per task), JOB, CONC, FLAVOR, MODEL,
-# DATASET, TASKS, IMAGE_PREFIX; secret HF_TOKEN, CLAUDE_CODE_OAUTH_TOKEN for claude-code, and for pi
+# DATASET, TASKS, IMAGE_OWNER; secret HF_TOKEN, CLAUDE_CODE_OAUTH_TOKEN for claude-code, and for pi
 # HF_INFERENCE_TOKEN: a fine-grained token that can only call Inference Providers (pi runs in the sandbox,
 # so the agent can read it). pi calls MODEL (a Hub model id) through router.huggingface.co.
 #
@@ -26,9 +26,9 @@ else
   SRC="/data/${TASKS:-tasks_v2}"
 fi
 mkdir -p /work/tasks
-python3 - "${ENVS:-}" "$SRC" "${IMAGE_PREFIX:-SaylorTwift/tme2}" <<'EOF'
+python3 - "${ENVS:-}" "$SRC" "${IMAGE_OWNER:-SaylorTwift}" <<'EOF'
 import os, re, shutil, sys
-want, src, prefix = sys.argv[1].split(), sys.argv[2], sys.argv[3]
+want, src, owner = sys.argv[1].split(), sys.argv[2], sys.argv[3]
 want = want or sorted(d for d in os.listdir(src) if os.path.isfile(f"{src}/{d}/task.toml"))
 for m in want:
     dst = f"/work/tasks/{m}"
@@ -39,7 +39,7 @@ for m in want:
             shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
     p = f"{dst}/task.toml"
     t = open(p).read()
-    image = f'docker_image = "hf.co/spaces/{prefix}-{m.replace("_", "-")}"'
+    image = f'docker_image = "hf.co/spaces/{owner}/{m.replace("_", "-")}-sandbox"'
     t = re.sub(r'(?m)^docker_image = .*$', image, t) if "docker_image" in t else t.replace("[environment]\n", f"[environment]\n{image}\n")
     t = re.sub(r'(?m)^network_mode = "allowlist"\n', "", t)
     t = re.sub(r'(?ms)^allowed_hosts = \[.*?\]\n', "", t)

@@ -16,7 +16,6 @@ from huggingface_hub import HfApi
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OWNER = os.environ.get("SPACE_OWNER", "SaylorTwift")
-PREFIX = os.environ.get("PREFIX", "tme2")
 CARD = """---
 title: {m} task image
 sdk: docker
@@ -28,7 +27,7 @@ Image of the `{m}` "add a model to transformers" task. Private: it holds the tas
 
 
 def space_id(m):
-    return f"{OWNER}/{PREFIX}-{m.replace('_', '-')}"
+    return f"{OWNER}/{m.replace('_', '-')}-sandbox"
 
 
 def create(api, m):

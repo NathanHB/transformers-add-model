@@ -111,7 +111,7 @@ def launch_next(model, n, patch, answer, failing):
     if leaks.strip():
         raise RuntimeError(f"secret-like strings in the task: {leaks}")
     sh(HUBPY, "infra/images.py", "create", name, cwd=ROOT)
-    space = f"SaylorTwift/tme2-{name.replace('_', '-')}"
+    space = f"SaylorTwift/{name.replace('_', '-')}-sandbox"
     if not private("space", space) or not private("dataset", DATASET):
         raise RuntimeError("image Space or dataset is not private: stopping")
     sh("hf", "upload", DATASET, f"tasks/{name}", name, "--repo-type", "dataset",
