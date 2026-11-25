@@ -15,7 +15,7 @@
   "requirements": [
    "transformers==4.57.6"
   ],
-  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_mimo_v2_flash.py`, `modeling_mimo_v2_flash.py`) that `trust_remote_code=True` loads. The remote code runs with transformers 4.57.6, which is installed in `/opt/original/venv`: run it there. Its eager attention path has a bug (the attention module passes `position_ids` to its own `eager_attention_forward`, which doesn't take it; upstream ran it with flash attention), and SDPA would silently drop its attention sinks: build it on CPU with `/app/original/cpu_support/run_original.py` (`build(model_dir, config_overrides)`), which wraps that function to drop the argument and changes nothing else"
+  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_mimo_v2_flash.py`, `modeling_mimo_v2_flash.py`) that `trust_remote_code=True` loads. The remote code runs with transformers 4.57.6, which is installed in `/opt/original/venv`: run it there. Its eager attention path has a bug (the attention module passes `position_ids` to its own `eager_attention_forward`, which doesn't take it; upstream ran it with flash attention), and SDPA would silently drop its attention sinks: build it on CPU with `/app/original/cpu_support/run_original.py` (`build(model_dir, config_overrides)`), which wraps that function to drop the argument and changes nothing else. The checkpoint's safetensors also hold `model.mtp.*` (multi-token-prediction) weights that the remote code never builds; leave them out: the graded parameter count is the model without them"
  },
  "checkpoint": {
   "model_type": "mimo_v2_flash",
@@ -29,7 +29,7 @@
    "MiMoV2FlashPreTrainedModel"
   ],
   "param_total": 309785318400,
-  "impl_total": 308778768832
+  "impl_total": 308778780864
  },
  "tiny_config": {
   "architectures": [
