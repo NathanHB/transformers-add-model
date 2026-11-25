@@ -16,6 +16,7 @@ Needs git, and `hf` for Hub originals. The transformers history is a blobless cl
 """
 
 import argparse
+import ast
 import glob
 import json
 import os
@@ -120,13 +121,48 @@ def write(path, text, mode=0o644):
     os.chmod(path, mode)
 
 
+def grader_tolerances():
+    """(TOL, TOL_MAX) from the grader (task/tests/equivalence.py): the default log-prob tolerance and the most a spec
+    may set. Read from the source, since importing it needs torch."""
+    tree = ast.parse(open(os.path.join(TASK, "tests", "equivalence.py")).read())
+    found = {t.id: ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
+             for t in n.targets if isinstance(t, ast.Name) and t.id in ("TOL", "TOL_MAX")}
+    return found["TOL"], found["TOL_MAX"]
+
+
+def tolerance(spec):
+    """The spec's `tolerance` (max abs log-prob difference the equivalence check accepts, for every equivalence kind),
+    or None when it keeps the grader's default. Refused when out of (0, TOL_MAX] or set inside `equivalence`."""
+    if "tolerance" in (spec.get("equivalence") or {}):
+        sys.exit(f"{spec['model']}: `equivalence.tolerance` is not supported: set the top-level `tolerance`, the one "
+                 "log-prob tolerance both graders read")
+    if "tolerance" not in spec:
+        return None
+    tol, (default, most) = spec["tolerance"], grader_tolerances()
+    if isinstance(tol, bool) or not isinstance(tol, (int, float)) or not 0 < tol <= most:
+        sys.exit(f"{spec['model']}: tolerance {tol!r} refused: it must be a number in (0, {most:g}] (default {default:g}; "
+                 "a larger one would let real bugs pass)")
+    return float(tol)
+
+
+def tol_text(tol):
+    """3e-4, 2.5e-4: as the prompt writes it."""
+    mant, exp = f"{tol:.1e}".split("e")
+    return f"{mant.removesuffix('.0')}e{int(exp)}"
+
+
 def grading(spec, arch):
-    """The prompt's grading sentences: what the equivalence check compares (env.json's `equivalence` kind)."""
+    """The prompt's grading sentences: what the equivalence check compares (env.json's `equivalence` kind). An env
+    whose tolerance differs from the default states it."""
     eq = spec.get("equivalence")
+    tol = tolerance(spec)
+    tol = None if tol is None or tol == grader_tolerances()[0] else tol_text(tol)
     if not eq or eq.get("kind", "logprobs") == "logprobs":
+        lp = ("log-probabilities\n(left padding included) and greedy generations, with and without the cache." if tol is None
+              else f"log-probabilities\n(max abs difference below {tol}, left padding included) and greedy generations, with and\n"
+                   "without the cache.")
         return ("Grading: your model is built from a shrunk version of the checkpoint's `config.json` (through `AutoConfig`\n"
-                f"and `{arch}`), given random weights, and must give the reference implementation's log-probabilities\n"
-                "(left padding included) and greedy generations, with and without the cache. The shrunk config has the\n"
+                f"and `{arch}`), given random weights, and must give the reference implementation's {lp} The shrunk config has the\n"
                 "checkpoint config's keys, plus, for some models, fields the original's code derives (such as `head_dim`),\n"
                 "with the meaning the original gives them.")
     if eq["kind"] != "generation":
@@ -145,8 +181,9 @@ def grading(spec, arch):
         f"`attention_mask` and {media}{layout}, in `forward` and in `generate`. It must give the reference "
         "implementation's image features (what the language model receives at the image-token positions: its input "
         "embeddings there, read from `hidden_states[0]` with `output_hidden_states=True`, as transformers records them; relative "
-        f"difference below {ftol}), its log-probabilities at the text positions (the "
-        "image-token positions are not compared), on a batch and on a batch with one row left-padded, and the same "
+        f"difference below {ftol}), its log-probabilities at the text positions ("
+        + ("" if tol is None else f"max abs difference below {tol}; ")
+        + "the image-token positions are not compared), on a batch and on a batch with one row left-padded, and the same "
         "greedy generations from a prompt that contains the images, with and without the cache.",
         width=110, break_on_hyphens=False)
 
@@ -174,6 +211,7 @@ def kind_text(spec):
 def build(m, image=None):
     """tasks/<m>/. The self-review tools aren't part of the task: the pi-sr agent adds them (infra/harness/)."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
+    tolerance(spec)  # refuse a bad one before anything is written
     out = os.path.join(ROOT, "tasks", m)
     shutil.rmtree(out, ignore_errors=True)
     ensure_commits(spec["parent"], spec["merge"])
@@ -230,6 +268,8 @@ def build(m, image=None):
            "forbidden": spec.get("forbidden", []), "allowed_installs": pins, "checkpoint": ck}
     if spec.get("equivalence"):  # what the equivalence check compares (grade.py; default: the text path)
         env["equivalence"] = spec["equivalence"]
+    if (tol := tolerance(spec)) is not None:  # the log-prob tolerance of every equivalence kind (equivalence.TOL)
+        env["tolerance"] = tol
     write(f"{out}/tests/env.json", json.dumps(env, indent=1) + "\n")
     write(f"{out}/tests/config.json", json.dumps(config, indent=1) + "\n")
     write(f"{out}/tests/tiny_config.json", json.dumps(spec["tiny_config"], indent=1) + "\n")

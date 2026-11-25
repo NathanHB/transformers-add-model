@@ -24,6 +24,9 @@ IMPL is how the model under test is built:
 Vision-language models declare `"equivalence": {"kind": "generation", ...}` in env.json (next to the tiny config,
 or $GRADE_ENV): grade_mm.py grades those (log-probabilities on the text positions, with the media inputs). Without
 that section, or with kind `logprobs`, everything below runs unchanged and grade_mm is never imported.
+
+Log-probabilities agree when their max abs difference is below the env's tolerance, the same one for both paths:
+env.json's top-level `tolerance` when set (build.py copies it from the spec; at most 1e-3), else 1e-4 (equivalence.TOL).
 """
 
 import argparse
@@ -38,7 +41,8 @@ import torch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import equivalence  # noqa: E402
-from equivalence import GEN_NEW, GEN_PROMPT, SEED, Matching, inputs, randomize, resolve  # noqa: E402
+from equivalence import (  # noqa: E402, F401  (TOL: grade.TOL, the default tolerance, for callers)
+    GEN_NEW, GEN_PROMPT, SEED, TOL, Matching, env_json, inputs, randomize, resolve, tolerance)
 from model_debugging_utils import model_addition_debugger_context  # noqa: E402
 
 # Per-expert weights (experts.<e>.w1) are instances of one pattern, like layers: one matching decision
@@ -90,7 +94,6 @@ def adapt_experts(ref_sd, agent_sd):
             out[key.removesuffix(".weight")] = stacked.contiguous()
     return out
 
-TOL = 1e-4  # max abs log-prob difference, float32, equivalent but reordered ops
 SKIP_KEYS = ("model_type", "architectures", "auto_map")
 
 
@@ -191,8 +194,8 @@ def first_divergence(ref_path, path, tol=1e-3):
 def mm_spec(cfg):
     """env.json's `equivalence` section when it declares the `generation` kind; None for the text path (no section,
     or kind `logprobs`). Any other kind is an error."""
-    path = os.environ.get("GRADE_ENV") or os.path.join(os.path.dirname(os.path.abspath(cfg)), "env.json")
-    spec = json.load(open(path)).get("equivalence") if os.path.isfile(path) else None
+    env, path = env_json(cfg)
+    spec = env.get("equivalence")
     if not spec or spec.get("kind", "logprobs") == "logprobs":
         return None
     if spec.get("kind") != "generation":
@@ -222,6 +225,7 @@ def cmd_check(cfg, out_dir, report_path, impl):
 
         return grade_mm.cmd_check(cfg, out_dir, report_path, impl, spec, sys.modules[__name__])
     report = {"impl": impl}
+    tol = tolerance(cfg)  # max abs log-prob difference: env.json `tolerance`, else TOL (equivalence.py)
     try:
         torch.manual_seed(SEED)
         model, config, _ = build(cfg, impl)
@@ -236,7 +240,7 @@ def cmd_check(cfg, out_dir, report_path, impl):
             except Exception:  # noqa: BLE001
                 return float("inf")
 
-        choice, tried, ref_unused, agent_unfilled = resolve(model, matching, score)
+        choice, tried, ref_unused, agent_unfilled = resolve(model, matching, score, good=tol)
         chosen = [(d, opts[i]) for (d, opts), i in zip(matching.points, choice)]
         report["weights"] = {
             "renamed": sorted({f"{ap} <- {rp}" + (f" ({kind} dim {d})" if kind != "one" else "")
@@ -263,8 +267,9 @@ def cmd_check(cfg, out_dir, report_path, impl):
         report["error"] = traceback.format_exc()[-6000:]
     lp = report.get("logprobs", {}).get("max_abs", float("inf"))
     pad = report.get("logprobs_padded", {})
-    report["ok"] = bool("error" not in report and lp < TOL
-                        and max(v["max_abs"] for v in pad.values()) < TOL
+    report["tolerance"] = tol
+    report["ok"] = bool("error" not in report and lp < tol
+                        and max(v["max_abs"] for v in pad.values()) < tol
                         and report["generation_equal"] and report["generation_equal_without_cache"])
     json.dump(report, open(report_path, "w"), indent=1)
     print(json.dumps({k: v for k, v in report.items() if k != "weights"}, indent=1)[:4000])

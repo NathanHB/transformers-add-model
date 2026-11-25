@@ -29,6 +29,31 @@ from transformers import AutoConfig
 SEED = 0
 SEQ = 300  # longer than the largest compression ratio in the shrunk configs
 GEN_PROMPT, GEN_NEW = 40, 20
+# The log-prob tolerance: max abs log-prob difference (float32, different but equivalent op order). One setting for
+# every comparison (grade.py, grade_mm.py, resolve's stopping point, main below): TOL by default, or env.json's
+# top-level `tolerance` (build.py copies it from the spec) for an env whose reference has more float32 noise (e.g. a
+# recurrence over the whole sequence). Never above TOL_MAX, so it can't become a loophole. build.py reads these two
+# constants from this file.
+TOL = 1e-4
+TOL_MAX = 1e-3
+
+
+def env_json(cfg):
+    """The env.json next to the tiny config (or $GRADE_ENV); {} when there is none (e.g. a refcheck's own config)."""
+    path = os.environ.get("GRADE_ENV") or os.path.join(os.path.dirname(os.path.abspath(cfg)), "env.json")
+    return (json.load(open(path)) if os.path.isfile(path) else {}), path
+
+
+def tolerance(cfg):
+    """The env's log-prob tolerance: env.json `tolerance`, else TOL."""
+    env, path = env_json(cfg)
+    if "tolerance" in (env.get("equivalence") or {}):
+        raise SystemExit(f"{path}: `equivalence.tolerance` is not read; the log-prob tolerance is the top-level "
+                         "`tolerance` (one setting for every equivalence kind)")
+    tol = env.get("tolerance", TOL)
+    if isinstance(tol, bool) or not isinstance(tol, (int, float)) or not 0 < tol <= TOL_MAX:
+        raise SystemExit(f"{path}: tolerance {tol!r} must be a number in (0, {TOL_MAX}]")
+    return float(tol)
 
 
 def build(path):
@@ -373,7 +398,7 @@ def units_of(names):
     return sorted(_label(p, ls) for p, ls in out.items())
 
 
-def resolve(model, matching, score_fn, good=1e-4, budget=1500):
+def resolve(model, matching, score_fn, good=TOL, budget=1500):
     """Coordinate descent over the choice points: best-named options first, then each point's options
     in turn, keeping whichever gives the reference's logits most closely. Still above `good` after that:
     the same again from the start with the points and options kept for that case (Matching.n_regular,
@@ -464,7 +489,7 @@ def main():
         except Exception:  # noqa: BLE001
             return float("inf")
 
-    choice, tried, ref_unused, agent_unfilled = resolve(model, matching, logits_rel)
+    choice, tried, ref_unused, agent_unfilled = resolve(model, matching, logits_rel, good=tolerance(cfg))
     chosen = [(desc, opts[i]) for (desc, opts), i in zip(matching.points, choice)]
     renamed = sorted({f"{ap} <- {rp}" + (f" ({kind} dim {d})" if kind != "one" else "")
                       for _, opt in chosen for kind, ap, rp, d in opt if [*ap] != [*rp]})
@@ -490,7 +515,7 @@ def main():
         report["generation_equal_without_cache"] = bool(torch.equal(out["generated_nocache"], targets[-1]))
     except Exception as e:  # noqa: BLE001
         report["error"] = f"{type(e).__name__}: {e}"[:2000]
-    tol = 1e-4  # float32, different but equivalent op order
+    tol = tolerance(cfg)  # see TOL
     # Unmatched weights aren't failures by themselves (e.g. an unused buffer): the outputs decide.
     report["ok"] = bool("error" not in report
                         and report["logits"]["rel"] < tol and report["logits_padded_rows"]["rel"] < tol

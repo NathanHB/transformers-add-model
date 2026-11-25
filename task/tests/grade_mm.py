@@ -8,7 +8,8 @@ trace in ref.pt; `check` builds the model under test, fills it by name/shape mat
 resolve, scored on the text positions' log-prob gap), reruns it on the saved inputs and compares:
 
   - log-probabilities on the TEXT positions (media placeholders excluded) of a batch, and of a batch with one row
-    left-padded (its real text positions; the other row in full), max abs < `tolerance` (default grade.TOL),
+    left-padded (its real text positions; the other row in full), max abs < the env's tolerance (env.json's
+    top-level `tolerance`, else equivalence.TOL: the text path's setting, see equivalence.tolerance),
   - the image features: what the language model receives at the media positions of the batch (its input
     embeddings there), relative max difference < `feature_tolerance` (default 3e-6, see image_features()): bugs
     inside the vision tower that the language model damps in the log-probs still show here,
@@ -18,7 +19,6 @@ resolve, scored on the text positions' log-prob gap), reruns it on the saved inp
   "equivalence": {
     "kind": "generation",
     "inputs": {"builder": "media_tokens", ...}        (mm_inputs.py)
-    "tolerance": 1e-4,                                 (optional, log-probs)
     "feature_tolerance": 3e-6,                         (optional, image features, relative)
     "remote_adapter": "x.py",                          (optional, impl remote:<dir>: next to <dir>, see below)
     "randomize": {"fan_in": "conv"}                    (optional, equivalence.randomize options)
@@ -449,7 +449,7 @@ def cmd_ref(cfg, out_dir, impl, spec, g):
 def cmd_check(cfg, out_dir, report_path, impl, spec, g):
     use_patterns(g)
     report = {"impl": impl, "kind": spec["kind"]}
-    tol = spec.get("tolerance", g.TOL)
+    tol = g.tolerance(cfg)  # the env's log-prob tolerance, the same setting as the text path's
     try:
         torch.manual_seed(SEED)
         model, config, _ = build(cfg, impl, g, spec)
@@ -458,7 +458,7 @@ def cmd_check(cfg, out_dir, report_path, impl, spec, g):
         report["inputs"] = x["meta"]
         matching = Matching(g.adapt_experts(ref["state_dict"], model.state_dict()), model.state_dict())
         score = score_fn(model, x, exp, g)
-        choice, tried, ref_unused, agent_unfilled = resolve(model, matching, score)
+        choice, tried, ref_unused, agent_unfilled = resolve(model, matching, score, good=tol)
         chosen = [(d, opts[i]) for (d, opts), i in zip(matching.points, choice)]
         report["weights"] = {
             "renamed": sorted({f"{ap} <- {rp}" + (f" ({kind} dim {d})" if kind != "one" else "")
@@ -505,6 +505,7 @@ def cmd_check(cfg, out_dir, report_path, impl, spec, g):
         report["error"] = traceback.format_exc()[-6000:]
     lp = report.get("logprobs", {}).get("max_abs", float("inf"))
     pad = report.get("logprobs_padded", {})
+    report["tolerance"] = tol
     report["ok"] = bool("error" not in report and lp < tol
                         and all(v["max_abs"] < tol for v in pad.values())
                         and report.get("image_features", {}).get("ok")

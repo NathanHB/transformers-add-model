@@ -1,0 +1,101 @@
+{
+ "model": "xlstm",
+ "name": "xLSTM-7B",
+ "level": 4,
+ "pr": 39665,
+ "parent": "ed9a96bc6d55f412e82e59bdde7bf6b845fc096b",
+ "merge": "6630c5b714048206ce51306fdcff479803f7f4c2",
+ "merged_at": "2025-07-25T17:39:17Z",
+ "torch": "2.7.1",
+ "original": {
+  "git": "https://github.com/NX-AI/xlstm",
+  "commit": "add5001330eb62d66867a5eca211050240ca74f5",
+  "dir": "xlstm",
+  "requirements": [
+   "mlstm_kernels==2.0.0",
+   "einops",
+   "numpy",
+   "opt_einsum",
+   "omegaconf",
+   "dacite",
+   "safetensors",
+   "packaging"
+  ],
+  "about": "the whole xLSTM code repository (NX-AI/xlstm at add5001, the last commit before transformers added xLSTM). The released 7B model is `xLSTMLarge` in `xlstm/xlstm_large/` (`model.py`, `components.py`, `generate.py`); the rest of the repository (`xlstm/blocks/`, sLSTM CUDA kernels, the older xLSTMLMModel) is the earlier research code. xLSTMLarge runs the mLSTM through the `mlstm_kernels` package (installed in `/opt/original/venv`); the released config selects its Triton kernels (GPU-only), but mlstm_kernels also has plain-PyTorch backends for every op (chunkwise--native_autograd, native_sequence__native, native step). `/app/original/cpu_support/run_original.py` builds xLSTMLarge from its own config class with those native backends and runs it unchanged on CPU (with an import-only stand-in for triton, which mlstm_kernels imports at load time): read its docstring first. The released weights (NX-AI/xLSTM-7b) aren't needed; the config.json below is the released checkpoint's, in transformers format. Run it with `/opt/original/venv/bin/python`. Padding: this model doesn't use `attention_mask`. Neither the original nor the native transformers model masks padding, so on a left-padded batch the pad tokens run through the recurrence like any other token and do affect the real tokens after them. For xLSTM this replaces the padding convention below: don't zero or mask padded states. The forward must still accept an `attention_mask` argument (the left-padded check passes one) and leave it unused. The shrunk config the grader builds your model from also passes `hidden_size` (equal to `embedding_dim`) and `num_hidden_layers` (equal to `num_blocks`), transformers' standard names: your config must accept and store them as plain attributes with those meanings. The grader's log-prob tolerance for this model is 3e-4 rather than 1e-4: on the grader's 300-token inputs the mLSTM recurrence's float32 noise is about 1e-4 even for the reference implementation itself (in float64 the original and the reference agree to 4e-14), so when a float32 comparison leaves you unsure, compare in float64",
+  "extra": "xlstm/original_extra"
+ },
+ "checkpoint": {
+  "model_type": "xlstm",
+  "architectures": [
+   "xLSTMForCausalLM"
+  ],
+  "classes": [
+   "xLSTMConfig",
+   "xLSTMForCausalLM",
+   "xLSTMModel",
+   "xLSTMPreTrainedModel"
+  ],
+  "param_total": 6865424896
+ },
+ "tiny_config": {
+  "architectures": [
+   "xLSTMForCausalLM"
+  ],
+  "model_type": "xlstm",
+  "vocab_size": 512,
+  "hidden_size": 128,
+  "embedding_dim": 128,
+  "num_hidden_layers": 2,
+  "num_blocks": 2,
+  "num_heads": 4,
+  "head_dim": 32,
+  "use_bias": false,
+  "norm_reduction_force_float32": true,
+  "tie_word_embeddings": false,
+  "add_out_norm": true,
+  "norm_eps": 1e-06,
+  "qk_dim_factor": 0.5,
+  "v_dim_factor": 1.0,
+  "chunkwise_kernel": "chunkwise--native_autograd",
+  "sequence_kernel": "native_sequence__native",
+  "step_kernel": "native",
+  "mode": "inference",
+  "chunk_size": 64,
+  "return_last_states": true,
+  "autocast_kernel_dtype": "bfloat16",
+  "eps": 1e-06,
+  "inference_state_dtype": "float32",
+  "ffn_proj_factor": 2.667,
+  "ffn_round_up_to_multiple_of": 64,
+  "gate_soft_cap": 15.0,
+  "output_logit_soft_cap": 30.0,
+  "weight_mode": "single",
+  "use_cache": true,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:hf-tiny-v2/tiny-random-xlstm)",
+  "(?i:stefan-it/xlstm-transformers-bug)",
+  "(?i:hf-internal-testing/[^\\s\"']*xlstm)"
+ ],
+ "config": "xlstm/config.json",
+ "reference_fix": "xlstm/reference_fix.patch",
+ "tolerance": 0.0003
+}

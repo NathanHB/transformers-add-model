@@ -102,6 +102,8 @@ def stage(task: Path, tools: Path, out: Path, originals: list[str]) -> dict:
         penv = {"original": f"/app/original/{plain[0]}"}
         if eq is not None:  # grade.py reads `equivalence` from the env.json next to the tiny config
             penv["equivalence"] = eq
+        if "tolerance" in env:  # the env's log-prob tolerance (equivalence.tolerance reads it from here too)
+            penv["tolerance"] = env["tolerance"]
         (p / "env.json").write_text(json.dumps(penv) + "\n")
 
     manifest = {"model": env["model"], "parity": parity}
