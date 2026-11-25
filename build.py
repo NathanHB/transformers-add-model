@@ -158,7 +158,8 @@ def kind_text(spec):
     if not eq or eq.get("kind", "logprobs") == "logprobs":
         return {"auto_class": "`AutoModelForCausalLM`", "compare": (
             "- Compare log-probabilities on a batch, on a left-padded batch with its `attention_mask` (real positions),\n"
-            "  and greedy generation of at least 30 tokens with and without the cache. They must agree to about 1e-5.")}
+            "  and greedy generation of at least 30 tokens with and without the cache. They must agree to about 1e-5 (a few 1e-5\n"
+            "  for recurrent and linear-attention models, whose float32 noise grows over the sequence).")}
     media = ", ".join(f"`{n}`" for n in eq["inputs"]["media"])
     compare = textwrap.fill(
         f"Compare, on token ids that contain image tokens, with their {media}: the image features that replace the "
