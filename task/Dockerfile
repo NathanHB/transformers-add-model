@@ -24,8 +24,11 @@ RUN cd transformers && for p in accelerate scipy timm sentencepiece protobuf tik
       uv pip install --system --no-cache --exclude-newer $merged_at "$$p" || echo "optional dep $$p skipped"; done
 # torchaudio matching torch, best effort: audio-capable models' processor tests (e.g. gemma3n) need it to import,
 # and they run as regression tests when a PR touches those models.
-RUN uv pip install --system --no-cache torchaudio==$torch --index-url https://download.pytorch.org/whl/cpu \
- || echo "optional dep torchaudio skipped"
+# A torchaudio whose compiled library doesn't load next to this torch raises OSError at import (transformers only
+# guards ImportError), which breaks every import of transformers' audio utilities: then remove it.
+RUN (uv pip install --system --no-cache torchaudio==$torch --index-url https://download.pytorch.org/whl/cpu \
+      && python -c "import torchaudio" \
+      || { echo "torchaudio unusable: removed"; uv pip uninstall --system torchaudio || true; })
 # The original code, as released, and a separate venv with what it was written for, so it runs as its
 # authors ran it, next to the repo's own transformers.
 COPY original/ /app/original/
