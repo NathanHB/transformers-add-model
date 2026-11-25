@@ -97,6 +97,7 @@ SYNONYMS = {"w1": "gate", "w3": "up", "w2": "down"}
 
 
 def tokens(n):
+    n = re.sub(r"\.layers\.\{[\d,]*\}\.", ".layers.*.", n)  # a unit's label: the tokens of its pattern
     parts = set(re.split(r"[._*]", n)) - {"", "weight", "model", "layers", "proj"}
     return {SYNONYMS.get(t, t) for t in parts}
 
@@ -107,60 +108,102 @@ def similarity(a, b):
 
 
 class Matching:
-    """How the reference's weights fill the agent's model, decided per name pattern (layer index
-    removed) so one decision covers every layer. Kinds of pairs, within the same scope (the layers, or
-    the rest of the model): same name; one-to-one with the same shape; one reference tensor split into
-    several of the agent's (fused q/k/v in one, separate in the other) or several fused into one. Where
-    names don't settle it (same shapes, concatenation order), the options are choice points that
-    `resolve` tries against the reference's outputs."""
+    """How the reference's weights fill the agent's model, decided per unit so one decision covers
+    every layer of it. A unit is a name pattern (layer index removed) with the layers it occurs in: one
+    per pattern, unless the pattern's tensors differ in shape across layers (hybrid models: one name, a
+    different layout per layer type), or its layers differ from the other side's (one side names a
+    weight per layer type, the other shares one name), where it is split by layer set and labelled with
+    it (`model.layers.{1,3}.attention.dense.weight`). Kinds of pairs, within the same scope (the layers,
+    or the rest of the model) and the same layer set: same name; one-to-one with the same shape; one
+    reference tensor split into several of the agent's (fused q/k/v in one, separate in the other) or
+    several fused into one. Where names don't settle it (same shapes, concatenation order), the options
+    are choice points that `resolve` tries against the reference's outputs."""
 
     def __init__(self, ref_sd, agent_sd):
         self.ref_sd, self.agent_sd = ref_sd, agent_sd
-        group = lambda sd: _by_pattern(sd)
-        self.ref_p, self.agent_p = group(ref_sd), group(agent_sd)
-        self.fixed = {}  # agent pattern -> ("one", ref pattern)
-        self.points = []  # [(description, [option, ...])]; option = list of (kind, agent patterns, ref patterns, dim)
-        for ap in self.agent_p:
-            if ap in self.ref_p and self._shape(self.agent_p, ap) == self._shape(self.ref_p, ap):
-                self.fixed[ap] = ("one", [ap], [ap], None)
-        free_a = [p for p in self.agent_p if p not in self.fixed]
-        free_r = [p for p in self.ref_p if p not in {v[2][0] for v in self.fixed.values()}]
-        scope = lambda p: "layers" if ".layers.*." in p else "top"
+        self.ref_p, self.agent_p = _units(_by_pattern(ref_sd)), _units(_by_pattern(agent_sd))
+        self.fixed = {}  # agent unit -> ("one", [agent unit], [ref unit], None)
+        self.points = []  # [(description, [option, ...])]; option = list of (kind, agent units, ref units, dim)
+        # Same name and shape: fixed, on the layers both sides have it in (the rest stays free).
+        by_name = {(self._pattern(self.ref_p, r), self._shape(self.ref_p, r)): r for r in self.ref_p}
+        for ap in list(self.agent_p):
+            rp = by_name.get((self._pattern(self.agent_p, ap), self._shape(self.agent_p, ap)))
+            if rp not in self.ref_p:
+                continue
+            la, lr = self._layers(self.agent_p, ap), self._layers(self.ref_p, rp)
+            if la != lr:
+                if not la & lr:
+                    continue
+                ap = _split(self.agent_p, ap, [la & lr, la - lr])[0]
+                rp = _split(self.ref_p, rp, [la & lr, lr - la])[0]
+            self.fixed[ap] = ("one", [ap], [rp], None)
+        scope = lambda p: "layers" if re.search(r"\.layers\.(\*|\{[\d,]*\})\.", p) else "top"
+
+        def free():
+            taken = {v[2][0] for v in self.fixed.values()}
+            return [p for p in self.agent_p if p not in self.fixed], [p for p in self.ref_p if p not in taken]
+
+        # A free layer unit whose layer set no unit of its shape on the other side has (one name for two
+        # layer types there, two here): split along the other side's layer sets.
+        free_a, free_r = free()
+        plan = []
+        for gx, X, gy, Y in ((self.agent_p, free_a, self.ref_p, free_r), (self.ref_p, free_r, self.agent_p, free_a)):
+            for u in X:
+                if scope(u) != "layers":
+                    continue
+                L = self._layers(gx, u)
+                others = [self._layers(gy, v) for v in Y
+                          if scope(v) == "layers" and self._shape(gy, v) == self._shape(gx, u)]
+                if not others or L in others:
+                    continue
+                parts = defaultdict(set)
+                for lay in L:
+                    parts[tuple(i for i, o in enumerate(others) if lay in o)].add(lay)
+                if len(parts) > 1:
+                    plan.append((gx, u, sorted(parts.values(), key=min)))
+        for g, u, parts in plan:
+            _split(g, u, parts)
+        free_a, free_r = free()
         for sc in ("layers", "top"):
             A = [p for p in free_a if scope(p) == sc]
             R = [p for p in free_r if scope(p) == sc]
-            # one-to-one, by shape: every assignment of a same-shape group is an option (best names first)
+            # one-to-one, by shape and layer set: every assignment of such a group is an option (best names first)
             for shape in {self._shape(self.agent_p, p) for p in A}:
-                a = [p for p in A if self._shape(self.agent_p, p) == shape]
-                r = [p for p in R if self._shape(self.ref_p, p) == shape]
-                k = min(len(a), len(r))
-                if not k:
-                    continue
-                opts = []
-                if len(r) <= 5 and len(a) <= 5:
-                    for perm in itertools.permutations(r, k):
-                        for asub in itertools.combinations(a, k):
-                            score = sum(similarity(x, y) for x, y in zip(asub, perm))
-                            opts.append((score, [("one", [x], [y], None) for x, y in zip(asub, perm)]))
-                else:  # too many to enumerate: pair by best name similarity, greedily
-                    pairs, left_a, left_r = [], set(a), set(r)
-                    for sim, x, y in sorted(((similarity(x, y), x, y) for x in a for y in r), key=lambda t: -t[0]):
-                        if x in left_a and y in left_r:
-                            pairs.append(("one", [x], [y], None))
-                            left_a.discard(x)
-                            left_r.discard(y)
-                    opts.append((0, pairs))
-                opts.sort(key=lambda o: -o[0])
-                self.points.append((f"{sc} {tuple(shape)}", [o[1] for o in opts[:120]]))
-            # split / fuse: one tensor equal to several of the other's concatenated along one dim
+                sets = list(dict.fromkeys(self._layers(self.agent_p, p) for p in A
+                                          if self._shape(self.agent_p, p) == shape))
+                for L in sets:
+                    a = [p for p in A if self._shape(self.agent_p, p) == shape and self._layers(self.agent_p, p) == L]
+                    r = [p for p in R if self._shape(self.ref_p, p) == shape and self._layers(self.ref_p, p) == L]
+                    k = min(len(a), len(r))
+                    if not k:
+                        continue
+                    opts = []
+                    if len(r) <= 5 and len(a) <= 5:
+                        for perm in itertools.permutations(r, k):
+                            for asub in itertools.combinations(a, k):
+                                score = sum(similarity(x, y) for x, y in zip(asub, perm))
+                                opts.append((score, [("one", [x], [y], None) for x, y in zip(asub, perm)]))
+                    else:  # too many to enumerate: pair by best name similarity, greedily
+                        pairs, left_a, left_r = [], set(a), set(r)
+                        for sim, x, y in sorted(((similarity(x, y), x, y) for x in a for y in r), key=lambda t: -t[0]):
+                            if x in left_a and y in left_r:
+                                pairs.append(("one", [x], [y], None))
+                                left_a.discard(x)
+                                left_r.discard(y)
+                        opts.append((0, pairs))
+                    opts.sort(key=lambda o: -o[0])
+                    where = f" layers {_layer_set(L)}" if len(sets) > 1 else ""
+                    self.points.append((f"{sc} {tuple(shape)}{where}", [o[1] for o in opts[:120]]))
+            # split / fuse: one tensor equal to several of the other's (same layer set) concatenated along one dim
             for big_side, small_side, kind in ((R, A, "split"), (A, R, "fuse")):
                 big_p, small_p = (self.ref_p, self.agent_p) if kind == "split" else (self.agent_p, self.ref_p)
                 for b in big_side:
                     bs = self._shape(big_p, b)
-                    if any(self._shape(small_p, x) == bs for x in small_side):
+                    small = [x for x in small_side if self._layers(small_p, x) == self._layers(big_p, b)]
+                    if any(self._shape(small_p, x) == bs for x in small):
                         continue
                     for d in range(len(bs)):
-                        parts = [x for x in small_side if len(self._shape(small_p, x)) == len(bs) and all(
+                        parts = [x for x in small if len(self._shape(small_p, x)) == len(bs) and all(
                             self._shape(small_p, x)[i] == bs[i] for i in range(len(bs)) if i != d)]
                         for k in (2, 3, 4):
                             for sub in itertools.combinations(parts, k):
@@ -174,6 +217,14 @@ class Matching:
     @staticmethod
     def _shape(groups, p):
         return tuple(groups[p][0][2].shape)
+
+    @staticmethod
+    def _layers(groups, p):
+        return frozenset(_lay(lay) for lay, _, _ in groups[p])
+
+    @staticmethod
+    def _pattern(groups, p):
+        return pattern(groups[p][0][1])
 
     def state_dict(self, choice):
         """Agent state dict for one option per choice point (conflicting options: first wins)."""
@@ -189,7 +240,7 @@ class Matching:
         out, used = {}, set()
         for kind, ap, rp, d in pairs:
             if kind == "split":
-                # rp = [fused ref pattern], ap = agent patterns in order
+                # rp = [fused ref unit], ap = agent units in order
                 for lay, ref_name, t in self.ref_p[rp[0]]:
                     names = [self._instance(self.agent_p, a, lay) for a in ap]
                     if None in names:
@@ -225,9 +276,70 @@ def _by_pattern(sd):
     return groups
 
 
-def resolve(model, matching, score_fn):
+def _lay(key):
+    """The layer index of an instance key (grade.py's are (layer, expert))."""
+    return key[0] if isinstance(key, tuple) else key
+
+
+def _layer_set(layers):
+    return "{" + ",".join(str(i) for i in sorted(layers)) + "}"
+
+
+def _label(p, layers):
+    """A unit's name: its pattern with the layer index replaced by the unit's layers."""
+    return p.replace(".layers.*.", f".layers.{_layer_set(layers)}.", 1) if None not in layers else p
+
+
+def _split(groups, u, parts):
+    """Replace unit `u` by one unit per non-empty layer subset in `parts` (same place in the order);
+    returns the new units' names, in the order of `parts`."""
+    inst, p = groups[u], pattern(groups[u][0][1])
+    new = {}
+    for part in parts:
+        sub = [i for i in inst if _lay(i[0]) in part]
+        if sub:
+            new[_unit_name(p, sub, set(groups) - {u} | set(new))] = sub
+    items = list(groups.items())
+    k = next(i for i, (key, _) in enumerate(items) if key == u)
+    groups.clear()
+    groups.update(items[:k] + list(new.items()) + items[k + 1:])
+    return list(new)
+
+
+def _unit_name(p, inst, taken):
+    name = _label(p, {_lay(i[0]) for i in inst})
+    return name if name not in taken else f"{name}[{'x'.join(map(str, inst[0][2].shape))}]"
+
+
+def _units(groups):
+    """Patterns -> units: a pattern whose tensors all have one shape is one unit (named by the pattern);
+    otherwise one unit per shape, named by its layers."""
+    out = {}
+    for p, inst in groups.items():
+        shapes = list(dict.fromkeys(tuple(t.shape) for _, _, t in inst))
+        if len(shapes) == 1:
+            out[p] = inst
+            continue
+        for s in shapes:
+            sub = [i for i in inst if tuple(i[2].shape) == s]
+            out[_unit_name(p, sub, set(out) | {p})] = sub
+    return out
+
+
+def units_of(names):
+    """Parameter names (e.g. the unfilled ones) as units: `model.layers.{1,3}.attention.dense.weight`."""
+    out = defaultdict(set)
+    for n in names:
+        out[pattern(n)].add(_lay(layer(n)))
+    return sorted(_label(p, ls) for p, ls in out.items())
+
+
+def resolve(model, matching, score_fn, good=1e-4, budget=1500):
     """Coordinate descent over the choice points: best-named options first, then each point's options
-    in turn, keeping whichever gives the reference's logits most closely."""
+    in turn, keeping whichever gives the reference's logits most closely. Still above `good` after that
+    (options that only work together, e.g. the q/k projections permuted and the fused q/k/v convolution's
+    order, a local minimum for one point at a time): each split/fuse point jointly with each other point,
+    smallest pairs first, within `budget` assignments in all."""
     choice = [0] * len(matching.points)
     cache = {}
 
@@ -247,6 +359,20 @@ def resolve(model, matching, score_fn):
                 s = score(c)
                 if s < best:
                     best, choice = s, c
+    sizes = [len(opts) for _, opts in matching.points]
+    concat = lambda i: matching.points[i][1][0][0][0] != "one"
+    pairs = sorted((p for p in itertools.combinations([i for i, n in enumerate(sizes) if n > 1], 2)
+                    if concat(p[0]) or concat(p[1])), key=lambda p: sizes[p[0]] * sizes[p[1]])
+    for i, j in pairs:
+        if not best >= good or len(cache) + sizes[i] * sizes[j] > budget:
+            break
+        base = choice
+        for a, b in itertools.product(range(sizes[i]), range(sizes[j])):
+            c = list(base)
+            c[i], c[j] = a, b
+            s = score(c)
+            if s < best:
+                best, choice = s, c
     sd, ref_unused, agent_unfilled = matching.state_dict(choice)
     model.load_state_dict(sd, strict=False)
     return choice, len(cache), ref_unused, agent_unfilled
