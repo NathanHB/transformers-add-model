@@ -135,14 +135,37 @@ def grading(spec, arch):
     tiles = [f"`{n}`" for n in inp["media"] if inp.get("layout", {}).get(n) == "cat"]
     layout = (f" ({', '.join(tiles)}: the tiles of every image in the batch stacked along the first dimension, in the "
               "order of their tokens)" if tiles else "")
+    ftol = f"{eq.get('feature_tolerance', 3e-6):.0e}".replace("e-0", "e-")
     return textwrap.fill(
         "Grading: your model is built from a shrunk version of the checkpoint's `config.json` (through `AutoConfig` "
         f"and `{arch}`), given random weights, and called the way transformers calls a vision-language model: "
         f"`input_ids` in which each image is a run of `{token}` tokens, one per feature vector the image becomes, with "
         f"`attention_mask` and {media}{layout}, in `forward` and in `generate`. It must give the reference "
-        "implementation's log-probabilities at the text positions (the image-token positions are not compared), on a "
-        "batch and on a batch with one row left-padded, and the same greedy generations from a prompt that contains "
-        "the images, with and without the cache.", width=110, break_on_hyphens=False)
+        "implementation's image features (what the language model receives at the image-token positions: its input "
+        "embeddings there, read from `hidden_states[0]` with `output_hidden_states=True`, as transformers records them; relative "
+        f"difference below {ftol}), its log-probabilities at the text positions (the "
+        "image-token positions are not compared), on a batch and on a batch with one row left-padded, and the same "
+        "greedy generations from a prompt that contains the images, with and without the cache.",
+        width=110, break_on_hyphens=False)
+
+
+def kind_text(spec):
+    """The prompt's model-kind-specific wording besides the grading sentences: the auto class users load the model
+    with ($auto_class) and what to compare against the original ($compare). The text path's is the default."""
+    eq = spec.get("equivalence")
+    if not eq or eq.get("kind", "logprobs") == "logprobs":
+        return {"auto_class": "`AutoModelForCausalLM`", "compare": (
+            "- Compare log-probabilities on a batch, on a left-padded batch with its `attention_mask` (real positions),\n"
+            "  and greedy generation of at least 30 tokens with and without the cache. They must agree to about 1e-5.")}
+    media = ", ".join(f"`{n}`" for n in eq["inputs"]["media"])
+    compare = textwrap.fill(
+        f"Compare, on token ids that contain image tokens, with their {media}: the image features that replace the "
+        "image tokens (what the language model receives at those positions), the log-probabilities at the text "
+        "positions on a batch and on a left-padded batch with its `attention_mask` (real text positions), and greedy "
+        "generation of at least 30 tokens from a prompt that contains the images, with and without the cache. They "
+        "must agree to about 1e-5 (the image features: relative to their size, to about 1e-6).",
+        width=110, initial_indent="- ", subsequent_indent="  ", break_on_hyphens=False)
+    return {"auto_class": f"`{eq.get('auto_class', 'AutoModelForImageTextToText')}`", "compare": compare}
 
 
 def build(m, image=None):
@@ -183,7 +206,7 @@ def build(m, image=None):
     write(f"{out}/instruction.md", render(
         "instruction.md", model=m, name=spec["name"], arch=ck["architectures"][0], model_type=ck["model_type"],
         original_dir=o["dir"], original_about=o["about"], hub_line=hub_line, config=compact_json(shown),
-        debugger=debugger, grading=grading(spec, ck["architectures"][0])))
+        debugger=debugger, grading=grading(spec, ck["architectures"][0]), **kind_text(spec)))
 
     # task.toml
     write(f"{out}/task.toml", render(

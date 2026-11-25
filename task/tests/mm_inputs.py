@@ -80,7 +80,8 @@ def _count_features(out):
 
 def _n_tokens(spec, config, model, row_media):
     """Placeholder tokens one row's media becomes: a literal / "config:" value, or a probe: the reference's own media
-    encoder run on the row ("probe:<method>" or {"probe": "<method>", "kwargs": {...}}), counting feature vectors."""
+    encoder run on the row ("probe:<method>" or {"probe": "<method>", "kwargs": {...}}; without the kwargs when the
+    method doesn't take them), counting feature vectors."""
     n = spec["n_tokens"]
     if isinstance(n, str) and n.startswith("probe:"):
         n = {"probe": n[len("probe:"):]}
@@ -89,7 +90,10 @@ def _n_tokens(spec, config, model, row_media):
         for part in n["probe"].split("."):  # "model.get_image_features": a sub-module's method
             fn = getattr(fn, part)
         with torch.no_grad():
-            return _count_features(fn(**row_media, **value(n.get("kwargs", {}), config)))
+            try:
+                return _count_features(fn(**row_media, **value(n.get("kwargs", {}), config)))
+            except TypeError:  # another implementation's signature (the parity tool probes the agent's model)
+                return _count_features(fn(**row_media))
     return int(value(n, config))
 
 

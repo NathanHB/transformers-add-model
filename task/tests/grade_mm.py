@@ -9,13 +9,18 @@ resolve, scored on the text positions' log-prob gap), reruns it on the saved inp
 
   - log-probabilities on the TEXT positions (media placeholders excluded) of a batch, and of a batch with one row
     left-padded (its real text positions; the other row in full), max abs < `tolerance` (default grade.TOL),
+  - the image features: what the language model receives at the media positions of the batch (its input
+    embeddings there), relative max difference < `feature_tolerance` (default 3e-6, see image_features()): bugs
+    inside the vision tower that the language model damps in the log-probs still show here,
   - greedy generation from a prompt that contains the media, with and without the cache (a reference whose own
     cached and uncached generations differ is matched by either, as in the text path).
 
   "equivalence": {
     "kind": "generation",
     "inputs": {"builder": "media_tokens", ...}        (mm_inputs.py)
-    "tolerance": 1e-4,                                 (optional)
+    "tolerance": 1e-4,                                 (optional, log-probs)
+    "feature_tolerance": 3e-6,                         (optional, image features, relative)
+    "remote_adapter": "x.py",                          (optional, impl remote:<dir>: next to <dir>, see below)
     "randomize": {"fan_in": "conv"}                    (optional, equivalence.randomize options)
   }
 
@@ -27,9 +32,14 @@ biases -- where the reference has eleven separate ones), `refine` searches the a
 the reference's log-probabilities most closely. It only runs when resolve's best is above the tolerance, so a model
 whose weights match by name and shape is graded exactly as resolve leaves it.
 
-impl remote:<dir> (refchecks of released remote code) needs $GRADE_REMOTE_ADAPTER: a Python file whose
-`build(raw_tiny_config, dir)` returns the remote model with the transformers calling convention (forward(input_ids,
-attention_mask, <media>) -> .logits; generate(...) -> prompt + new tokens).
+impl remote:<dir> (refchecks and the self-review `parity` tool) needs an adapter: $GRADE_REMOTE_ADAPTER, or the
+spec's `remote_adapter` (a path relative to <dir>'s parent: the env ships it with original.extra, next to the original
+in /app/original). It is a Python file whose `build(raw_tiny_config, dir)` returns the remote model with the
+transformers calling convention (forward(input_ids, attention_mask, <media>, output_hidden_states) -> .logits,
+.hidden_states; generate(...) -> prompt + new tokens).
+
+The report's `refine` says whether the search ran, its evaluations, the score before and after, and `moved`: every
+tensor whose source differs from resolve's choice.
 """
 
 import importlib.util
@@ -58,18 +68,21 @@ def use_patterns(g):
                                    int(m.group(1)) if (m := g.EXPERT.search(n)) else None)
 
 
-def build(cfg_path, impl, g):
+def build(cfg_path, impl, g, spec=None):
     if impl == "transformers":
         model, config, raw = g.build(cfg_path, impl)
     elif impl.startswith("remote:"):
-        adapter = os.environ.get("GRADE_REMOTE_ADAPTER")
+        src = impl.split(":", 1)[1]
+        adapter = os.environ.get("GRADE_REMOTE_ADAPTER") or (spec or {}).get("remote_adapter")
         if not adapter:
-            raise ValueError("impl remote:<dir> with the generation kind needs $GRADE_REMOTE_ADAPTER (see grade_mm.py)")
-        spec = importlib.util.spec_from_file_location("grade_remote_adapter", adapter)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
+            raise ValueError("impl remote:<dir> with the generation kind needs $GRADE_REMOTE_ADAPTER or env.json "
+                             "equivalence.remote_adapter (see grade_mm.py)")
+        adapter = os.path.join(os.path.dirname(os.path.abspath(src)), adapter)  # no-op for an absolute path
+        loader = importlib.util.spec_from_file_location("grade_remote_adapter", adapter)
+        mod = importlib.util.module_from_spec(loader)
+        loader.loader.exec_module(mod)
         raw = json.load(open(cfg_path))
-        model = mod.build(raw, impl.split(":", 1)[1])
+        model = mod.build(raw, src)
         config = model.config
     else:
         raise ValueError(f"unknown impl {impl}")
@@ -97,7 +110,50 @@ def run(model, config, x):
     P = x["gen"]["prompt_len"]
     out["generated"] = model.generate(**x["gen"]["kwargs"], **gen)[:, P:]
     out["generated_nocache"] = model.generate(**x["gen"]["kwargs"], use_cache=False, **gen)[:, P:]
+    out["media_embeds"], out["media_embeds_source"] = media_embeds(model, x["batch"])
     return out
+
+
+FEATURE_TOL = 3e-6  # relative; see image_features()
+
+
+@torch.no_grad()
+def media_embeds(model, kwargs):
+    """The language model's input embeddings for a forward pass ([B, S, H]): at the media positions, the image
+    features that replaced the placeholder tokens. Taken from the standard outputs, so it doesn't depend on how the
+    model names or calls its image-feature method: `hidden_states[0]` with output_hidden_states=True (the
+    embeddings every decoder records first); failing that, the `inputs_embeds` the decoder (`get_decoder()`) is
+    called with."""
+    out = model(**kwargs, output_hidden_states=True)
+    hs = getattr(out, "hidden_states", None)
+    if hs:
+        return hs[0].float(), "hidden_states[0]"
+    got = {}
+    dec = model.get_decoder()
+    h = dec.register_forward_pre_hook(lambda m, a, kw: got.setdefault("e", kw.get("inputs_embeds")), with_kwargs=True)
+    try:
+        model(**kwargs)
+    finally:
+        h.remove()
+    if got.get("e") is None:
+        raise ValueError("no hidden_states and no inputs_embeds reached get_decoder(): image features not observable")
+    return got["e"].float(), "get_decoder() inputs_embeds"
+
+
+def image_features(out, exp, x, tol):
+    """The image features (the language model's input embeddings at the media positions of the batch) against the
+    reference's, relative: max |diff| / max |reference|. Graded (`tolerance` 3e-6 by default, env.json
+    `feature_tolerance`): equivalent reimplementations (sdpa vs eager vision attention, GELU or LayerNorm written
+    out, tiles one at a time, all combined) stay <= 3.1e-7 on the InternVL env, while bugs that the language model
+    damps in the log-probs (a tanh-approximate GELU in the vision MLP: 9.6e-6) are above it."""
+    a, b = out["media_embeds"], exp["media_embeds"]
+    m = ~x["text"]
+    if a.shape != b.shape:
+        return {"ok": False, "shape": [list(a.shape), list(b.shape)], "tolerance": tol}
+    d = (a[m].double() - b[m].double()).abs()
+    rel = d.max().item() / b[m].double().abs().max().clamp_min(1e-12).item()
+    return {"ok": rel < tol, "rel": rel, "max_abs": d.max().item(), "positions": int(m.sum()), "tolerance": tol,
+            "source": out["media_embeds_source"]}
 
 
 def lp_diff(g, a, b, mask):
@@ -118,7 +174,7 @@ def score_fn(model, x, exp, g, reduce="max"):
     return f
 
 
-def refine(model, matching, objective, score, start_score, good, budget=3000, restarts=8):
+def refine(model, matching, objective, score, start_score, good, before, budget=3000, restarts=8):
     """Search over the assignment of the tensors Matching left to choice, for when resolve's best doesn't reproduce
     the reference. Within a scope (layers / rest) and layer set, the free tensors of both sides are cut into slots of
     a shared shape: a tensor whose shape the other side doesn't have, but is k (2-4) of the other side's shape
@@ -129,8 +185,10 @@ def refine(model, matching, objective, score, start_score, good, budget=3000, re
     one reproduces the reference, it alternates two kinds of moves,
     keeping any that lowers `objective`: every assignment of a group's modules (a weight and its bias move together;
     pairwise swaps when a group has more than 720 assignments), and swaps of two single slots. It stops when nothing
-    improves, `score` is below `good`, or `budget` evaluations are spent. Returns (score, (state_dict,
-    reference_unused, unfilled), info), or None when the result doesn't beat `start_score`."""
+    improves, `score` is below `good`, or `budget` evaluations are spent. `before` is resolve's state dict.
+    Returns (accepted, (state_dict, reference_unused, unfilled), log): accepted when the result beats `start_score`;
+    the log has the evaluations, the scores before and after, and every tensor whose source differs from resolve's
+    choice (`moved`), so a model the search rescued is visible in the report."""
     ap, rp, ref_sd, agent_sd = matching.agent_p, matching.ref_p, matching.ref_sd, matching.agent_sd
     fixed_a = set(matching.fixed)
     fixed_r = {v[2][0] for v in matching.fixed.values()}
@@ -172,7 +230,9 @@ def refine(model, matching, objective, score, start_score, good, budget=3000, re
             if A and R:
                 classes.append((key, s, A, R))
     if not classes:
-        return None
+        return False, None, {"ran": True, "accepted": False, "evaluations": 0, "score_before": start_score,
+                             "score_after": start_score, "moved": [],
+                             "note": "nothing to search: every tensor is matched by name and shape"}
 
     # Modules: {member ("weight" / "bias" / ""): (class, slot index)}, grouped by bucket and signature.
     def module_key(sl):
@@ -350,15 +410,15 @@ def refine(model, matching, objective, score, start_score, good, budget=3000, re
     sd, ref_unused, agent_unfilled = state(assign)
     model.load_state_dict(sd, strict=False)
     lab = lambda s: s[0] + (f"[{s[1]}/{s[2]} dim {s[3]}]" if s[2] > 1 else "")
-    info = {"start": start, "start_objective": tried, "score_before": start_score, "score_after": final,
-            "objective_after": best, "evaluations": evals[0],
+    changed = {n for n in agent_sd if (n in sd) != (n in before) or (n in sd and not torch.equal(sd[n], before[n]))}
+    pairs = [(a, R[perm[i]]) for (_, _, A, R), perm in zip(classes, assign) for i, a in enumerate(A) if perm[i] < len(R)]
+    info = {"ran": True, "accepted": final < start_score, "start": start, "start_objective": tried,
+            "score_before": start_score, "score_after": final, "objective_after": best, "evaluations": evals[0],
+            "moved": sorted(f"{lab(a)} <- {lab(r)}" for a, r in pairs if any(n in changed for _, n, _ in ap[a[0]])),
             "slot_classes": [f"{len(A)}x{len(R)} {list(s)}" for _, s, A, R in classes],
             "module_groups": [f"{len(g['a'])}x{len(g['r'])}" for g in groups],
-            "assignment": sorted(f"{lab(a)} <- {lab(R[perm[i]])}" for (_, _, A, R), perm in zip(classes, assign)
-                                 for i, a in enumerate(A) if perm[i] < len(R))}
-    if final >= start_score:
-        return None
-    return final, (sd, ref_unused, agent_unfilled), info
+            "assignment": sorted(f"{lab(a)} <- {lab(r)}" for a, r in pairs)}
+    return info["accepted"], (sd, ref_unused, agent_unfilled), info
 
 
 @torch.no_grad()
@@ -373,7 +433,7 @@ def trace(model, x, path):
 def cmd_ref(cfg, out_dir, impl, spec, g):
     use_patterns(g)
     torch.manual_seed(SEED)
-    model, config, raw = build(cfg, impl, g)
+    model, config, raw = build(cfg, impl, g, spec)
     sd = randomize(model, config, **spec.get("randomize", {}))
     x = mm_inputs.build_inputs(spec["inputs"], config, model)
     if x["padded"] is None or x["gen"] is None:
@@ -392,7 +452,7 @@ def cmd_check(cfg, out_dir, report_path, impl, spec, g):
     tol = spec.get("tolerance", g.TOL)
     try:
         torch.manual_seed(SEED)
-        model, config, _ = build(cfg, impl, g)
+        model, config, _ = build(cfg, impl, g, spec)
         ref = torch.load(os.path.join(out_dir, "ref.pt"), weights_only=False)
         exp, x = ref["outputs"], ref["inputs"]
         report["inputs"] = x["meta"]
@@ -405,18 +465,20 @@ def cmd_check(cfg, out_dir, report_path, impl, spec, g):
                                for _, opt in chosen for kind, ap, rp, d in opt if [*ap] != [*rp]}),
             "assignments_tried": tried, "reference_unused": ref_unused, "unfilled": agent_unfilled}
         best = score()
+        report["refine"] = {"ran": False, "score_before": best,
+                            "note": f"resolve's matching gives the reference's log-probs (< {tol}): no search"}
         if best >= tol:
-            found = refine(model, matching, score_fn(model, x, exp, g, "mean"), score, best, tol)
-            if found is None:
-                sd, _, _ = matching.state_dict(choice)  # back to resolve's choice
+            before = matching.state_dict(choice)[0]
+            accepted, found, info = refine(model, matching, score_fn(model, x, exp, g, "mean"), score, best, tol, before)
+            assignment = info.pop("assignment", [])
+            report["refine"] = info
+            if accepted:
+                sd, ref_unused, agent_unfilled = found
                 model.load_state_dict(sd, strict=False)
-                report["weights"]["refined"] = None
+                report["weights"].update(renamed=[a for a in assignment if a.split(" <- ")[0] != a.split(" <- ")[1]],
+                                         reference_unused=ref_unused, unfilled=agent_unfilled)
             else:
-                _, (sd, ref_unused, agent_unfilled), info = found
-                model.load_state_dict(sd, strict=False)
-                renamed = [a for a in info.pop("assignment") if a.split(" <- ")[0] != a.split(" <- ")[1]]
-                report["weights"].update(renamed=renamed, reference_unused=ref_unused, unfilled=agent_unfilled,
-                                         refined=info)
+                model.load_state_dict(before, strict=False)  # back to resolve's choice
         out = run(model, config, x)
         report["logprobs"] = lp_diff(g, out["logits"], exp["logits"], x["text"])
         # The padded batch: the left-padded row on its real text positions, the other rows on all text positions.
@@ -426,6 +488,7 @@ def cmd_check(cfg, out_dir, report_path, impl, spec, g):
             rows[i] = True
             report["logprobs_padded"][f"row{i}_real" if i == x["pad_row"] else f"row{i}"] = lp_diff(
                 g, out["logits_padded"], exp["logits_padded"], x["text_pad"] & rows)
+        report["image_features"] = image_features(out, exp, x, spec.get("feature_tolerance", FEATURE_TOL))
         report["argmax_agreement"] = (out["logits"].argmax(-1) == exp["logits"].argmax(-1))[x["text"]] \
             .double().mean().item()
         targets = [exp["generated"], exp["generated_nocache"]]
@@ -444,6 +507,7 @@ def cmd_check(cfg, out_dir, report_path, impl, spec, g):
     pad = report.get("logprobs_padded", {})
     report["ok"] = bool("error" not in report and lp < tol
                         and all(v["max_abs"] < tol for v in pad.values())
+                        and report.get("image_features", {}).get("ok")
                         and report.get("generation_equal") and report.get("generation_equal_without_cache"))
     json.dump(report, open(report_path, "w"), indent=1, default=str)
     print(json.dumps({k: v for k, v in report.items() if k != "weights"}, indent=1, default=str)[:4000])

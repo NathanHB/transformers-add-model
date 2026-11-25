@@ -30,7 +30,7 @@ How transformers code is written (from the maintainers' tenets):
 - Consistent public surface: the same argument names and outputs as other models (`hidden_states`
   and attentions recordable, `past_key_values`, `logits_to_keep`, ...), every public class listed in
   `__all__`, exported from the top-level `transformers` package and registered in the auto classes.
-- Minimal user API: `AutoConfig` / `AutoModelForCausalLM` / `from_pretrained` on the released
+- Minimal user API: `AutoConfig` / $auto_class / `from_pretrained` on the released
   checkpoint must just work, with the checkpoint's own config.json and weight names (use the
   conversion mapping, not a conversion script, when the layout you choose differs).
 
@@ -68,8 +68,7 @@ right:
 - Build both from the same small config (same structure as the config.json above, small sizes), give the
   original random weights, save them, and load the same weights into your model (renaming where your
   layout differs). Run the original with `/opt/original/venv/bin/python`, yours with `python`.
-- Compare log-probabilities on a batch, on a left-padded batch with its `attention_mask` (real positions),
-  and greedy generation of at least 30 tokens with and without the cache. They must agree to about 1e-5.
+$compare
   If the original takes no attention mask, it can't tell you how padding behaves: implement padding with the
   convention above and test that your padded runs go through it (padding is graded too).
 - When they differ, find where: trace one forward pass of each with the transformers model debugger,

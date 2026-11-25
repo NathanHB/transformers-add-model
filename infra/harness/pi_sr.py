@@ -11,7 +11,8 @@ same files the grader uses) and uploads to /opt/harness in the sandbox:
   manifest.json     {model, parity}
   self_review/      the checker (from tools_dir) + graded/ (env.json, config.json, fidelity/auto-mapping checks)
   config.json       the released config.json
-  parity/           only for originals that run as plain Hub remote code: parity.sh + the grader's grade.py
+  parity/           only for originals that run as plain Hub remote code: parity.sh + the grader's grade.py (and, for
+                    a vision-language env, grade_mm.py, mm_inputs.py and the remote adapter shipped with the original)
 It lists /app/original in the sandbox (for the parity rule), then prebuilds the existing-classes index (~30 s) and
 runs pi with `--extension /opt/harness/self_review.ts`.
 """
@@ -76,15 +77,32 @@ def stage(task: Path, tools: Path, out: Path, originals: list[str]) -> dict:
     shutil.copy(tests / "config.json", out / "config.json")
 
     # Parity: as in the task builds, only for originals that run as plain remote code: a Hub original with nothing
-    # added next to it (no CPU kernels or runner), i.e. /app/original holds the original's folder alone.
-    parity = len(originals) == 1 and "Hub repo `" in (task / "instruction.md").read_text()
+    # added next to it (no CPU kernels or runner), i.e. /app/original holds the original's folder alone. A
+    # vision-language env (env.json `equivalence`, kind generation) may ship one file next to it, the adapter that
+    # calls the remote code the way transformers calls the model (`equivalence.remote_adapter`, via original.extra);
+    # its parity also needs grade_mm.py, mm_inputs.py and the `equivalence` section.
+    eq = env.get("equivalence")
+    adapter = (eq or {}).get("remote_adapter")
+    plain = [o for o in originals if o != adapter]
+    parity = len(plain) == 1 and (adapter is None or adapter in originals) \
+        and "Hub repo `" in (task / "instruction.md").read_text()
     if parity:
         p = out / "parity"
         p.mkdir()
-        shutil.copy(tools / "parity" / "parity.sh", p)
-        for f in ("grade.py", "equivalence.py", "model_debugging_utils.py", "tiny_config.json"):
+        if eq is None:
+            shutil.copy(tools / "parity" / "parity.sh", p)
+        else:  # parity.sh also prints the generation kind's image-feature gate and the weight search's log
+            text = (tools / "parity" / "parity.sh").read_text()
+            keys = 'for k in ("logprobs", "logprobs_padded", '
+            assert text.count(keys) == 1, "parity.sh: report keys line not found"
+            (p / "parity.sh").write_text(text.replace(keys, keys + '"image_features", "refine", '))
+        mm = ("grade_mm.py", "mm_inputs.py") if eq is not None else ()
+        for f in ("grade.py", "equivalence.py", "model_debugging_utils.py", "tiny_config.json", *mm):
             shutil.copy(tests / f, p / f)
-        (p / "env.json").write_text(json.dumps({"original": f"/app/original/{originals[0]}"}) + "\n")
+        penv = {"original": f"/app/original/{plain[0]}"}
+        if eq is not None:  # grade.py reads `equivalence` from the env.json next to the tiny config
+            penv["equivalence"] = eq
+        (p / "env.json").write_text(json.dumps(penv) + "\n")
 
     manifest = {"model": env["model"], "parity": parity}
     (out / "manifest.json").write_text(json.dumps(manifest) + "\n")
