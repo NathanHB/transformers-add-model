@@ -29,6 +29,8 @@ from harbor.agents.installed.pi import Pi, PiOptions
 
 HERE = Path(__file__).resolve().parent
 REMOTE = "/opt/harness"
+PREBUILD = ("import sys; sys.path.insert(0, sys.argv[1]); from common import Context; from parents import load_index; "
+            "load_index(Context(repo='/app/transformers', model=sys.argv[2], config=None))")
 GRADED_KEYS = ("model", "modular", "own_utils", "allowed_mapping_changes", "repo_checks", "checkpoint")
 
 
@@ -102,10 +104,11 @@ class PiSelfReview(Pi):
             await self.exec_as_root(environment, command=f"rm -rf {REMOTE} && mkdir -p {REMOTE}")
             await environment.upload_dir(tmp, REMOTE)
         await self.exec_as_root(environment, command=f"chmod -R a+rwX {REMOTE}")
-        # The existing-classes index, as the old image prebuilt it: the tool's first call then takes seconds.
+        # Prebuild the existing-classes index (~30 s), so the tool's first `parents` call takes seconds. Call
+        # load_index directly: `self_review parents` returns early while the model has no modeling file yet.
         model = shlex.quote(manifest["model"])
         await self.exec_as_agent(
             environment,
-            command=f"cd /app/transformers && python {REMOTE}/self_review {model} parents "
-                    f"--config {REMOTE}/config.json > /dev/null 2>&1 || true")
+            command=f"cd /app/transformers && python -c {shlex.quote(PREBUILD)} {REMOTE}/self_review {model} "
+                    "> /dev/null 2>&1 || true")
         await super().run(instruction, environment, context)
