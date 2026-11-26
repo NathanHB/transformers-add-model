@@ -71,7 +71,9 @@ export PATH="$(dirname "$(command -v "$PY")"):$PATH"
 export CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-0}" TRANSFORMERS_TEST_DEVICE=cpu
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" \
   OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" TOKENIZERS_PARALLELISM=false
-PYTEST_K="${PYTEST_K:-not test_tp_ and not test_ep_ and not test_fsdp and not fast_is_faster_than_slow}"
+# Deselected: parallelism tests (no GPUs), a timing test, and processor tests that download example images from the
+# internet (test_apply_chat_template_image_*: a network timeout in the sandbox would fail a correct patch).
+PYTEST_K="${PYTEST_K:-not test_tp_ and not test_ep_ and not test_fsdp and not fast_is_faster_than_slow and not test_apply_chat_template_image}"
 
 MODULAR=$(spec modular)
 run modular_exists bash -c 'for f in "$@"; do test -f "$f" || { echo "missing $f"; exit 1; }; done' _ $MODULAR
