@@ -30,3 +30,9 @@ Sources: merged code with `models/deepseek_v4/reference_fix.patch` applied (the 
    layout (interleaved RoPE, per-expert `w1`/`w2`/`w3`), stored in FP8 (e4m3, ue8m0 128x128 block scales) with FP4 experts,
    plus one MTP layer (`mtp.0.*`, the last `compress_ratios` entry) that inference skips. Grading uses full-precision
    random weights."
+
+## C8b: the original in all four modes (forward +/- cache with a real decode step, generate +/- cache)
+
+run_original (DeepSeek's inference code, module KV caches via start_pos), torch 2.11.0: forward ok; prefill + one cached decode step ok, max |diff| vs full forward 9.5e-7; greedy 12 tokens full re-forward ok, cached decode ok, but tokens differ.
+Cache-consistent: no: inherent (incremental KV compression), same as the merged reference's reference_cache_consistent=false; no fix. Verdict: ok, no pin change, no image rebuild.
+Checked with grade.py's remote build (tiny config, random weights) in the pinned original venv (script: ~/.claude/jobs/1fdc4aad/tmp/c8b/).

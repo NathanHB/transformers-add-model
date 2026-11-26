@@ -28,3 +28,9 @@ Notes:
 - Keep `qk_nope_head_dim == hidden_size / num_attention_heads` in any future tiny config. Otherwise the reference
   (v_head_dim = hidden/heads) and the original (v_head_dim = qk_nope) silently disagree.
 - The shared prompt text says "hundreds of GB" of weights (about 8 GB here). This is cosmetic.
+
+## C8b: the original in all four modes (forward +/- cache with a real decode step, generate +/- cache)
+
+Hub remote code, transformers 4.49.0: all 4 modes ok; cached step 3.8e-6; generation equal.
+Cache-consistent: yes. Verdict: ok, no pin change, no image rebuild.
+Checked with grade.py's remote build (tiny config, random weights) in the pinned original venv (script: ~/.claude/jobs/1fdc4aad/tmp/c8b/).

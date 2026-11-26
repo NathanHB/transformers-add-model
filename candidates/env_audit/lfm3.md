@@ -32,3 +32,9 @@ Notes (no change needed):
 - fp64 measurement artifact: running the reference in float64 with the left-padding mask gives NaN on the padded
   row (fully-masked pad queries, then NaN × 0 through conv/attention). The grader runs in fp32 and isn't affected.
   The padded margin above was measured on the unpadded equivalent (row 1 without pads, position_ids 37..299).
+
+## C8b: the original in all four modes (forward +/- cache with a real decode step, generate +/- cache)
+
+Hub remote code, transformers 5.21.0: all 4 modes ok; cached step 3.3e-6; generation equal.
+Cache-consistent: yes. Verdict: ok, no pin change, no image rebuild.
+Checked with grade.py's remote build (tiny config, random weights) in the pinned original venv (script: ~/.claude/jobs/1fdc4aad/tmp/c8b/).

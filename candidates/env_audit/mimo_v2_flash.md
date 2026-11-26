@@ -54,3 +54,9 @@ fidelity.** This is the most likely cause of the full28 pi failure ("308.78B vs 
 2. Optional `about` (one sentence, removes the MTP doubt): "The checkpoint's safetensors also hold `model.mtp.*`
    (multi-token-prediction) weights that the remote code never builds; leave them out: the graded parameter count is
    the model without them."
+
+## C8b: the original in all four modes (forward +/- cache with a real decode step, generate +/- cache)
+
+Hub remote code via run_original.patch_eager, transformers 4.57.6: all 4 modes ok; cached step 1.9e-6; generation equal.
+Cache-consistent: yes. Verdict: ok, no pin change, no image rebuild.
+Checked with grade.py's remote build (tiny config, random weights) in the pinned original venv (script: ~/.claude/jobs/1fdc4aad/tmp/c8b/).

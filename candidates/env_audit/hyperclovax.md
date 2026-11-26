@@ -28,3 +28,9 @@ None.
 Optional, not a fix: add `"about"` with one sentence, "The released checkpoint loads into the merged model as-is:
 same weight names as the remote code (post_norm1/post_norm2 per layer), rotate_half RoPE, no conversion." The remote
 code already makes this obvious, so it is low value.
+
+## C8b: the original in all four modes (forward +/- cache with a real decode step, generate +/- cache)
+
+Hub remote code, transformers 4.52.4: all 4 modes ok; cached step max |diff| 1.8e-7; generation equal.
+Cache-consistent: yes. Verdict: ok, no pin change, no image rebuild.
+Checked with grade.py's remote build (tiny config, random weights) in the pinned original venv (script: ~/.claude/jobs/1fdc4aad/tmp/c8b/).

@@ -37,3 +37,9 @@ Run it with `/opt/original/venv/bin/python`. Three places where the transformers
 (The build template appends the final period.)
 
 No tiny_config change needed. Separately, rebuild the task so verify.sh carries 926a8fe's budgets.
+
+## C8b: the original in all four modes (forward +/- cache with a real decode step, generate +/- cache)
+
+BLT's code has no KV cache: forward (run_original.logprobs) runs, 3x96 rows; generation exists only as `generate_nocache`. Cached modes n.a.
+Cache-consistent: n.a. (no cache in the original). Verdict: ok, no pin change, no image rebuild.
+Checked with grade.py's remote build (tiny config, random weights) in the pinned original venv (script: ~/.claude/jobs/1fdc4aad/tmp/c8b/).

@@ -26,3 +26,9 @@ None.
 
 Optional (strengthens the check, not a false-failure fix): set the tiny `num_attention_heads × head_dim != hidden_size`,
 as in the release (e.g. `head_dim: 24, rotary_dim: 12`). That would need a re-validate.
+
+## C8b: the original in all four modes (forward +/- cache with a real decode step, generate +/- cache)
+
+Hub remote code, transformers 4.57.1: all 4 modes ok; cached step 1.7e-6; generation equal.
+Cache-consistent: yes. Verdict: ok, no pin change, no image rebuild.
+Checked with grade.py's remote build (tiny config, random weights) in the pinned original venv (script: ~/.claude/jobs/1fdc4aad/tmp/c8b/).
