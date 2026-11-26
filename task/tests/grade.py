@@ -47,10 +47,9 @@ from model_debugging_utils import model_addition_debugger_context  # noqa: E402
 
 # Per-expert weights (experts.<e>.w1) are instances of one pattern, like layers: one matching decision
 # covers every (layer, expert).
-EXPERT = re.compile(r"\.experts\.(\d+)\.")
-equivalence.pattern = lambda n: EXPERT.sub(".experts.#.", re.sub(r"\.layers\.\d+\.", ".layers.*.", n))
-equivalence.layer = lambda n: (int(m.group(1)) if (m := re.search(r"\.layers\.(\d+)\.", n)) else None,
-                               int(m.group(1)) if (m := EXPERT.search(n)) else None)
+# Other repeated modules (`blocks.N` ...) too, when their copies have the same parameters (equivalence.index_rule).
+EXPERT = equivalence.EXPERT
+equivalence.pattern, equivalence.layer = equivalence.index_rule(r"\.layers\.(\d+)\.", ".layers.*.")
 
 
 def adapt_experts(ref_sd, agent_sd):

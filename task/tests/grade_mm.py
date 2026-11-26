@@ -25,7 +25,8 @@ resolve, scored on the text positions' log-prob gap), reruns it on the saved inp
   }
 
 Weights: repeated modules are one matching unit whether the list is called `layers` or `layer` (vision towers often
-use `encoder.layer.N`). When the matched weights still don't reproduce the reference (a layout the name/shape rules
+use `encoder.layer.N`), or anything else whose numbered children are copies of one module (`trunk.blocks.N`).
+When the matched weights still don't reproduce the reference (a layout the name/shape rules
 can't settle: e.g. a vision block keeping a fused qkv bias plus eight same-sized vectors -- norms, layer scales,
 biases -- where the reference has eleven separate ones), `refine` searches the assignment of the unmatched tensors
 (a fused tensor counting as its pieces; a weight and its bias moving together), keeping whichever assignment gives
@@ -61,11 +62,9 @@ LAYER = re.compile(r"\.layers?\.(\d+)\.")
 
 
 def use_patterns(g):
-    """`layers.N` and `layer.N` are both repeated layers (one matching decision covers every layer); experts as in
-    grade.py."""
-    equivalence.pattern = lambda n: g.EXPERT.sub(".experts.#.", LAYER.sub(".layers.*.", n))
-    equivalence.layer = lambda n: (int(m.group(1)) if (m := LAYER.search(n)) else None,
-                                   int(m.group(1)) if (m := g.EXPERT.search(n)) else None)
+    """`layers.N` and `layer.N` are both repeated layers (one matching decision covers every layer); other lists of
+    identical modules (`trunk.blocks.N`) too, and experts, as in grade.py (equivalence.index_rule)."""
+    equivalence.pattern, equivalence.layer = equivalence.index_rule(LAYER.pattern, ".layers.*.")
 
 
 def build(cfg_path, impl, g, spec=None):
@@ -192,7 +191,7 @@ def refine(model, matching, objective, score, start_score, good, before, budget=
     ap, rp, ref_sd, agent_sd = matching.agent_p, matching.ref_p, matching.ref_sd, matching.agent_sd
     fixed_a = set(matching.fixed)
     fixed_r = {v[2][0] for v in matching.fixed.values()}
-    scope = lambda p: "layers" if re.search(r"\.layers\.(\*|\{[\d,]*\})\.", p) else "top"
+    scope = lambda p: "layers" if equivalence.LAYERS.search(p) else "top"
     shape = lambda grp, u: tuple(grp[u][0][2].shape)
     layers = lambda grp, u: frozenset(equivalence._lay(lay) for lay, _, _ in grp[u])
     order = {n: i for i, n in enumerate(agent_sd)}
