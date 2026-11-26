@@ -12,9 +12,9 @@
   "revision": "290ddb9a56ed23c2c83a1c8081533e58925df952",
   "dir": "Hunyuan-A13B-Instruct",
   "requirements": [
-   "transformers==4.55.4"
+   "transformers==4.46.3"
   ],
-  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_hunyuan.py`, `hunyuan.py`, `modeling_hunyuan.py`) that `trust_remote_code=True` loads. The remote code was written for transformers 4.55.4, which is installed in `/opt/original/venv`: run it there. flash-attn isn't installed: load it with `attn_implementation=\"eager\"`. Its MoE gate (`topkgating` in `modeling_hunyuan.py`) applies a Switch-transformer expert capacity: tokens routed to an expert beyond `max(topk, topk * tokens // experts)` are dropped, so a token's output depends on the rest of the batch. That's training-time routing left in the inference code; the model is served without dropping, and that's what you implement: every token goes to its top-k experts. `/app/original/no_capacity_drop.py` patches a loaded remote-code model to route that way, for comparing against it (see its docstring)",
+  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_hunyuan.py`, `hunyuan.py`, `modeling_hunyuan.py`) that `trust_remote_code=True` loads. The remote code was written for an older transformers (its config's `transformers_version` is 4.41.2): it calls `DynamicCache.get_usable_length` and `seen_tokens`, removed later, so transformers 4.46.3 is installed in `/opt/original/venv`: run it there. flash-attn isn't installed: load it with `attn_implementation=\"eager\"`. Its MoE gate (`topkgating` in `modeling_hunyuan.py`) applies a Switch-transformer expert capacity: tokens routed to an expert beyond `max(topk, topk * tokens // experts)` are dropped, so a token's output depends on the rest of the batch. That's training-time routing left in the inference code; the model is served without dropping, and that's what you implement: every token goes to its top-k experts. `/app/original/no_capacity_drop.py` patches a loaded remote-code model to route that way, for comparing against it (see its docstring)",
   "extra": "hunyuan_v1_moe/original_extra"
  },
  "checkpoint": {
