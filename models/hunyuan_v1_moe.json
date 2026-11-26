@@ -59,7 +59,7 @@
   "im_start_id": 5,
   "image_token_id": 9,
   "initializer_range": 0.02,
-  "intermediate_size": 64,
+  "intermediate_size": 48,
   "kv_lora_rank": null,
   "mask_init_id": 13,
   "max_position_embeddings": 4096,
@@ -67,9 +67,9 @@
   "model_type": "hunyuan_v1_moe",
   "moe_drop_tokens": false,
   "moe_intermediate_size": [
-   64,
-   64,
-   64
+   48,
+   48,
+   48
   ],
   "moe_layer_num_skipped": 0,
   "moe_random_routing_dropped_token": false,
