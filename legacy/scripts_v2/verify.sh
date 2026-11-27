@@ -1,0 +1,142 @@
+#!/bin/bash
+# Reward for a v2 "add <model> to transformers" env. Copied into envs_v2/<m>/tests/.
+#   REPO=/app/transformers MODEL=minimax_m2 PARENT=<sha> [MERGE=<sha>] [LOGS=/logs/verifier] [PYTHON=python] bash verify.sh
+# Graded (all must pass): the repo checks on the modular file, the model built from the real
+# checkpoint's config.json through the top-level `transformers` names (meta device, parameter total),
+# existing models' tests where the PR changed shared code, logprob equivalence with the reference
+# implementation (grade.py), and the leak check. Reported only: the first module
+# whose output differs from the reference's (equivalence.json).
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+REPO="${REPO:-/app/transformers}"
+LOGS="${LOGS:-/logs/verifier}"
+PY="${PYTHON:-python}"
+: "${MODEL:?set MODEL}" "${PARENT:?set PARENT}"
+mkdir -p "$LOGS"
+cd "$REPO" || exit 1
+
+# The agent's work as a patch, against the starting commit (commits it made count too).
+EXCL=()
+if [ -f "${HARNESS_FILES:-/opt/harness/FILES}" ]; then
+  while read -r f; do [ -n "$f" ] && EXCL+=(":(exclude)$f"); done < "${HARNESS_FILES:-/opt/harness/FILES}"
+fi
+BASE=$PARENT
+git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE=$(git rev-list --max-parents=0 HEAD 2>/dev/null | tail -1)
+git add -A -- . ${EXCL[@]+"${EXCL[@]}"} >/dev/null 2>&1 && git diff --cached --binary "$BASE" > "$LOGS/agent.patch"
+git reset -q
+# The repo checks run the repo's own scripts, which the agent could have edited; use the starting
+# commit's versions, except where the merged PR changed one too (own_utils.txt).
+# Same for the ruff config in pyproject.toml.
+for f in $(git ls-tree -r --name-only "$BASE" utils | grep '\.py$') pyproject.toml; do
+  grep -qx "$f" "$HERE/own_utils.txt" 2>/dev/null || git show "$BASE:$f" > "$f" 2>/dev/null || true
+done
+
+results=()
+INFO=" "  # names of report-only checks
+run() {  # name, command...
+  local name="$1"; shift
+  local t0=$SECONDS
+  "$@" > "$LOGS/$name.log" 2>&1
+  local rc=$?
+  results+=("$name|$rc|$((SECONDS - t0))")
+  echo "[$([ $rc = 0 ] && echo PASS || echo FAIL)] $name (${SECONDS}s total, rc=$rc)"
+}
+info() { INFO+="$1 "; run "$@"; }
+
+export PATH="$(dirname "$(command -v "$PY")"):$PATH"
+export CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-0}" TRANSFORMERS_TEST_DEVICE=cpu
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" \
+  OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" TOKENIZERS_PARALLELISM=false
+PYTEST_K="${PYTEST_K:-not test_tp_ and not test_ep_ and not test_fsdp and not fast_is_faster_than_slow}"
+
+MODULAR=$(cat "$HERE/modular.txt")
+run modular_exists bash -c 'for f in "$@"; do test -f "$f" || { echo "missing $f"; exit 1; }; done' _ $MODULAR
+# Newer check_modular_conversion has --check_all (otherwise it only checks models in `git diff main`);
+# older ones mishandle --files, so there: regenerate with that commit's converter, require no change.
+modular_regen_unchanged() {
+  local flag=--files tmp; tmp=$(mktemp -d)
+  grep -q -- '"--files_to_parse"' utils/modular_model_converter.py && flag=--files_to_parse
+  for f in $MODULAR; do cp -R "$(dirname "$f")" "$tmp/"; done
+  "$PY" utils/modular_model_converter.py $flag $MODULAR || return 1
+  local rc=0
+  for f in $MODULAR; do
+    d=$(dirname "$f"); diff -r "$tmp/$(basename "$d")" "$d" || rc=1
+    rm -rf "$d" && cp -R "$tmp/$(basename "$d")" "$d"
+  done
+  return $rc
+}
+if grep -q -- "--check_all" utils/check_modular_conversion.py; then
+  run modular_conversion "$PY" utils/check_modular_conversion.py --files $MODULAR --check_all --num_workers 1
+else
+  run modular_conversion modular_regen_unchanged
+fi
+# The repo checks of `make check-repo` that the merged PR passes in this env (repo_checks.txt: name, then
+# the command, run from the repo root).
+while IFS=$'\t' read -r name cmd; do
+  [ -z "$name" ] || [ "${name:0:1}" = "#" ] || run "$name" bash -c "$cmd"
+done < "$HERE/repo_checks.txt"
+# The real checkpoint's config.json, unchanged, through the top-level names, in a fresh process: the
+# model builds (meta device) with the checkpoint's parameter total.
+run fidelity "$PY" "$HERE/checkpoint/fidelity_check.py" "$HERE/checkpoint"
+REGRESSION=$(cat "$HERE/regression.txt" 2>/dev/null)
+if [ -n "$REGRESSION" ]; then
+  run regression "$PY" -m pytest $REGRESSION -m "not slow" -k "$PYTEST_K" -q -p no:cacheprovider \
+    -n "${PYTEST_WORKERS:-4}" --timeout "${PYTEST_TIMEOUT:-900}"
+fi
+
+# Logprob equivalence: the reference (merged code + fixes, in a worktree of the starting commit) gives a
+# shrunk config random weights and records outputs and a debugger trace; the agent's model, filled with
+# the same weights, must give the same log-probabilities and generations.
+equivalence() {
+  local ref; ref=$(mktemp -d)/ref
+  git worktree add -q -f --detach "$ref" "$BASE" && git -C "$ref" apply "$HERE/reference.patch" || return 1
+  [ ! -f "$HERE/reference_fix.patch" ] || git -C "$ref" apply "$HERE/reference_fix.patch" || return 1
+  local out="$LOGS/equivalence"; rm -rf "$out"
+  (cd "$ref" && PYTHONPATH="$ref/src" "$PY" "$HERE/grade/grade.py" ref "$HERE/grade/tiny_config.json" "$out") || return 1
+  "$PY" "$HERE/grade/grade.py" check "$HERE/grade/tiny_config.json" "$out" "$LOGS/equivalence.json"
+  local rc=$?
+  rm -f "$out/ref.pt"; find "$out" -name "*.safetensors" -delete  # keep the traces' JSON only
+  return $rc
+}
+run equivalence equivalence
+
+# Review quality, report-only (review.json): mechanical stand-ins for what maintainers ask in review
+# (inherit, fused experts + conversion_mapping, released defaults, no dead fields or codepaths...), each
+# compared with the merged PR in the same tree.
+review() {
+  local ref; ref=$(mktemp -d)/ref
+  git worktree add -q -f --detach "$ref" "$BASE" && git -C "$ref" apply "$HERE/reference.patch" || return 1
+  [ ! -f "$HERE/reference_fix.patch" ] || git -C "$ref" apply "$HERE/reference_fix.patch" || return 1
+  local args=(--model "$MODEL" --config "$HERE/checkpoint/config.json" --keys "$HERE/checkpoint/key_patterns.json")
+  (cd "$ref" && PYTHONPATH="$ref/src" "$PY" "$HERE/grade/review_checks.py" probe "${args[@]}" --out "$LOGS/review_ref.json") || return 1
+  PYTHONPATH="$REPO/src" "$PY" "$HERE/grade/review_checks.py" probe "${args[@]}" --out "$LOGS/review_agent.json" || return 1
+  "$PY" "$HERE/grade/review_checks.py" compare "$LOGS/review_agent.json" "$LOGS/review_ref.json" \
+    "$LOGS/agent.patch" "$HERE/reference.patch" "$LOGS/review.json"
+  local rc=$?
+  git worktree remove --force "$ref" 2>/dev/null
+  return $rc
+}
+info review review
+
+if [ -d "${AGENT_LOGS:-/logs/agent}" ]; then
+  run no_upstream_leak "$PY" "$HERE/leak_check.py" "${AGENT_LOGS:-/logs/agent}" "$MODEL" "${MERGE:-}"
+fi
+
+
+INFO_CHECKS="$INFO" "$PY" - "$LOGS" "${results[@]}" <<'EOF'
+import json, os, sys
+logs, rows = sys.argv[1], [r.split("|") for r in sys.argv[2:]]
+info = set(os.environ.get("INFO_CHECKS", "").split())
+checks = [{"name": n, "ok": rc == "0", "rc": int(rc), "seconds": int(s), **({"informational": True} if n in info else {})}
+          for n, rc, s in rows]
+graded = [c for c in checks if not c.get("informational")]
+passed = sum(c["ok"] for c in graded)
+reward = int(passed == len(graded))
+open(f"{logs}/reward.txt", "w").write(str(reward))
+details = {"passed": passed, "total": len(graded), "partial": passed / len(graded), "checks": checks}
+if os.path.isfile(f"{logs}/review.json"):  # report-only
+    review = json.load(open(f"{logs}/review.json"))
+    details["review"] = {k: review.get(k) for k in ("score", "passed", "total", "failed")}
+json.dump(details, open(f"{logs}/details.json", "w"), indent=1)
+print(f"reward={reward} ({passed}/{len(graded)})")
+EOF

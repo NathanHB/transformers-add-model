@@ -4,3 +4,11 @@ __pycache__/
 .claude_token
 *.pyc
 .hf_inference_token
+
+# Local data (backed up in the private Hub dataset SaylorTwift/transformers-model-envs-archive)
+data/
+# Bulky history (envs contain reference solutions); docs and scripts are tracked
+legacy/envs_v1/
+legacy/envs_v1_notests/
+legacy/envs_v1_paper/
+legacy/envs_v2/

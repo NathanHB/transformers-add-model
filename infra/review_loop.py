@@ -21,9 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUCKET = "SaylorTwift/transformers-model-envs-jobs"
 DATASET = "SaylorTwift/transformers-add-model"
 HUBPY = os.environ.get("HUBPY", "/usr/bin/python3")  # a Python with huggingface_hub
-OUT = os.path.expanduser("~/repos/transformers-model-envs/data/v2/review_traces/kimi")
-SNAPSHOTS = {"deepseek_v4": "~/repos/transformers-model-envs/work/calib_repos/r01",
-             "minimax_m2": "~/repos/transformers-model-envs/work/calib_repos/r00"}
+OUT = os.path.expanduser("~/repos/transformers-add-model/data/v2/review_traces/kimi")
+SNAPSHOTS = {"deepseek_v4": "~/repos/transformers-add-model/data/calib_repos/r01",
+             "minimax_m2": "~/repos/transformers-add-model/data/calib_repos/r00"}
 
 
 def sh(*cmd, check=True, **kw):

@@ -16,7 +16,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 CACHE = os.path.join(ROOT, ".cache")
-K = os.path.expanduser("~/repos/transformers-model-envs/data/v2/review_traces/kimi")
+K = os.path.expanduser("~/repos/transformers-add-model/data/v2/review_traces/kimi")
 B = f"{K}/blind"
 VENV = {"minimax_m2": "solar_open-tree", "deepseek_v4": "minicpm3-ref", "solar_open": "solar_open-tree",
         "minicpm3": "minicpm3-ref"}

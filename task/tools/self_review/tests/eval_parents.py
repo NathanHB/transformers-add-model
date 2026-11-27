@@ -17,7 +17,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 CACHE = os.path.join(ROOT, ".cache", "transformers")
-K = os.path.expanduser("~/repos/transformers-model-envs/data/v2/review_traces/kimi")
+K = os.path.expanduser("~/repos/transformers-add-model/data/v2/review_traces/kimi")
 B = f"{K}/blind"
 ITEMS = {"parent_choice", "delta_only"}
 

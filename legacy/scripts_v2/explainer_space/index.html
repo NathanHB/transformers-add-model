@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model envs v2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+:root {
+  --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1b16; --muted: #6b665c; --line: #e6e1d6;
+  --accent: #c2410c; --accent-soft: #fff1e6; --ok: #15803d; --ok-soft: #e7f6ec; --bad: #b91c1c; --bad-soft: #fdecec;
+  --code: #f4f1ea; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15140f; --panel: #1e1c17; --ink: #ece8df; --muted: #a39d90; --line: #34312a;
+    --accent: #fb923c; --accent-soft: #3a2414; --ok: #4ade80; --ok-soft: #143221; --bad: #f87171; --bad-soft: #3b1717;
+    --code: #24221c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15140f; --panel: #1e1c17; --ink: #ece8df; --muted: #a39d90; --line: #34312a;
+  --accent: #fb923c; --accent-soft: #3a2414; --ok: #4ade80; --ok-soft: #143221; --bad: #f87171; --bad-soft: #3b1717;
+  --code: #24221c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+code, pre { font-family: var(--mono); font-size: 13px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line); }
+nav .in { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+nav b { margin-right: 10px; }
+nav a { text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 14px; }
+nav a:hover { color: var(--ink); background: var(--code); }
+main { max-width: 1100px; margin: 0 auto; padding: 0 16px 80px; }
+section { padding-top: 48px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 40px 0 12px; letter-spacing: -0.02em; }
+h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.lead { font-size: 18px; color: var(--muted); max-width: 760px; }
+.sub { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
+.goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--code); color: var(--muted); }
+.tag.now { background: var(--accent-soft); color: var(--accent); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.flow { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin-top: 8px; }
+.flow .step { flex: 1 1 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 6px 0; }
+.flow .arrow { align-self: center; color: var(--muted); padding: 0 8px; font-size: 20px; }
+.flow .step b { display: block; margin-bottom: 4px; }
+.flow .step span { color: var(--muted); font-size: 14px; }
+.levels { display: grid; gap: 10px; }
+.level { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: start; background: var(--panel);
+         border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.level.dim { opacity: .62; }
+.level .n { font: 700 22px/1 var(--mono); color: var(--accent); padding-top: 3px; }
+.level h3 { margin: 0; font-size: 16px; }
+.level p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+.level button { white-space: nowrap; }
+button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+         padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
+.explorer { display: grid; grid-template-columns: 300px 1fr; gap: 14px; min-height: 520px; }
+.files { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px; overflow: auto; max-height: 640px; }
+.files .f { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 3px 8px; border-radius: 6px;
+            font: 13px/1.5 var(--mono); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.files .f:hover { background: var(--code); }
+.files .f.sel { background: var(--accent-soft); color: var(--accent); }
+.files .dir { font: 600 12px/1.6 var(--mono); color: var(--muted); padding: 6px 8px 2px; }
+.files .hid { color: var(--muted); }
+.viewer { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.viewer .head { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.viewer .head .p { font: 600 14px var(--mono); }
+.viewer .head .note { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.viewer pre { margin: 0; padding: 14px 16px; overflow: auto; max-height: 560px; background: var(--code); flex: 1; }
+.prose { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 24px; max-height: 720px; overflow: auto; }
+.prose pre { background: var(--code); padding: 10px 12px; border-radius: 8px; overflow: auto; }
+.prose pre code { background: none; padding: 0; }
+.steps { counter-reset: s; display: grid; gap: 8px; }
+.steps .s { display: grid; grid-template-columns: 34px 1fr; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.steps .s::before { counter-increment: s; content: counter(s); font: 700 15px/30px var(--mono); text-align: center; width: 30px; height: 30px;
+                    border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.steps .s b { display: block; }
+.steps .s span { color: var(--muted); font-size: 15px; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+tr:last-child td { border-bottom: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.big { font: 700 28px/1.1 var(--mono); }
+.stat { color: var(--muted); font-size: 13px; }
+.timeline { max-height: 420px; overflow: auto; font: 13px/1.6 var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.timeline div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timeline .t { color: var(--muted); display: inline-block; width: 52px; }
+.timeline .k { display: inline-block; width: 52px; color: var(--accent); }
+.empty { color: var(--muted); padding: 30px; text-align: center; }
+.quote { margin-top: 6px; padding: 6px 10px; border-left: 3px solid var(--line); color: var(--muted); font-size: 14px; }
+.quote .who { font: 600 12px var(--mono); color: var(--ink); margin-right: 6px; }
+.review table td { font-size: 13.5px; }
+.trace { margin-top: 10px; max-height: 80vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.tstep { border-bottom: 1px solid var(--line); padding: 8px 4px; }
+.tmeta { font: 600 12px var(--mono); color: var(--muted); }
+.tthink { color: var(--muted); font-style: italic; font-size: 13.5px; white-space: pre-wrap; margin: 4px 0; }
+.tcall { margin: 4px 0; } .tcall .k { font: 600 12px var(--mono); }
+.tcall pre, .tres pre { white-space: pre-wrap; word-break: break-word; font-size: 12.5px; margin: 4px 0; max-height: 360px; overflow: auto; }
+.tres summary { font: 12px var(--mono); color: var(--muted); cursor: pointer; }
+@media (max-width: 760px) {
+  .explorer, .two { grid-template-columns: 1fr; }
+  .files { max-height: 260px; }
+  .flow .arrow { display: none; }
+  h1 { font-size: 27px; }
+  .level { grid-template-columns: 40px 1fr; }
+  .level button { grid-column: 2; justify-self: start; }
+}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Model envs v2</b>
+  <a href="#idea">Idea</a><a href="#levels">Levels</a><a href="#env">Explore an env</a><a href="#grading">Grading</a><a href="#runs">Runs</a>
+</div></nav>
+<main>
+<section id="idea">
+  <h1>Can an agent add a model to <code>transformers</code>?</h1>
+  <p class="lead">Each environment is the <code>transformers</code> repo just before a real model was added, plus the model's original
+  code. The agent writes the transformers implementation. It wins if its model computes exactly what the original computes.</p>
+  <div class="goals">
+    <div class="card"><span class="tag now">now</span><h3 style="margin-top:8px">1. Add models correctly</h3>
+      <p>From existing reference code (Hub remote code, inference repos, research repos), produce a model with the same log-probabilities.</p></div>
+    <div class="card"><span class="tag">later</span><h3 style="margin-top:8px">2. Add them cleanly</h3>
+      <p>A PR the maintainers barely need to review: the right reuse, the library's conventions, nothing to send back.</p></div>
+  </div>
+  <h2 style="margin-top:36px">One episode</h2>
+  <div class="flow">
+    <div class="step"><b>Start</b><span>transformers at the PR's parent commit, the original code in <code>/app/original</code>, runnable in its own venv.</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Agent works</b><span>Reads and runs the original, writes the modular file, registers the model, compares outputs (debugger).</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Grader</b><span>Builds the reference from the merged PR, gives both models the same random weights, compares log-probs.</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>Reward</b><span>1 if the outputs match and every repo check passes, else 0.</span></div>
+  </div>
+</section>
+
+<section id="levels">
+  <h2>Levels</h2>
+  <p class="sub">Ordered by how far the original code is from transformers. Levels 0–1 had no reference code at all (the vendor wrote
+  the transformers code): they're kept for goal 2.</p>
+  <div class="levels" id="levelList"></div>
+</section>
+
+<section id="env">
+  <h2>Explore an env <span id="envName" class="tag now"></span></h2>
+  <p class="sub">Everything in the environment folder. <code>environment/</code> is what the agent's machine has; <code>tests/</code> is the hidden
+  grader; <code>solution/</code> is the oracle used to validate it. Click a file.</p>
+  <div class="tabs" id="envTabs"></div>
+  <div id="envBody"></div>
+</section>
+
+<section id="grading">
+  <h2>How grading works</h2>
+  <p class="sub">After the agent stops, <code>tests/verify.sh</code> runs these steps. The agent's tests and the maintainers' tests are not used.</p>
+  <div class="steps" id="gradeSteps"></div>
+  <h2 style="margin-top:32px">Is the grader right?</h2>
+  <p class="sub">Before any agent runs, the env must score 0 when nothing is done, 1 with the merged PR, accept an independent correct implementation,
+  and reject a subtly broken one.</p>
+  <div id="validation"></div>
+</section>
+
+<section id="runs">
+  <h2>Runs</h2>
+  <p class="sub">Agent runs on the v2 envs, newest first.</p>
+  <div id="runList"></div>
+</section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = (s) => marked.parse(s || "");
+const kb = (n) => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+let D, envKey, envTab = "files", filePath = null;
+
+function noteFor(path) {
+  if (D.notes[path]) return D.notes[path];
+  const dirs = Object.keys(D.notes).filter((k) => k.endsWith("/") && path.startsWith(k)).sort((a, b) => b.length - a.length);
+  return dirs.length ? D.notes[dirs[0]] : "";
+}
+
+function renderLevels() {
+  $("#levelList").innerHTML = D.levels.map((l) => {
+    const built = !!D.envs[l.model];
+    const status = l.phase === 2 ? '<span class="tag">goal 2 · later</span>' : built ? '<span class="tag ok">built</span>' : '<span class="tag">to build</span>';
+    return `<div class="level ${l.phase === 2 ? "dim" : ""}"><div class="n">L${l.level}</div>
+      <div><h3>${esc(l.name)} <code>${esc(l.model)}</code> ${status}</h3>
+      <p><b>Starts from:</b> ${esc(l.source)}</p><p>${esc(l.why)} · <a href="https://github.com/huggingface/transformers/pull/${l.pr}" target="_blank">PR #${l.pr}</a></p></div>
+      ${built ? `<button onclick="openEnv('${l.model}')">Explore</button>` : ""}</div>`;
+  }).join("");
+}
+
+function openEnv(m, scroll = true) {
+  envKey = m; filePath = null;
+  renderEnv();
+  if (scroll) $("#env").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderEnv() {
+  const e = D.envs[envKey];
+  if (!e) { $("#envBody").innerHTML = '<div class="empty">No env built yet.</div>'; return; }
+  const l = D.levels.find((x) => x.model === envKey);
+  $("#envName").textContent = `L${l.level} · ${l.name}`;
+  const tabs = [["files", "Files"], ["prompt", "The prompt"], ["meta", "Where it comes from"]];
+  $("#envTabs").innerHTML = tabs.map(([k, t]) => `<button class="${envTab === k ? "on" : ""}" onclick="envTab='${k}';renderEnv()">${t}</button>`).join("");
+  if (envTab === "prompt") {
+    $("#envBody").innerHTML = `<div class="prose">${md(e.contents["instruction.md"])}</div>`;
+  } else if (envTab === "meta") {
+    const m = e.metadata;
+    const rows = [["PR", `<a href="${esc(m.pr_url)}" target="_blank">#${m.pr} ${esc(m.title)}</a> by ${esc(m.author)}`],
+      ["Merged", esc(m.merged_at)], ["Agent starts from (parent commit)", `<code>${esc(m.parent_commit)}</code>`],
+      ["Reference (merge commit)", `<code>${esc(m.merge_commit)}</code>`],
+      ["Original code", esc(m.original?.about || "")], ["Hub repo", m.hub ? `<code>${esc(m.hub.repo)}</code> @ <code>${esc(m.hub.revision.slice(0, 12))}</code>` : "—"],
+      ["Shared code the PR changed", (m.shared_code_changed || []).map((x) => `<code>${esc(x)}</code>`).join(", ") || "—"]];
+    $("#envBody").innerHTML = `<table>${rows.map(([k, v]) => `<tr><th style="width:240px">${k}</th><td>${v}</td></tr>`).join("")}</table>`;
+  } else {
+    if (!filePath) filePath = "instruction.md";
+    let last = "", list = "";
+    for (const f of e.files) {
+      const dir = f.path.includes("/") ? f.path.slice(0, f.path.lastIndexOf("/") + 1) : "";
+      if (dir !== last) { list += `<div class="dir">${esc(dir || "./")}</div>`; last = dir; }
+      const name = f.path.slice(dir.length);
+      const hid = f.path.startsWith("tests/") || f.path.startsWith("solution/");
+      list += `<button class="f ${hid ? "hid" : ""} ${f.path === filePath ? "sel" : ""}" title="${esc(f.path)}" onclick="filePath='${esc(f.path)}';renderEnv()">${hid ? "🔒 " : ""}${esc(name)}</button>`;
+    }
+    const f = e.files.find((x) => x.path === filePath);
+    const body = e.contents[filePath];
+    const view = body == null ? `<div class="empty">${kb(f.size)}, not shown (large or binary).</div>`
+      : filePath.endsWith(".md") ? `<div class="prose" style="border:0;border-radius:0;max-height:560px">${md(body)}</div>` : `<pre>${esc(body)}</pre>`;
+    $("#envBody").innerHTML = `<div class="explorer"><div class="files">${list}</div>
+      <div class="viewer"><div class="head"><div class="p">${esc(filePath)} <span class="stat">${kb(f.size)}</span></div>
+      <div class="note">${esc(noteFor(filePath)) || "&nbsp;"}</div></div>${view}</div></div>`;
+  }
+}
+
+function renderGrading() {
+  $("#gradeSteps").innerHTML = D.grading.map((g) => `<div class="s"><div><b>${esc(g.title)}</b><span>${md(g.body).replace(/<\/?p>/g, "")}</span></div></div>`).join("");
+  $("#validation").innerHTML = Object.entries(D.envs).map(([m, e]) => e.validation.length ? `<table>
+    <tr><th>${esc(m)}: case</th><th>Result</th><th></th></tr>
+    ${e.validation.map((v) => `<tr><td>${esc(v.case)}</td><td>${esc(v.result)}</td><td>${v.ok ? '<span class="tag ok">as expected</span>' : '<span class="tag bad">wrong</span>'}</td></tr>`).join("")}
+  </table>` : "").join("");
+}
+
+// Goal 2 preview: the agent's PR next to the merged one, and what the maintainers said about the same issues.
+function reviewBlock(v) {
+  return `<div class="review">
+    <h3 style="margin:22px 0 4px">Would a reviewer merge it? <span class="tag">goal 2</span></h3>
+    <p class="stat" style="font-size:15px;margin:0 0 12px">${esc(v.summary)}</p>
+    <table><tr><th style="width:190px"></th><th>Agent</th><th>Merged PR</th></tr>
+      ${v.comparison.map(([k, a, p]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(a)}</td><td>${esc(p)}</td></tr>`).join("")}</table>
+    <p style="margin:18px 0 8px"><b>What a reviewer would say</b>, next to what maintainers actually said on the PR about the same thing:</p>
+    <div class="steps">${v.comments.map((c) => `<div class="s"><div><b>${md(c.issue).replace(/<\/?p>/g, "")}</b>
+      ${c.said.map(([who, q]) => `<div class="quote"><span class="who">${esc(who)}</span> “${esc(q)}”</div>`).join("")}</div></div>`).join("")}</div>
+    <div class="card" style="margin-top:12px;border-color:var(--accent)"><h3>Easy to miss</h3><p>${md(v.missed).replace(/<\/?p>/g, "")}</p></div>
+    <p class="stat" style="font-size:14px;margin-top:10px"><b>Fine as is:</b> ${esc(v.fine)}</p>
+  </div>`;
+}
+
+function judgeBlock(j) {
+  const order = { blocking: 0, major: 1, nit: 2 };
+  const issues = j.issues.slice().sort((a, b) => (order[a.severity] ?? 3) - (order[b.severity] ?? 3));
+  return `<div class="review">
+    <h3 style="margin:22px 0 4px">Review judge <span class="tag">goal 2 · report-only</span></h3>
+    <p class="stat" style="font-size:15px;margin:0 0 10px">Review load <b>${j.load}</b> (blocking ${j.by_severity.blocking} ×4, major ${j.by_severity.major} ×2, nit ${j.by_severity.nit} ×0.5)
+      · estimated review rounds ${esc(String(j.rounds ?? "?"))}. One LLM judgment with read access to the starting commit; noisy by a few points.</p>
+    <details><summary><b>Every issue the judge raised (${issues.length})</b></summary>
+      <table>${issues.map((i) => `<tr><td style="width:90px"><span class="tag ${i.severity === "nit" ? "" : "bad"}">${esc(i.severity)}</span></td>
+        <td><b>${esc(i.item)}</b> · <code>${esc(i.where || "")}</code><br>${esc(i.what)}<br><span class="stat">Instead: ${esc(i.instead || "")}</span></td></tr>`).join("")}</table>
+    </details></div>`;
+}
+
+function traceHtml(r) {
+  const ts = (t) => t == null ? "" : Math.floor(t / 60) + "m" + String(t % 60).padStart(2, "0");
+  return r.trace.map((s) => `<div class="tstep">
+    <div class="tmeta">${ts(s.t)} · ${esc(s.source || "")}</div>
+    ${s.reasoning ? `<div class="tthink">${esc(s.reasoning)}</div>` : ""}
+    ${s.message ? `<div class="prose">${md(s.message)}</div>` : ""}
+    ${s.calls.map((c) => `<div class="tcall"><span class="k">${esc(c.tool)}</span><pre>${esc(c.args)}</pre></div>`).join("")}
+    ${s.results.map((x) => `<details class="tres"><summary>result</summary><pre>${esc(x)}</pre></details>`).join("")}
+  </div>`).join("");
+}
+
+function openTrace(el, i) {
+  if (el.open && !el.dataset.done) { el.querySelector(".trace").innerHTML = traceHtml(RUNS[i]); el.dataset.done = 1; }
+}
+
+let RUNS = [];
+function renderRuns() {
+  if (!D.runs.length) { $("#runList").innerHTML = '<div class="empty">No runs yet.</div>'; return; }
+  RUNS = D.runs.slice().sort((a, b) => (b.run > a.run) - (b.run < a.run) || (a.env > b.env) - (a.env < b.env));
+  $("#runList").innerHTML = RUNS.map((r, i) => {
+    const eq = r.equivalence || {};
+    const lp = eq.logprobs?.max_abs, pad = eq.logprobs_padded?.row1_real?.max_abs;
+    const failed = r.checks.filter((c) => !c.ok);
+    const cost = r.cost_usd != null ? ` · $${r.cost_usd}` : "";
+    const tok = r.tokens?.prompt ? ` · ${(r.tokens.prompt / 1e6).toFixed(1)}M prompt tokens (${Math.round(100 * (r.tokens.cached || 0) / r.tokens.prompt)}% cached), ${(r.tokens.completion / 1e3).toFixed(0)}k completion` : "";
+    return `<div class="card" style="margin-bottom:14px">
+      <h3>${esc(r.run)} · ${esc(r.env)} · ${esc(r.agent)} (${esc(r.model)})</h3>
+      <div class="two" style="margin:14px 0">
+        <div><div class="big" style="color:var(--${r.reward ? "ok" : "bad"})">reward ${r.reward}</div>
+          <div class="stat">${r.reward_note ? esc(r.reward_note) + " · " : ""}${r.minutes} min${cost} · ${r.tool_calls.length} tool calls${tok}
+            · ${r.checks.length - failed.length}/${r.checks.length} graded checks pass${r.review_checks ? ` · review checks ${r.review_checks.passed}/${r.review_checks.total}` : ""}</div></div>
+        <div><div class="big">${lp == null ? "—" : lp.toExponential(1)}</div><div class="stat">max log-prob difference with the reference
+          (left-padded row: ${pad == null ? "—" : pad.toExponential(1)}) · generation ${eq.generation_equal && eq.generation_equal_without_cache ? "identical" : "differs"}
+          · first differing module: ${esc(eq.first_divergence?.module || "none")}${eq.error ? " · error: " + esc(String(eq.error).slice(-160)) : ""}</div></div>
+      </div>
+      <p style="color:var(--ink)"><b>What happened</b></p><ul>${r.notes.map((n) => `<li>${md(n).replace(/<\/?p>/g, "")}</li>`).join("")}</ul>
+      <p><b>Checks</b> ${r.checks.map((c) => `<span class="tag ${c.ok ? "ok" : "bad"}">${esc(c.name)}</span>`).join(" ")}</p>
+      ${r.review ? reviewBlock(r.review) : ""}
+      ${r.judge ? judgeBlock(r.judge) : ""}
+      <p><b>Files the agent changed</b><br>${r.files.map((f) => `<code>${esc(f)}</code>`).join(" ")}</p>
+      <details><summary><b>Every tool call</b></summary><div class="timeline">${r.tool_calls.map((c) =>
+        `<div><span class="t">${c.t == null ? "" : Math.floor(c.t / 60) + "m" + String(c.t % 60).padStart(2, "0")}</span><span class="k">${esc(c.tool)}</span>${esc(c.what)}</div>`).join("")}</div></details>
+      <details><summary><b>The agent's final message</b></summary><div class="prose" style="margin-top:8px">${md(r.final_message)}</div></details>
+      ${r.trace ? `<details ontoggle="openTrace(this, ${i})"><summary><b>Full trace (${r.trace.length} steps: reasoning, messages, tool calls, results)</b></summary><div class="trace"></div></details>` : ""}
+    </div>`;
+  }).join("");
+}
+
+fetch("data.json").then((r) => r.json()).then((d) => {
+  D = d;
+  renderLevels(); renderGrading(); renderRuns();
+  const first = D.levels.find((l) => D.envs[l.model]);
+  if (first) openEnv(first.model, false);
+});
+</script>
+</body>
+</html>

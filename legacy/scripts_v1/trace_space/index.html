@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Env Traces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --panel-2: #f1f1ee; --line: #e4e3df; --line-2: #d6d5d0;
+  --text: #1c1c1a; --muted: #6b6a65; --faint: #9a9993;
+  --accent: #4f46e5; --accent-soft: #eef0ff;
+  --ok: #15803d; --ok-soft: #e7f6ec; --bad: #c2410c; --bad-soft: #fdeee6; --na: #c9c8c2;
+  --code-bg: #f6f6f3; --add: #e6f6ea; --add-t: #116329; --del: #fdecec; --del-t: #a1201c; --hunk: #eef0ff;
+  --t-bash: #4f46e5; --t-read: #0e7490; --t-write: #b45309; --t-monitor: #7c3aed; --t-other: #6b7280;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1013; --panel: #16171b; --panel-2: #1c1d22; --line: #26272d; --line-2: #33343b;
+    --text: #e8e8ea; --muted: #9a9ba3; --faint: #6c6d75;
+    --accent: #8b85ff; --accent-soft: #23224a;
+    --ok: #4ade80; --ok-soft: #13291c; --bad: #fb923c; --bad-soft: #33200f; --na: #3a3b42;
+    --code-bg: #121317; --add: #0f2a18; --add-t: #86efac; --del: #34141a; --del-t: #fca5a5; --hunk: #1d1c3d;
+    --t-bash: #8b85ff; --t-read: #22d3ee; --t-write: #fbbf24; --t-monitor: #c084fc; --t-other: #9ca3af;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1013; --panel: #16171b; --panel-2: #1c1d22; --line: #26272d; --line-2: #33343b;
+  --text: #e8e8ea; --muted: #9a9ba3; --faint: #6c6d75;
+  --accent: #8b85ff; --accent-soft: #23224a;
+  --ok: #4ade80; --ok-soft: #13291c; --bad: #fb923c; --bad-soft: #33200f; --na: #3a3b42;
+  --code-bg: #121317; --add: #0f2a18; --add-t: #86efac; --del: #34141a; --del-t: #fca5a5; --hunk: #1d1c3d;
+  --t-bash: #8b85ff; --t-read: #22d3ee; --t-write: #fbbf24; --t-monitor: #c084fc; --t-other: #9ca3af;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--text); font: 14px/1.5 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; }
+a { color: var(--accent); text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+.eq { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 20px; font-variant-numeric: tabular-nums; }
+.eqk { color: var(--muted); }
+/* shell */
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: 56px 1fr; height: 100%; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.brand { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.brand span { color: var(--muted); font-weight: 500; }
+.runs { display: flex; gap: 4px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+.runs button { padding: 6px 12px; border-radius: 8px; color: var(--muted); white-space: nowrap; font-weight: 500; }
+.runs button:hover { background: var(--panel-2); color: var(--text); }
+.runs button.on { background: var(--accent-soft); color: var(--accent); }
+.theme { padding: 6px 10px; border-radius: 8px; color: var(--muted); }
+.theme:hover { background: var(--panel-2); }
+
+aside { border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+.side-top { padding: 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
+.search { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; outline: none; }
+.search:focus { border-color: var(--accent); }
+.seg { display: flex; background: var(--panel-2); border-radius: 8px; padding: 2px; }
+.seg button { flex: 1; padding: 4px 0; border-radius: 6px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.seg button.on { background: var(--panel); color: var(--text); box-shadow: var(--shadow); }
+.list { overflow-y: auto; flex: 1; padding: 6px; }
+.item { display: grid; grid-template-columns: 10px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.item:hover { background: var(--panel-2); }
+.item.on { background: var(--accent-soft); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--na); }
+.dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); }
+.item .name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .why { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .meta { color: var(--faint); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+
+main { overflow-y: auto; overflow-x: hidden; min-height: 0; min-width: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 28px 80px; }
+h1 { font-size: 24px; letter-spacing: -.02em; margin: 0; }
+h2 { font-size: 15px; margin: 32px 0 12px; letter-spacing: -.01em; }
+.sub { color: var(--muted); margin-top: 4px; }
+
+/* tiles + chips */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+.tile .k { color: var(--muted); font-size: 12px; font-weight: 500; }
+.tile .v { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.tile .v small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; border: 1px solid var(--line); background: var(--panel); }
+.chip.ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+.chip.bad { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; vertical-align: middle; margin-left: 10px; }
+.badge.ok { color: var(--ok); background: var(--ok-soft); } .badge.bad { color: var(--bad); background: var(--bad-soft); }
+.note { color: var(--muted); font-size: 12.5px; margin-left: 8px; vertical-align: middle; }
+.callout { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+.callout.bad { border-left-color: var(--bad); }
+.callout .k { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.callout pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+/* matrix */
+.matrix { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; box-shadow: var(--shadow); }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 7px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; position: sticky; top: 0; background: var(--panel); }
+th.c, td.c { text-align: center; padding: 7px 4px; white-space: normal; min-width: 52px; }
+tbody tr { cursor: pointer; } tbody tr:hover td { background: var(--panel-2); }
+tr:last-child td { border-bottom: 0; }
+.cell { display: inline-block; width: 18px; height: 18px; border-radius: 5px; background: var(--na); opacity: .5; }
+.cell.ok { background: var(--ok); opacity: .85; } .cell.bad { background: var(--bad); opacity: 1; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.bars { display: flex; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+.bar { display: grid; grid-template-columns: 180px 1fr 40px; gap: 12px; align-items: center; font-size: 13px; }
+.bar .track { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--bad); border-radius: 999px; }
+.bar .n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* activity strip */
+.strip { position: relative; height: 34px; margin-top: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.strip i { position: absolute; top: 7px; width: 3px; height: 20px; border-radius: 2px; cursor: pointer; opacity: .8; }
+.strip i:hover { opacity: 1; transform: scaleY(1.15); }
+.legend { display: flex; gap: 14px; margin-top: 8px; color: var(--muted); font-size: 12px; flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+
+/* tabs */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-top: 28px; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+.tabs button { padding: 10px 14px; color: var(--muted); font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
+.tabs .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.tabs .tools #tq { padding: 5px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--text); font: inherit; font-size: 13px; width: 200px; outline: none; }
+.tabs .tools label { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* trace */
+.trace { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.step { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
+.step > div { min-width: 0; }
+.step .time { color: var(--faint); font-size: 12px; padding-top: 10px; text-align: right; font-variant-numeric: tabular-nums; }
+.msg { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; white-space: pre-wrap; word-break: break-word; box-shadow: var(--shadow); }
+.msg.think { color: var(--muted); font-style: italic; }
+.call { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.call + .call, .msg + .call { margin-top: 6px; }
+.call-h { display: flex; gap: 10px; align-items: center; padding: 8px 12px; cursor: pointer; }
+.call-h:hover { background: var(--panel-2); }
+.tool { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 6px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); flex: none; }
+.call-h .summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); flex: 1; }
+.call-h .chev { color: var(--faint); transition: transform .15s; flex: none; }
+.call.open .chev { transform: rotate(90deg); }
+.call-b { display: none; border-top: 1px solid var(--line); }
+.call.open .call-b { display: block; }
+.code { margin: 0; padding: 10px 14px; background: var(--code-bg); white-space: pre-wrap; word-break: break-word; max-height: 420px; overflow: auto; }
+.code.out { color: var(--muted); border-top: 1px dashed var(--line); }
+.lbl { font-size: 11px; color: var(--faint); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: 8px 14px 0; background: var(--code-bg); }
+mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: inherit; border-radius: 2px; }
+.flash { animation: flash 1.2s; } @keyframes flash { from { box-shadow: 0 0 0 3px var(--accent); } to { box-shadow: 0 0 0 3px transparent; } }
+
+/* diff */
+.files { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.file { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.file-h { display: flex; gap: 10px; align-items: center; padding: 9px 12px; cursor: pointer; font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
+.file-h:hover { background: var(--panel-2); }
+.file-h .p { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.add-n { color: var(--add-t); } .del-n { color: var(--del-t); }
+.file { min-width: 0; }
+.file-b { display: none; border-top: 1px solid var(--line); overflow-x: auto; }
+.file.open .file-b { display: block; }
+.dl { font-family: "JetBrains Mono", monospace; font-size: 12px; white-space: pre; padding: 0 14px; line-height: 1.6; }
+.dl.a { background: var(--add); color: var(--add-t); } .dl.d { background: var(--del); color: var(--del-t); } .dl.h { background: var(--hunk); color: var(--muted); }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+.prompt { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; white-space: pre-wrap; margin-top: 16px; }
+.fails { margin: 8px 0 0; padding: 0; list-style: none; }
+.fails li { font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); word-break: break-all; }
+
+.menu { display: none; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .tabs .tools label { display: none; }
+  aside { display: none; position: fixed; inset: 56px 0 0 0; z-index: 5; }
+  aside.show { display: flex; }
+  .menu { display: block; padding: 6px 10px; border-radius: 8px; }
+  .wrap { padding: 20px 16px 60px; }
+  .brand span { display: none; }
+  .tabs .tools #tq { width: 120px; }
+  .bar { grid-template-columns: 110px 1fr 30px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="menu" id="menu" aria-label="Envs">☰</button>
+    <div class="brand">Model Env Traces <span>· transformers-model-envs</span></div>
+    <nav class="runs" id="runs"></nav>
+    <button class="theme" id="theme" title="Toggle theme">◐</button>
+  </header>
+  <aside id="side">
+    <div class="side-top">
+      <input class="search" id="q" placeholder="Filter envs…">
+      <div class="seg" id="seg"><button data-f="all" class="on">All</button><button data-f="pass">Pass</button><button data-f="fail">Fail</button></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <main id="main"><div class="wrap"><div class="empty">Loading…</div></div></main>
+</div>
+<!--DATA-->
+<script>
+const CHECKS = ["pytest", "regression", "modular_exists", "modular_conversion", "copies", "dummies", "inits", "fidelity", "equivalence", "no_upstream_leak"];
+const CHECK_LABEL = { pytest: "Given tests", regression: "Regression", modular_exists: "Modular file", modular_conversion: "Modular sync", copies: "Copies", dummies: "Dummies", inits: "Inits", fidelity: "Held-out params", equivalence: "Same outputs", no_upstream_leak: "No leak" };
+const VARIANT = { base: "base variant: maintainers' tests given", paper: "paper variant: paper + given tests, held-out parameter count",
+  notests: "no-tests variant: writes its own tests, graded on matching the reference's outputs (maintainers' tests report-only)" };
+const fmtRel = x => x == null ? "–" : x === 0 ? "0" : x.toExponential(1);
+const yn = v => v === true ? "yes" : v === false ? "no" : "–";
+// Artifacts only pass plain "#name" hashes: letters, digits and hyphens.
+const slug = s => String(s).replace(/[^A-Za-z0-9-]/g, "-");
+const hashOf = (r, t) => "#" + slug(r) + (t ? "--" + slug(t) : "");
+const TOOL_C = n => ({ bash: "--t-bash", read: "--t-read", write: "--t-write", edit: "--t-write", multiedit: "--t-write", monitor: "--t-monitor" })[(n || "").toLowerCase()] || "--t-other";
+const S = { index: null, run: null, trial: null, data: null, filter: "all", q: "", tab: "trace", tq: "", openAll: false };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const fmtMin = m => m == null ? "–" : m < 60 ? `${Math.round(m)}m` : `${Math.floor(m / 60)}h ${String(Math.round(m % 60)).padStart(2, "0")}m`;
+const fmtT = s => s == null ? "" : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const fmtUsd = c => c == null ? "–" : `$${c.toFixed(2)}`;
+const fmtK = n => n == null ? "–" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : n;
+const failed = t => Object.entries(t.checks || {}).filter(([, v]) => !v).map(([k]) => k);
+const why = t => t.running ? "running" : t.reward === 1 ? "all checks pass" : t.exception && !failed(t).length ? t.exception : failed(t).map(k => CHECK_LABEL[k] || k).join(", ") || t.exception || "no grade";
+const median = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+
+try { const th = localStorage.getItem("theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+$("theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", document.documentElement.dataset.theme); } catch (e) {}
+};
+$("menu").onclick = () => $("side").classList.toggle("show");
+$("q").oninput = e => { S.q = e.target.value.toLowerCase(); renderList(); };
+$("seg").onclick = e => { const f = e.target.dataset.f; if (!f) return; S.filter = f; [...$("seg").children].forEach(b => b.classList.toggle("on", b.dataset.f === f)); renderList(); };
+
+const run = () => S.index.runs.find(r => r.run === S.run);
+
+function renderRuns() {
+  $("runs").innerHTML = S.index.runs.map(r => {
+    const n = r.trials.length, p = r.trials.filter(t => t.reward === 1).length;
+    return `<button class="${r.run === S.run ? "on" : ""}" data-r="${esc(r.run)}">${esc(r.label)} <span style="opacity:.6">${p}/${n}</span></button>`;
+  }).join("");
+  $("runs").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = hashOf(b.dataset.r); };
+}
+
+function renderList() {
+  const r = run(); if (!r) return;
+  const items = r.trials.filter(t => (S.filter === "all" || (S.filter === "pass") === (t.reward === 1)) && (!S.q || t.model.toLowerCase().includes(S.q)));
+  $("list").innerHTML = `<div class="item ${S.trial ? "" : "on"}" data-t=""><span></span><div class="name">Run overview</div><div class="meta">${r.trials.length}</div></div>` +
+    items.map(t => `<div class="item ${t.trial === S.trial ? "on" : ""}" data-t="${esc(t.trial)}">
+      <span class="dot ${t.reward === 1 ? "ok" : t.running ? "" : "bad"}"></span>
+      <div style="min-width:0"><div class="name">${esc(t.model)}</div><div class="why">${esc(why(t))}</div></div>
+      <div class="meta">${fmtMin(t.agent_min)}<br>${fmtUsd(t.cost)}</div></div>`).join("");
+  $("list").onclick = e => { const it = e.target.closest(".item"); if (!it) return; $("side").classList.remove("show"); location.hash = hashOf(S.run, it.dataset.t || ""); };
+}
+
+function renderOverview() {
+  const r = run(), T = r.trials, n = T.length, pass = T.filter(t => t.reward === 1).length;
+  const orig = T.filter(t => t.reward_orig === 1).length;
+  const cols = CHECKS.filter(c => T.some(t => c in (t.checks || {})));
+  const causes = {};
+  T.forEach(t => { if (t.reward !== 1 && !t.running) (failed(t).length ? failed(t) : [t.exception || "no grade"]).forEach(k => causes[k] = (causes[k] || 0) + 1); });
+  const maxC = Math.max(1, ...Object.values(causes));
+  const nt = T[0]?.variant === "notests";
+  const given = nt ? T.filter(t => t.info && t.info.pytest).length : T.filter(t => t.checks && t.checks.pytest).length;
+  const ownTests = t => t.agent_tests?.own ? `${t.agent_tests.own.passed}/${t.agent_tests.own.passed + t.agent_tests.own.failed}` : "–";
+  const sorted = [...T].sort((a, b) => (b.reward === 1) - (a.reward === 1) || a.model.localeCompare(b.model));
+  $("main").innerHTML = `<div class="wrap">
+    <h1>${esc(r.label)}</h1>
+    <div class="sub">${esc(T[0]?.agent_model || "")} · ${esc(VARIANT[T[0]?.variant] || "")} · built ${esc(S.index.built)}</div>
+    <div class="tiles">
+      <div class="tile"><div class="k">Pass</div><div class="v">${pass}<small>/${n}</small></div></div>
+      <div class="tile"><div class="k">Pass rate</div><div class="v">${Math.round(100 * pass / n)}%</div></div>
+      <div class="tile"><div class="k">${nt ? "Maintainers' tests pass" : "Given tests pass"}</div><div class="v">${given}<small>/${n}</small></div></div>
+      <div class="tile"><div class="k">Median agent time</div><div class="v">${fmtMin(median(T.map(t => t.agent_min)))}</div></div>
+      <div class="tile"><div class="k">Total cost</div><div class="v">${fmtUsd(T.reduce((s, t) => s + (t.cost || 0), 0))}</div></div>
+    </div>
+    ${orig !== pass ? `<div class="callout"><div class="k">Re-graded</div>The job scored ${orig}/${n}. The leak check then counted checkpoint ids written into the code (auto_docstring, doc examples); the current check only counts them in calls that don't write files.</div>` : ""}
+    ${Object.keys(causes).length ? `<h2>Why runs fail</h2><div class="bars">${Object.entries(causes).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+      `<div class="bar"><span>${esc(CHECK_LABEL[k] || k)}</span><div class="track"><div class="fill" style="width:${100 * v / maxC}%"></div></div><span class="n">${v}</span></div>`).join("")}</div>` : ""}
+    <h2>Checks per env</h2>
+    <div class="matrix"><table><thead><tr><th>Env</th>${cols.map(c => `<th class="c" title="${c}">${esc(CHECK_LABEL[c] || c)}</th>`).join("")}<th class="c">${nt ? "Own tests" : "Tests"}</th>${nt ? `<th style="text-align:right">Logits rel</th>` : ""}<th style="text-align:right">Time</th><th style="text-align:right">Cost</th></tr></thead>
+    <tbody>${sorted.map(t => `<tr data-t="${esc(t.trial)}"><td><span class="dot ${t.reward === 1 ? "ok" : "bad"}" style="display:inline-block;margin-right:8px"></span>${esc(t.model)}</td>
+      ${cols.map(c => { const v = (t.checks || {})[c]; return `<td class="c"><span class="cell ${v === true ? "ok" : v === false ? "bad" : ""}" title="${c}: ${v ?? "n/a"}"></span></td>`; }).join("")}
+      <td class="num">${nt ? ownTests(t) : t.tests ? `${t.tests.passed}/${t.tests.tests - t.tests.skipped}` : "–"}</td>${nt ? `<td class="num">${fmtRel(t.eq?.logits)}</td>` : ""}
+      <td class="num">${fmtMin(t.agent_min)}</td><td class="num">${fmtUsd(t.cost)}</td></tr>`).join("")}</tbody></table></div>
+  </div>`;
+  $("main").querySelector("tbody").onclick = e => { const tr = e.target.closest("tr"); if (tr) location.hash = hashOf(S.run, tr.dataset.t); };
+  $("main").scrollTop = 0;
+}
+
+function summary(c) {
+  const a = c.args || {};
+  if (typeof a === "string") return a.split("\n")[0];
+  return (a.description || a.command || a.file_path || a.pattern || a.url || a.query || JSON.stringify(a)).split("\n")[0];
+}
+function hl(s) {
+  const t = esc(s);
+  if (!S.tq) return t;
+  const q = esc(S.tq).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return t.replace(new RegExp(q, "gi"), m => `<mark>${m}</mark>`);
+}
+function md(s) { return hl(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`\n]+)`/g, "<code>$1</code>"); }
+
+function renderTrace(d) {
+  const q = S.tq.toLowerCase();
+  const steps = (d.steps || []).map((s, i) => ({ ...s, i })).filter(s => !q || JSON.stringify(s).toLowerCase().includes(q));
+  if (!steps.length) return `<div class="empty">${d.steps ? "No step matches." : "No trajectory for this trial."}</div>`;
+  return `<div class="trace">${steps.map(s => `<div class="step" id="s${s.i}"><div class="time">+${fmtT(s.t)}</div><div>
+    ${s.think ? `<div class="msg think">${md(s.think)}</div>` : ""}
+    ${s.text ? `<div class="msg">${md(s.text)}</div>` : ""}
+    ${s.calls.map(c => {
+      const a = c.args || {}, open = S.openAll || (q && JSON.stringify(c).toLowerCase().includes(q));
+      const body = typeof a === "string" ? a : a.command ?? a.content ?? (a.old_string != null ? `--- old\n${a.old_string}\n+++ new\n${a.new_string}` : JSON.stringify(a, null, 2));
+      const head = typeof a === "object" && (a.file_path && a.command == null) ? `<div class="lbl">${esc(a.file_path)}</div>` : "";
+      return `<div class="call ${open ? "open" : ""}" style="--c:var(${TOOL_C(c.name)})"><div class="call-h"><span class="tool">${esc(c.name)}</span><span class="summary mono">${hl(summary(c))}</span><span class="chev">›</span></div>
+        <div class="call-b">${head}<pre class="code">${hl(body)}</pre>${c.out ? `<div class="lbl">Output</div><pre class="code out">${hl(c.out)}</pre>` : ""}</div></div>`;
+    }).join("")}</div></div>`).join("")}</div>`;
+}
+
+function renderDiff(d) {
+  if (!d.patch) return `<div class="empty">No patch recorded.</div>`;
+  const files = [];
+  d.patch.split("\n").forEach(l => {
+    if (l.startsWith("diff --git")) files.push({ path: l.replace(/^diff --git a\/(.+?) b\/.*$/, "$1"), lines: [], add: 0, del: 0 });
+    else if (files.length) {
+      const f = files[files.length - 1];
+      if (/^(index |--- |\+\+\+ |new file|deleted file|similarity|rename )/.test(l)) return;
+      f.lines.push(l); if (l[0] === "+") f.add++; else if (l[0] === "-") f.del++;
+    }
+  });
+  const big = f => f.add + f.del > 600;
+  return `<div class="sub" style="margin-top:16px">${files.length} files · <span class="add-n">+${files.reduce((s, f) => s + f.add, 0)}</span> <span class="del-n">−${files.reduce((s, f) => s + f.del, 0)}</span></div>
+    <div class="files">${files.map(f => `<div class="file ${f.path.includes("/models/" + d.model + "/modular_") ? "open" : ""}"><div class="file-h"><span class="p">${esc(f.path)}</span><span class="add-n">+${f.add}</span><span class="del-n">−${f.del}</span></div>
+    <div class="file-b">${(big(f) ? f.lines.slice(0, 600) : f.lines).map(l => `<div class="dl ${l[0] === "+" ? "a" : l[0] === "-" ? "d" : l.startsWith("@@") ? "h" : ""}">${esc(l) || " "}</div>`).join("")}${big(f) ? `<div class="dl h">… ${f.lines.length - 600} more lines</div>` : ""}</div></div>`).join("")}</div>`;
+}
+
+function eqBox(d) {
+  const e = d.eq; if (!e) return "";
+  const row = (k, v) => `<div><span class="eqk">${k}</span> ${v}</div>`;
+  return `<div class="callout ${e.ok ? "" : "bad"}"><div class="k">Output equivalence with the reference ${e.ok ? "· match" : "· no match"}</div>
+    <div class="eq">${row("Logits (relative diff)", fmtRel(e.logits))}${row("Padded batch", fmtRel(e.padded))}${row("Argmax agreement", e.argmax == null ? "–" : Math.round(100 * e.argmax) + "%")}
+    ${row("Greedy generation, cached", yn(e.gen))}${row("Greedy generation, no cache", yn(e.gen_nocache))}
+    ${row("Reference weights left unused", e.unused)}${row("Agent weights left unfilled", e.unfilled)}${row("Renamed to match", e.renamed)}</div>
+    ${e.error ? `<pre>${esc(e.error)}</pre>` : ""}</div>`;
+}
+
+function renderGrading(d) {
+  return `${d.pytest_summary ? `<div class="callout"><div class="k">pytest</div><pre>${esc(d.pytest_summary)}</pre></div>` : ""}
+    ${d.pytest_fail?.length ? `<h2>Failing tests</h2><ul class="fails">${d.pytest_fail.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+    ${d.exception ? `<div class="callout bad"><div class="k">${esc(d.exception)}</div><pre>${esc(d.exception_msg)}</pre></div>` : ""}
+    ${d.leak_hits ? `<div class="callout bad"><div class="k">Leak check hits</div><pre>${esc(d.leak_hits)}</pre></div>` : ""}
+    <h2>Checks</h2><div class="chips">${Object.entries(d.checks || {}).map(([k, v]) => `<span class="chip ${v ? "ok" : "bad"}">${v ? "✓" : "✕"} ${esc(CHECK_LABEL[k] || k)}</span>`).join("")}</div>
+    ${d.info && Object.keys(d.info).length ? `<h2>Report-only</h2><div class="chips">${Object.entries(d.info).map(([k, v]) => `<span class="chip">${v ? "✓" : "✕"} ${k === "pytest" ? "Maintainers' tests" : esc(k)}</span>`).join("")}</div>` : ""}
+    ${d.agent_tests ? `<h2>The agent's own tests</h2><div class="sub">On its code: ${d.agent_tests.own ? `${d.agent_tests.own.passed} passed, ${d.agent_tests.own.failed} failed` : "–"} · on the reference implementation: ${d.agent_tests.reference ? `${d.agent_tests.reference.passed} passed, ${d.agent_tests.reference.failed} failed` : "–"}</div>` : ""}
+    ${d.visible ? `<div class="sub" style="margin-top:12px">Given test files present at grading: ${esc(d.visible)}</div>` : ""}`;
+}
+
+function renderTab() {
+  const d = S.data, el = $("tab");
+  el.innerHTML = S.tab === "trace" ? renderTrace(d) : S.tab === "diff" ? renderDiff(d) : S.tab === "prompt" ? `<div class="prompt">${md(d.instruction || "No prompt recorded.")}</div>` : renderGrading(d);
+  [...document.querySelectorAll(".tabs button[data-tab]")].forEach(b => b.classList.toggle("on", b.dataset.tab === S.tab));
+  $("ttools").style.visibility = S.tab === "trace" ? "visible" : "hidden";
+}
+
+function renderTrial() {
+  const d = S.data, ok = d.reward === 1;
+  const steps = d.steps || [], end = Math.max(1, ...steps.map(s => s.t || 0));
+  const ticks = steps.flatMap((s, i) => s.calls.map(c => ({ i, t: s.t || 0, n: c.name })));
+  const tools = [...new Map(ticks.map(t => [t.n.toLowerCase(), t.n])).values()];
+  const tested = d.tests ? d.tests.tests - d.tests.skipped : null;
+  $("main").innerHTML = `<div class="wrap">
+    <h1>${esc(d.model)}<span class="badge ${ok ? "ok" : "bad"}">${ok ? "pass" : "fail"}</span>${d.reward_orig !== d.reward ? `<span class="note">job scored ${d.reward_orig}, re-graded</span>` : ""}</h1>
+    <div class="sub mono">${esc(d.run)} / ${esc(d.trial)}</div>
+    <div class="chips">${Object.entries(d.checks || {}).map(([k, v]) => `<span class="chip ${v ? "ok" : "bad"}">${v ? "✓" : "✕"} ${esc(CHECK_LABEL[k] || k)}</span>`).join("")}</div>
+    <div class="tiles">
+      <div class="tile"><div class="k">Agent time</div><div class="v">${fmtMin(d.agent_min)}</div></div>
+      <div class="tile"><div class="k">Cost</div><div class="v">${fmtUsd(d.cost)}</div></div>
+      <div class="tile"><div class="k">Tool calls</div><div class="v">${d.n_calls ?? "–"}</div></div>
+      <div class="tile"><div class="k">Tokens in / out</div><div class="v">${fmtK(d.tokens?.prompt)}<small> / ${fmtK(d.tokens?.completion)}</small></div></div>
+      ${d.variant === "notests" ? `<div class="tile"><div class="k">Own tests pass</div><div class="v">${d.agent_tests?.own ? d.agent_tests.own.passed : "–"}<small>${d.agent_tests?.own ? ` / ${d.agent_tests.own.passed + d.agent_tests.own.failed}` : ""}</small></div></div>`
+        : `<div class="tile"><div class="k">Tests passed</div><div class="v">${d.tests ? d.tests.passed : "–"}<small>${tested != null ? ` / ${tested}` : ""}</small></div></div>`}
+    </div>
+    ${d.fidelity ? `<div class="callout ${d.checks?.fidelity === false ? "bad" : ""}"><div class="k">Held-out parameter count</div><pre>${esc(d.fidelity)}</pre></div>` : ""}
+    ${eqBox(d)}
+    ${d.exception ? `<div class="callout bad"><div class="k">${esc(d.exception)}</div><pre>${esc((d.exception_msg || "").slice(0, 400))}</pre></div>` : ""}
+    ${ticks.length ? `<div class="strip" id="strip">${ticks.map(t => `<i data-s="${t.i}" title="+${fmtT(t.t)} ${esc(t.n)}" style="left:calc(${(100 * t.t / end).toFixed(2)}% * .985 + 4px);background:var(${TOOL_C(t.n)})"></i>`).join("")}</div>
+      <div class="legend">${tools.map(n => `<span style="--c:var(${TOOL_C(n)})">${esc(n)}</span>`).join("")}<span style="margin-left:auto">0:00 → ${fmtT(end)}</span></div>` : ""}
+    <div class="tabs"><button data-tab="trace">Trace</button><button data-tab="diff">Diff</button><button data-tab="prompt">Prompt</button><button data-tab="grading">Grading</button>
+      <div class="tools" id="ttools"><input id="tq" placeholder="Search trace…" value="${esc(S.tq)}"><label><input type="checkbox" id="oa" ${S.openAll ? "checked" : ""}> expand all</label></div></div>
+    <div id="tab"></div></div>`;
+  document.querySelector(".tabs").onclick = e => { const b = e.target.closest("button[data-tab]"); if (b) { S.tab = b.dataset.tab; renderTab(); } };
+  $("tq").oninput = e => { S.tq = e.target.value; clearTimeout(S._t); S._t = setTimeout(renderTab, 150); };
+  $("oa").onchange = e => { S.openAll = e.target.checked; renderTab(); };
+  $("tab").onclick = e => { const h = e.target.closest(".call-h, .file-h"); if (h) h.parentElement.classList.toggle("open"); };
+  const strip = $("strip");
+  if (strip) strip.onclick = e => {
+    const i = e.target.dataset.s; if (i == null) return;
+    if (S.tab !== "trace" || S.tq) { S.tab = "trace"; S.tq = ""; $("tq").value = ""; renderTab(); }
+    const el = $("s" + i); if (!el) return;
+    el.querySelectorAll(".call").forEach(c => c.classList.add("open"));
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  };
+  renderTab();
+  $("main").scrollTop = 0;
+}
+
+async function route() {
+  // Split at the first "--" only: trial ids contain "__", which also becomes "--".
+  const h = location.hash.slice(1), cut = h.indexOf("--");
+  const r = cut < 0 ? h : h.slice(0, cut), t = cut < 0 ? "" : h.slice(cut + 2);
+  const R = S.index.runs.find(x => slug(x.run) === r) || S.index.runs[0];
+  S.run = R.run;
+  S.trial = t ? (R.trials.find(x => slug(x.trial) === t) || {}).trial || null : null;
+  renderRuns(); renderList();
+  if (!S.trial) return renderOverview();
+  $("main").innerHTML = `<div class="wrap"><div class="empty">Loading trace…</div></div>`;
+  const key = `${S.run}/${S.trial}`;
+  // Built page: every trace is embedded. Live Space: fetched one at a time from the server.
+  S.data = S.index.trials ? S.index.trials[key]
+    : await fetch(`api/trial?id=${encodeURIComponent(key)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (S.data && S.data.running) $("main").innerHTML = `<div class="wrap"><div class="empty">${esc(S.data.model)} is still running. Its trace appears here when it finishes.</div></div>`;
+  else if (S.data) renderTrial();
+  else $("main").innerHTML = `<div class="wrap"><div class="empty">No trial ${esc(S.trial)} in this run.</div></div>`;
+}
+
+async function load() {
+  if (!$("data")) return fetch("api/index").then(r => { if (!r.ok) throw new Error(`server answered ${r.status}`); return r.json(); });
+  const bytes = Uint8Array.from(atob($("data").textContent.trim()), c => c.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(stream).text());
+}
+load().then(ix => { S.index = ix; addEventListener("hashchange", route); route(); })
+  .catch(e => $("main").innerHTML = `<div class="wrap"><div class="empty">Could not load the trace data: ${esc(e.message)}</div></div>`);
+</script>
+</body>
+</html>

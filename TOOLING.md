@@ -11,7 +11,7 @@ Status: design agreed 2026-11-24; building tools 1–3 first.
 
 Data from 2026-11-24: 31 judge reviews of agent patches (Kimi K3.1 Pro and Sonnet on MiniMax-M2 and DeepSeek-V4,
 judged by Claude Opus 5.5 and Kimi K3), 57 judge reviews of human PRs (calibration drafts and merges, PR #50905),
-and 414 real maintainer comments on 9 PRs (`transformers-model-envs/data/v2/calibration/*/comments.json`).
+and 414 real maintainer comments on 9 PRs (`data/v2/calibration/*/comments.json`).
 Load weighs issues by severity: blocking 4, major 2, nit 0.5.
 
 | rubric item | agent: % of reviews | agent: load | human: % | human: load | what it is |
@@ -124,7 +124,7 @@ Static checks on the model's files:
 Each tool is checked on data we already have before it ships in an image:
 - **Recall:** on agent patches (MiniMax rounds 0–5, DeepSeek rounds 1–6, earlier Sonnet runs), the tool should
   flag what the judges flagged in its categories. Measured per rubric item against the judge answers in
-  `transformers-model-envs/data/v2/review_traces`.
+  `data/v2/review_traces`.
 - **False positives:** on merged PRs (MiniMax #42028, DeepSeek #45643, the tier-1 envs' merges), the tool should
   stay quiet, or flag only what the PR's own review raised.
 - **Effect:** one revise round per env with the tool on vs off, compared on judge load (2–3 judge samples,
