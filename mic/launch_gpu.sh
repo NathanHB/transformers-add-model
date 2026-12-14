@@ -4,7 +4,7 @@
 # temporary 600 file, never on a command line.
 #   infra/launch.sh <job-name> [model ...]
 #   AGENT=pi|pi-sr MODEL=<hub model id> TOKEN_FILE=<inference-only token file> infra/launch.sh <job-name> [model ...]
-#   (pi-sr: pi plus the self-review tools, infra/harness/)
+#   (pi-sr: pi plus the self-review tools, custom_harness/)
 # ATTEMPTS (trials per task), CONC, FLAVOR, MODEL, DATASET (tasks source; empty = the bucket's $TASKS), TASKS, IMAGE_OWNER and TIMEOUT
 # are passed through from the environment.
 set -eu

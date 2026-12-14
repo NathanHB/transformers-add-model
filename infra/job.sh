@@ -1,7 +1,7 @@
 #!/bin/bash
 # HF Job: `harbor run` on the tasks with --env hf-sandbox; trials land at /data/$JOB (the jobs bucket).
 # Tasks come from the dataset $DATASET (default) or, with DATASET empty, from the bucket at /data/$TASKS.
-# Each task runs on its private Space image hf.co/spaces/$IMAGE_OWNER/<model>-sandbox (infra/images.py), which
+# Each task runs on its image in the Hub container registry (huggingface.co/containers/SaylorTwift/transformers-add-model-sandbox), which
 # already holds the original code and tools, so environment/ ships only the Dockerfile.
 # Env: AGENT (claude-code | pi | pi-sr | oracle | nop; pi-sr = pi plus the self-review tools from /data/harness), ENVS (space-separated; empty = all), ATTEMPTS (trials per task), JOB, CONC, FLAVOR, MODEL,
 # DATASET, TASKS, IMAGE_OWNER; secret HF_TOKEN, CLAUDE_CODE_OAUTH_TOKEN for claude-code, and for pi
@@ -76,7 +76,7 @@ elif [ "$AGENT" = pi ] || [ "$AGENT" = pi-sr ]; then
     PIM=(-m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions ${PIK[@]+"${PIK[@]}"}
          --ae OPENAI_API_KEY="$HF_INFERENCE_TOKEN" --ae OPENAI_BASE_URL=https://router.huggingface.co/v1)
   fi
-  # pi-sr: harbor's pi plus a pi extension with the self-review tools (infra/harness/pi_sr.py), same tasks.
+  # pi-sr: harbor's pi plus a pi extension with the self-review tools (custom_harness/pi_sr.py), same tasks.
   AGENTARG=(--agent pi)
   if [ "$AGENT" = pi-sr ]; then
     cp -r /data/harness /work/harness

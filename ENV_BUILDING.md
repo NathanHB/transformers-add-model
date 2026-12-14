@@ -56,9 +56,9 @@ already in `build.py` / `task/tests/`; the rest are steps to follow.
 11. **Build and validate:** `python3 build.py <m>` then
     `python3 build.py validate <m> --python <ABSOLUTE path to a venv python with ruff>`. A relative path breaks:
     `verify.sh` cds into the repo. The no-op must score 0 and the oracle 1.
-12. **Publish:** `infra/images.py create <m>`, check the Space and the dataset are **private**, secret-scan
-    `tasks/<m>`, `hf upload` the task to the dataset. Wait for the image status to be exactly `RUNNING`: a
-    rebuilt Space reports `RUNNING_BUILDING_STALE` while still serving the old image. Then launch.
+12. **Publish:** push the task image (`tasks/<m>/environment`) to the Hub container registry,
+    huggingface.co/containers/SaylorTwift/transformers-add-model-sandbox (tag `<m>`), check the image and the dataset
+    are **private**, secret-scan `tasks/<m>`, `hf upload` the task to the dataset. Then launch.
 
 ## Pitfalls already fixed in shared code (don't reintroduce)
 

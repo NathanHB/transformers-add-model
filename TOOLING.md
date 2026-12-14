@@ -142,7 +142,7 @@ Each tool is checked on data we already have before it ships in an image:
 
 ## Shipping
 
-**Since 2026-11-25 the tools ship with the agent, not the task:** `AGENT=pi-sr` (`infra/harness/`) is Harbor's pi plus
+**Since 2026-11-25 the tools ship with the agent, not the task:** `AGENT=pi-sr` (`custom_harness/`) is Harbor's pi plus
 a pi extension. Both arms run the same tasks, and with or without the tool is chosen at launch. That replaced the
 `<m>_sr` task variants of the first two A/B rounds.
 - **`pi_sr.py` (`PiSelfReview`):** finds the trial's task folder by its instruction, then builds the per-task data
@@ -153,7 +153,7 @@ a pi extension. Both arms run the same tasks, and with or without the tool is ch
   `parity` (20 min) as pi tools, and appends one "Self-review tools" step to the system prompt. Because they are
   tools, there is no shell timeout for the agent to set too short. (In round 2, DeepSeek-V4-Pro killed the shell
   command and never saw the output.)
-- **Staging:** `infra/publish.sh` puts `infra/harness/` plus `task/tools/self_review` and `parity.sh` under
+- **Staging:** `infra/publish.sh` puts `custom_harness/` plus `task/tools/self_review` and `parity.sh` under
   `harness/` in the jobs bucket, and `job.sh` copies them for `pi-sr`.
 
 ## First A/B result and what changed (2026-11-24)

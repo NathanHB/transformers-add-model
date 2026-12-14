@@ -15,7 +15,8 @@ build.py              models/<m>.json -> tasks/<m>/ (a Harbor task); also `new`,
 mic/                  v1 grading, MIC-style: the vendor's release format + from_pretrained (mic/REPORT.md);
                       make_tasks.py builds the v1 tasks (tasks_mic_v1) from tasks/, job_gpu.sh / launch_gpu.sh run them
   harness/sbx_root_prep.py  huggingface_hub >= 2.7 runs sandboxes unprivileged: prepares the image as root at start
-infra/                HF infra: task images, bucket staging, HF Jobs launch, review loop (+ harness/: the pi-sr agent)
+infra/                HF infra: bucket staging, HF Jobs launch, review loop
+custom_harness/       the pi-sr agent: Harbor's pi plus the self-review tools as a pi extension (TOOLING.md)
 review/               offline review-quality judge (used by build.py revise and infra/review_loop.py)
 (legacy)              everything not needed to build and run v1 (v1/v2 docs and scripts, the review judge, the
                       lean-port skill and review gate, result pages and explorers, research, non-v1 models, local data)
@@ -87,7 +88,7 @@ existing clone to reuse it.
 ## Run on HF infra
 
 ```bash
-python infra/images.py create <m>           # private Docker Space per task image (hf-sandbox needs a prebuilt image)
+# task images: huggingface.co/containers/SaylorTwift/transformers-add-model-sandbox (hf-sandbox needs a prebuilt image)
 infra/publish.sh <m>                        # stage tasks/<m> + the job script in the private jobs bucket
 MODEL=anthropic/claude-sonnet-4-5-20250929 infra/launch.sh <job-name> <m>   # harbor run on HF Jobs
 ```

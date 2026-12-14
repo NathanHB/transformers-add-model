@@ -39,7 +39,7 @@ class PiSelfReviewOptions(PiOptions):
     tasks_dir: str = Field(default=os.environ.get("TASKS_DIR", "/work/tasks"),
                            description="Folder holding the task folders of this run (harbor run --path).")
     tools_dir: str = Field(default=os.environ.get("SELF_REVIEW_TOOLS", str(next(
-        (d for d in (HERE / "tools", HERE.parent.parent / "task" / "tools") if d.is_dir()), HERE / "tools"))),
+        (d for d in (HERE / "tools", HERE.parent / "task" / "tools") if d.is_dir()), HERE / "tools"))),
                            description="Folder holding the self_review/ and parity/ sources.")
 
 
