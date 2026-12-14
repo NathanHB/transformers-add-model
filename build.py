@@ -1,14 +1,16 @@
 """Build Harbor tasks "add <model> to transformers" from models/<model>.json.
 
-  python build.py [model ...] [--image REGISTRY/NAME:{model}]   models/<m>.json -> tasks/<m>/  (all models by default)
+  python build.py [model ...] [--image REGISTRY/NAME:{model}]   models/<m>.json -> tasks/<m>/, the v1 task (all models by default)
   python build.py new <pr>                                       scaffold models/<m>.json from a merged transformers PR
   python build.py validate <model> --python <venv python>       local check: no-op scores 0, oracle scores 1
   python build.py revise <model> --start <agent.patch> --review <judge answer> [--name N]   tasks/<model>_revise: continue an
                                                                  earlier attempt and address its review
 
 A task is the transformers repo at the PR's parent commit plus the model's original code; the agent adds the
-model, and tests/verify.sh grades it (logprob equivalence with the merged code on a shrunk config, repo
-checks, the real config through the public API, leak check). Everything model-specific comes from the spec
+model, and tests/verify.sh grades it the v1 way (MIC): a shrunk checkpoint in the vendor's own release format (the
+fixtures, from fixture-builder/build.sh) must load through the agent's conversion and match the merged code's
+log-probs and generations; the full-size release config, converted the agent's way, must give the checkpoint's
+parameter count; plus repo checks and the leak check. Everything model-specific comes from the spec
 and from git: the oracle (PR minus its tests), the modular file, the check scripts the PR changed.
 
 Needs git, and `hf` for Hub originals. The transformers history is a blobless clone in .cache/transformers
@@ -208,6 +210,171 @@ def kind_text(spec):
     return {"auto_class": f"`{eq.get('auto_class', 'AutoModelForImageTextToText')}`", "compare": compare}
 
 
+# ------------------------------------------------------------------------------------------------ v1 grading (MIC)
+# Every task is graded on the vendor's own checkpoint format: a shrunk checkpoint in that format (the fixtures, made by
+# fixture-builder/) must load through the agent's conversion and match the reference (task-template/tests/mic).
+FX = os.path.join(CACHE, "mic-fx")
+BUCKET = os.environ.get("BUCKET", "SaylorTwift/transformers-model-envs-jobs")
+
+API_OLD = re.compile(r"- Minimal user API: `AutoConfig` / `AutoModelForCausalLM` / `from_pretrained` on the released\n"
+                     r"  checkpoint must just work, with the checkpoint's own config.json and weight names \(use the\n"
+                     r"  conversion mapping, not a conversion script, when the layout you choose differs\)\.\n")
+API_NEW = ("- Minimal user API: `AutoConfig` / `AutoModelForCausalLM` / `from_pretrained` must just work on the\n"
+           "  checkpoint described above, after your conversion: a script\n"
+           "  `src/transformers/models/{m}/convert_*.py --input_dir <checkpoint dir> --output_dir <dir>`, or a\n"
+           "  conversion mapping that `from_pretrained` applies. Weight names and layout are yours.\n")
+GRADING_OLD = re.compile(r"Grading: your model is built from a shrunk version.*?Weights are matched by name and\nshape, so "
+                         r"internal naming is yours\. ", re.S)
+GRADING_NEW = ("Grading: a shrunk checkpoint in the format of the checkpoint named above (random and trained weights) is\n"
+               "converted with your script, or loaded through your conversion mapping, and loaded with `from_pretrained`; it\n"
+               "must give the reference implementation's log-probabilities (left padding included) and greedy generations,\n"
+               "with and without the cache. A missing, unexpected or mismatched weight fails. Where the original hard-codes a\n"
+               "lower precision than the model's dtype (bfloat16 tables or buffers, say), use float32. Your script must also\n"
+               "run on a checkpoint folder that holds only the config files (no weights), writing just your config: the\n"
+               "full-size model built from it must have the checkpoint's parameter count.\n")
+# The private config (the merged implementation's) is the grader's, never shown: the agent's config is its own.
+CONFIG_BLOCK = re.compile(r"The released checkpoint's `config\.json`:\n\n```json\n.*?\n```\n\n", re.S)
+FOR_MODEL = re.compile(r"- `AutoConfig\.for_model\(\"\w+\", \*\*config\)` with the config\.json above, unchanged, must work, and so\n"
+                       r"  must building `\w+` from it \(on the `meta` device: it doesn't allocate the weights\)\.\n")
+SAME_STRUCT = ("same structure as the config.json above, small sizes", "same structure as the released config, small sizes")
+ALSO_OLD = ("Also graded: the repo checks, the real config.json through the public\nAPI (the checkpoint's parameter count), "
+            "existing models' tests, and the leak check.")
+ALSO_NEW = "Also graded: the repo checks, existing models' tests, and the leak check."
+
+# agents keep the original's config fields next to their renamed versions (config_attributes fails: stored, never read)
+RENAMED = ("- Don't store config fields you renamed or converted (the original's name next to yours): the config keeps\n"
+           "  only what the model uses.\n")
+
+
+def trim(s, m):
+    """The user's trimmed layout: no "## Requirements" heading and no modular / registration how-to bullets (the
+    remaining bullets continue the tenets list: shared code, tests, repo checks, then padding), `make check-repo`
+    without the list of checks, and "the original in the repo linked above"."""
+    s, n1 = re.subn(r"\n\n## Requirements\n\n- Write `src/transformers/models/\w+/modular_\w+\.py`.*?\n- Register it like the "
+                    r"existing models:.*?`docs/source/en/_toctree\.yml`\.\n", "\n", s, flags=re.S)
+    pad = re.search(r"- Padding works the way it does in every transformers model.*?\n(?=- )", s, re.S)
+    s = s[:pad.start()] + s[pad.end():]
+    s, n2 = re.subn(r"- The repo checks must pass: `make check-repo` \(it runs ruff.*?or run the one fixer you need\.\n",
+                    lambda _: "- The repo checks must pass: `make check-repo`.\n" + RENAMED + pad.group(0), s, flags=re.S)
+    s, n3 = re.subn(r"You have the original running here, so", "You have the original in the repo linked above, so", s)
+    assert (n1, n2, n3) == (1, 1, 1), (m, n1, n2, n3)
+    return re.sub(r"\n{3,}", "\n\n", s)
+
+
+
+def era(s, m):
+    """The prompt names the APIs of today's transformers; rewrite each clause whose API doesn't exist at the task's
+    starting commit (the PR's parent), so the agent isn't sent after code it can't find: the attention registry,
+    masking_utils (and its mask builders), apply_mask_to_padding_states, LFM2 as an example, and `make check-repo`
+    (older repos: `make repo-consistency` + `make quality`; the grader runs the same utils/ checks either way)."""
+    parent = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))["parent"]
+    git = ["git", "-C", REPO]
+
+    def has_path(path):
+        return subprocess.run(git + ["cat-file", "-e", f"{parent}:{path}"], capture_output=True).returncode == 0
+
+    def has_text(text):
+        return bool(subprocess.run(git + ["grep", "-l", text, parent, "--", "src/transformers"],
+                                   capture_output=True, text=True).stdout.strip())
+
+    def sub(pattern, repl):
+        nonlocal s
+        rx = r"\s+".join(re.escape(w) for w in pattern.split())  # the prompt is wrapped: any whitespace between words
+        s, n = re.subn(rx, repl, s)
+        assert n == 1, (m, pattern[:50], n)
+
+    if not has_text("ALL_ATTENTION_FUNCTIONS"):
+        sub("attention goes through `ALL_ATTENTION_FUNCTIONS` with an `eager_attention_forward` fallback; ", "")
+    if not has_path("src/transformers/masking_utils.py"):
+        sub("masks come from `masking_utils`; ", "")
+        sub("the model turns `attention_mask` into attention masks with `masking_utils` (`create_causal_mask`, "
+            "`create_sliding_window_causal_mask`, ...), and those masks only mask attention scores.",
+            "the model turns `attention_mask` into a 4-D attention mask the way the library's\n  existing decoders "
+            "do, and that mask only masks attention scores.")
+    if not has_text("apply_mask_to_padding_states"):
+        sub(" (`apply_mask_to_padding_states`)", "")
+    if not has_path("src/transformers/models/lfm2/__init__.py"):
+        sub("the library's Mamba and LFM2 models", "the library's Mamba models")
+    makefile = subprocess.run(git + ["show", f"{parent}:Makefile"], capture_output=True, text=True).stdout
+    if not re.search(r"(?m)^check-repo:", makefile):
+        sub("`make check-repo`.", "`make repo-consistency` and `make quality`.")
+    s = re.sub(r"(?<=\S)  +", " ", s)  # spaces left by a removed clause (not indentation)
+    return re.sub(r" +,", ",", s)
+
+def fixture_dirs(m):
+    if m == "hrm_text":  # the vendor's format is the Hub safetensors (made by the repo's own conversion/convert_to_hf.py)
+        out = {}
+        for k in ("random", "overfit"):
+            d = os.path.join(FX, f"hrm_text-vendor-{k}")
+            shutil.rmtree(d, ignore_errors=True)
+            for sub in ("native", "native-st"):
+                shutil.copytree(os.path.join(FX, f"hrm_text-{k}"), os.path.join(d, sub),
+                                ignore=shutil.ignore_patterns("fixture_info.json"))
+            shutil.copy(os.path.join(FX, f"hrm_text-{k}", "config.json"), os.path.join(d, "config.json"))
+            shutil.copy(os.path.join(CACHE, "mic-out", f"hrm_text-{k}-ref.pt"), os.path.join(d, "ref.pt"))
+            out[k] = d
+        return out
+    return {k: os.path.join(FX, f"{m}-native-{k}") for k in ("random", "overfit")
+            if os.path.isfile(os.path.join(FX, f"{m}-native-{k}", "ref.pt"))}
+
+
+def mic(m, dst):
+    """Make tasks/<m> the v1 task, graded MIC-style on the vendor's checkpoint format (the grader is in
+    task-template/tests/mic): the fixtures and the release folder in tests/mic/, the reference fix in solution/, and the
+    instruction rewritten for it (the env paragraph from the spec's "mic_prompt", MIC's API and grading paragraphs,
+    no private config, the starting commit's API names)."""
+    if not os.path.isdir(os.path.join(FX, f"{m}-release")):  # built by fixture-builder/build.sh into the jobs bucket
+        subprocess.run(["hf", "buckets", "sync", f"hf://buckets/{BUCKET}/fixtures/{m}", FX], capture_output=True)
+    if not os.path.isdir(os.path.join(FX, f"{m}-release")) or not fixture_dirs(m):
+        print(f"{m}: no fixtures yet: run ./fixture-builder/build.sh {m} (it uses this build), then build.py {m} again")
+        return
+    # solution/: the oracle is the merged PR; transformer_models_fixes/<m>.patch, when there is one, fixes where the PR
+    # disagrees with the original (applied after it, as build.py does for models/<m>.json reference_fix)
+    fix = os.path.join(ROOT, "transformer_models_fixes", f"{m}.patch")
+    if os.path.isfile(fix):
+        shutil.copy(fix, os.path.join(dst, "solution", "mic_reference_fix.patch"))
+        with open(os.path.join(dst, "solution", "solve.sh"), "a") as f:
+            f.write('git apply "$(dirname "$0")/mic_reference_fix.patch"\n')
+    t = os.path.join(dst, "tests")
+    mic = os.path.join(t, "mic")
+    os.makedirs(os.path.join(mic, "fx"), exist_ok=True)
+    shutil.copytree(os.path.join(FX, f"{m}-release"), os.path.join(mic, "release"))  # fixture-builder/release.py
+    fxs = fixture_dirs(m)
+    assert fxs, f"{m}: no fixture"
+    for k, d in fxs.items():
+        q = os.path.join(mic, "fx", k)
+        os.makedirs(q)
+        shutil.copytree(os.path.join(d, "native"), os.path.join(q, "native"))
+        for f in ("config.json", "ref.pt"):
+            shutil.copy(os.path.join(d, f), q)
+    # instruction.md (the env paragraph from models/<m>.json "mic_prompt" when there is one)
+    s = open(os.path.join(dst, "instruction.md")).read()
+    text = json.load(open(os.path.join(ROOT, "models", f"{m}.json"))).get("mic_prompt")
+    specific = None
+    if text:
+        # models/<m>.json "mic_prompt": the env paragraph, then optionally "## Model specific" (the env's own rules),
+        # which goes after the general conventions, right before "## Check it against the original"
+        text = text.strip()
+        para, _, specific = text.partition("\n## Model specific")
+        s, n0 = re.subn(r"(?m)^The original implementation, in .*$", lambda _: para.strip(), s, count=1)
+        assert n0 == 1, (m, "env paragraph")
+    s, n1 = API_OLD.subn(API_NEW.format(m=m), s)
+    s, n2 = GRADING_OLD.subn(GRADING_NEW, s)
+    assert n1 == 1 and n2 == 1, (m, n1, n2)
+    s, n3 = CONFIG_BLOCK.subn("", s)
+    s, n4 = FOR_MODEL.subn("", s)
+    assert n3 == 1 and n4 == 1 and SAME_STRUCT[0] in s and ALSO_OLD in s, (m, n3, n4)
+    s = s.replace(*SAME_STRUCT).replace(ALSO_OLD, ALSO_NEW)
+    assert "config.json above" not in s, m
+    s = era(trim(s, m), m)
+    if specific and specific.strip():
+        assert s.count("## Check it against the original") == 1, m
+        s = s.replace("## Check it against the original", "## Model specific\n\n" + specific.strip() + "\n\n## Check it against the original")
+    open(os.path.join(dst, "instruction.md"), "w").write(s)
+    size = sum(os.path.getsize(os.path.join(a, f)) for a, _, fs in os.walk(mic) for f in fs)
+    print(f"{m}: v1 grading (fixtures {sorted(fxs)}, tests/mic {size / 1e6:.1f} MB)")
+
+
 def build(m, image=None):
     """tasks/<m>/. The self-review tools aren't part of the task: the pi-sr agent adds them (pi_self_review/)."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
@@ -294,6 +461,7 @@ def build(m, image=None):
     write(f"{out}/solution/solve.sh", solve, 0o755)
     print(f"{m}: tasks/{m} (PR #{spec['pr']}, level {spec['level']}, {len(patch) // 1024} KB reference patch, "
           f"modular={modular}, own_utils={own_utils})")
+    mic(m, out)  # v1 grading: the vendor's checkpoint format
 
 
 def new(pr):

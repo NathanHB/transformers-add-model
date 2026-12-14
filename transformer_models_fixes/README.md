@@ -2,15 +2,15 @@
 
 A v1 task's oracle is the merged PR (`solution/oracle.patch`). Where the merged PR, run the way the MIC grader runs it
 (the vendor's own release, converted by the PR's code, compared with the original on CPU in fp32), doesn't reproduce
-the original, `<model>.patch` here fixes it. `mic/make_tasks.py` ships it as `solution/mic_reference_fix.patch`,
-applied by `solve.sh` after the merged PR (`mic/install_fix.sh <model>` puts it in the jobs bucket's `tasks_mic_v1`).
+the original, `<model>.patch` here fixes it. `build.py` ships it as `solution/mic_reference_fix.patch`, applied by
+`solve.sh` after the merged PR.
 
 Each fix is, in this order of preference: an upstream commit made after the merge, applied as it is to the model's
 files; the same, hand-applied where the tree moved on; a fix of our own where upstream never fixed it (said so in
 the patch header). Every patch starts with a header (ignored by `git apply`) naming its commits and the before/after.
-Check one locally with `bash mic/oracle_local.sh <model> [extra.patch]` (CPU, tiny fixtures, one model at a time): it
-applies what `solve.sh` applies, in order, including the task's own `reference_fix.patch` (build.py, from
-`models/<m>.json`; 13 v1 tasks have one), so a fix here is written on top of that one. Local results are ARM
+Check one with `python3 build.py validate <model> --python <venv python>` (the oracle must score 1): `solve.sh`
+applies, in order, the merged PR, the task's own `reference_fix.patch` (from `models/<m>.json`; 13 v1 tasks have one),
+then the fix here, so a fix here is written on top of that one. Local results are ARM
 (macOS); the sandboxes are x86 (`topk` ties broke differently there: see deepseek_v4/v32 below).
 
 `upstream_census.txt`: every commit on transformers main after each v1 merge that touches 3 models or fewer,

@@ -11,9 +11,10 @@ task-template/        what every task is made of
   task.toml             Harbor config template
   tests/                the verifier, copied unchanged into every task (verify.sh + grade.py + checks)
   tools/                the transformers model debugger, for the agent
-build.py              models/<m>.json -> tasks/<m>/ (a Harbor task); also `new`, `validate` and `revise`
-mic/                  v1 grading, MIC-style: the vendor's release format + from_pretrained (mic/REPORT.md);
-                      make_tasks.py builds the v1 tasks (tasks_mic_v1) from tasks/
+build.py              models/<m>.json -> tasks/<m>/, the v1 task (graded on the vendor's checkpoint format, MIC:
+                      mic/REPORT.md); also `new`, `validate` and `revise`
+fixture-builder/      ./fixture-builder/build.sh <m>: the task's test fixtures (an HF job on the task's image)
+mic/                  the MIC design report, and the GPU image builder (gpu.py, gpu_smoke.py)
 transformer_models_fixes/  fixes to the merged PRs where they don't reproduce the original (transformer_models_fixes/README.md)
 launch.sh             run an agent on the v1 tasks on HF Jobs (Harbor, hf-sandbox), and job status: one script
 pi_self_review/       the pi-sr agent: Harbor's pi plus the self-review tools as a pi extension (TOOLING.md)
