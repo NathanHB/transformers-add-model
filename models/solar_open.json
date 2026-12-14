@@ -14,7 +14,10 @@
   "requirements": [
    "transformers==4.57.6"
   ],
-  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_solar_open.py`, `modeling_solar_open.py`) that `trust_remote_code=True` loads. The remote code runs with transformers 4.57.6, which is installed in `/opt/original/venv`: run it there"
+  "about": "the released Hub repo without its weights: config, tokenizer, docs, and the remote code (`configuration_solar_open.py`, `modeling_solar_open.py`) that `trust_remote_code=True` loads. The remote code runs with transformers 4.57.6, which is installed in `/opt/original/venv`: run it there",
+  "exclude": [
+   "*.pdf"
+  ]
  },
  "checkpoint": {
   "model_type": "solar_open",

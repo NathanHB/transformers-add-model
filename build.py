@@ -62,7 +62,16 @@ def run(*cmd, cwd=None):
 
 
 def git(*args):
-    return run("git", "-C", REPO, *args)
+    """git in the transformers clone. It is blobless (--filter=blob:none): reading a file fetches it from GitHub on the
+    spot, and those fetches sometimes fail ("could not fetch ... from promisor remote"), so retry them."""
+    for attempt in range(5):
+        r = subprocess.run(["git", "-C", REPO, *args], capture_output=True, text=True)
+        if r.returncode == 0 or "promisor remote" not in r.stderr:
+            break
+        time.sleep(10 * (attempt + 1))
+    if r.returncode:
+        raise subprocess.CalledProcessError(r.returncode, ["git", *args], r.stdout, r.stderr)
+    return r.stdout
 
 
 def ensure_commits(*shas):
@@ -272,14 +281,44 @@ def era(s, m):
     masking_utils (and its mask builders), apply_mask_to_padding_states, LFM2 as an example, and `make check-repo`
     (older repos: `make repo-consistency` + `make quality`; the grader runs the same utils/ checks either way)."""
     parent = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))["parent"]
-    git = ["git", "-C", REPO]
 
-    def has_path(path):
-        return subprocess.run(git + ["cat-file", "-e", f"{parent}:{path}"], capture_output=True).returncode == 0
+    def has_path(path):  # from the tree only (a blobless clone has every tree, not every blob)
+        return bool(git("ls-tree", "--name-only", parent, "--", path).strip())
+
+    def prefetch():
+        """Fetch src/transformers' blobs at the parent in one batch (a sparse checkout does; they stay in the clone),
+        so git grep reads them locally instead of fetching thousands one by one (GitHub refuses some)."""
+        mark = os.path.join(REPO, ".git", f"prefetched-{parent}")
+        if os.path.exists(mark):
+            return
+        wt = os.path.join(CACHE, f"prefetch-{parent[:12]}")
+        shutil.rmtree(wt, ignore_errors=True)
+        git("worktree", "add", "-q", "--no-checkout", "--detach", wt, parent)
+        try:
+            for args in (["sparse-checkout", "set", "--no-cone", "src/transformers/"], ["checkout", "-q", parent]):
+                for attempt in range(5):
+                    r = subprocess.run(["git", "-C", wt, *args], capture_output=True, text=True)
+                    if r.returncode == 0:
+                        break
+                    time.sleep(15 * (attempt + 1))
+                r.check_returncode()
+        finally:
+            git("worktree", "remove", "--force", wt)
+        open(mark, "w").close()
 
     def has_text(text):
-        return bool(subprocess.run(git + ["grep", "-l", text, parent, "--", "src/transformers"],
-                                   capture_output=True, text=True).stdout.strip())
+        prefetch()
+        # git grep on a blobless clone fetches the blobs it reads; a failed fetch must not read as "not found" (the
+        # clause would be dropped from the instruction), so anything but found (0) / not found (1) is an error
+        # (a first grep at a commit reads thousands of blobs one by one; GitHub refuses some, but every retry keeps
+        # what was fetched, so it gets through)
+        for attempt in range(20):
+            r = subprocess.run(["git", "-C", REPO, "grep", "-l", text, parent, "--", "src/transformers"],
+                               capture_output=True, text=True)
+            if r.returncode in (0, 1) and not r.stderr.strip():
+                return r.returncode == 0
+            time.sleep(min(15 * (attempt + 1), 120))
+        raise RuntimeError(f"{m}: git grep {text!r} at {parent[:12]} failed: {r.stderr[-300:]}")
 
     def sub(pattern, repl):
         nonlocal s
@@ -299,7 +338,7 @@ def era(s, m):
         sub(" (`apply_mask_to_padding_states`)", "")
     if not has_path("src/transformers/models/lfm2/__init__.py"):
         sub("the library's Mamba and LFM2 models", "the library's Mamba models")
-    makefile = subprocess.run(git + ["show", f"{parent}:Makefile"], capture_output=True, text=True).stdout
+    makefile = git("show", f"{parent}:Makefile")
     if not re.search(r"(?m)^check-repo:", makefile):
         sub("`make check-repo`.", "`make repo-consistency` and `make quality`.")
     s = re.sub(r"(?<=\S)  +", " ", s)  # spaces left by a removed clause (not indentation)
@@ -427,6 +466,9 @@ def gpu_task(m, out, g):
     # included; kept that way so a build reproduces the published task exactly (the image has the original either way)
     for p in glob.glob(os.path.join(env, "**", "README.md"), recursive=True):
         os.remove(p)
+    # nor any Dockerfile below environment/ (the same copy left out every file named Dockerfile, the originals' own)
+    for p in glob.glob(os.path.join(env, "*", "**", "Dockerfile"), recursive=True):
+        os.remove(p)
     # existing models' tests see the GPU: the image's torch is a CUDA build, and some tests' setup asks CUDA for the
     # device, which raises with the GPU hidden; everything else in grading stays on CPU (CUDA_VISIBLE_DEVICES="")
     v = os.path.join(out, "tests", "verify.sh")
@@ -466,7 +508,9 @@ def build(m, image=None, new_fixtures=False):
     ck = spec["checkpoint"]
 
     # environment/: the image (repo at the parent commit + original code + its venv + tools).
-    shutil.copytree(original, f"{out}/environment/original/{o['dir']}")
+    # the original's code, without macOS .DS_Store and the spec's "original.exclude" patterns (files the task leaves out)
+    skip = (".DS_Store", *o.get("exclude", []))
+    shutil.copytree(original, f"{out}/environment/original/{o['dir']}", ignore=shutil.ignore_patterns(*skip))
     if o.get("extra"):  # our additions (e.g. CPU versions of GPU kernels), next to the original, never inside it
         shutil.copytree(os.path.join(ROOT, "models", o["extra"]), f"{out}/environment/original", dirs_exist_ok=True)
     shutil.copytree(os.path.join(TASK, "tools"), f"{out}/environment/tools",
