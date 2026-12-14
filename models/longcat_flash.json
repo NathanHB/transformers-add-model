@@ -1,0 +1,91 @@
+{
+ "model": "longcat_flash",
+ "name": "LongCat-Flash-Chat",
+ "level": 2,
+ "pr": 40730,
+ "parent": "48a556517925108dc386c990b7c58de3f8ec25d3",
+ "merge": "6cade29278c4aee3f174f8950f97a3873bdb212f",
+ "merged_at": "2025-09-17T12:48:11Z",
+ "torch": "2.8.0",
+ "original": {
+  "hub": "meituan-longcat/LongCat-Flash-Chat",
+  "revision": "426032a1247776af050b529af378f5232bc4f4d8",
+  "dir": "LongCat-Flash-Chat",
+  "requirements": [
+   "transformers==4.55.0"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, README, the weight index, and the remote code (`configuration_longcat_flash.py`, `modeling_longcat_flash.py`) that `trust_remote_code=True` loads. The remote code was written for transformers 4.55.0, which is installed in `/opt/original/venv`: run it there. The released checkpoint also holds a multi-token-prediction head (`model.mtp.*`) that the remote code ignores when loading; it is not part of the model to port. Its config class derives `qk_head_dim` (`qk_nope_head_dim + qk_rope_head_dim`) and `head_dim` (= `qk_rope_head_dim`, the RoPE dimension) instead of reading them from config.json; the shrunk config used for grading passes both explicitly, with those meanings"
+ },
+ "checkpoint": {
+  "model_type": "longcat_flash",
+  "architectures": [
+   "LongcatFlashForCausalLM"
+  ],
+  "classes": [
+   "LongcatFlashConfig",
+   "LongcatFlashForCausalLM",
+   "LongcatFlashModel",
+   "LongcatFlashPreTrainedModel"
+  ],
+  "param_total": 561862880256,
+  "impl_total": 560664980480
+ },
+ "tiny_config": {
+  "architectures": [
+   "LongcatFlashForCausalLM"
+  ],
+  "model_type": "longcat_flash",
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "attention_method": "MLA",
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "ffn_hidden_size": 128,
+  "expert_ffn_hidden_size": 32,
+  "num_layers": 2,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 4,
+  "kv_lora_rank": 16,
+  "q_lora_rank": 32,
+  "qk_rope_head_dim": 8,
+  "qk_nope_head_dim": 16,
+  "v_head_dim": 16,
+  "qk_head_dim": 24,
+  "head_dim": 8,
+  "mla_scale_q_lora": true,
+  "mla_scale_kv_lora": true,
+  "routed_scaling_factor": 6.0,
+  "n_routed_experts": 4,
+  "zero_expert_num": 2,
+  "zero_expert_type": "identity",
+  "moe_topk": 2,
+  "max_position_embeddings": 131072,
+  "rms_norm_eps": 1e-05,
+  "rope_theta": 10000000.0,
+  "use_cache": true,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:hf-internal-testing/LongCat-ShortCat)",
+  "(?i:yujiepan/longcat-flash)",
+  "(?i:tiny-random/longcat-flash)",
+  "f0b8e8d738"
+ ]
+}

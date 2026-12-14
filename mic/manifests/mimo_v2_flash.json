@@ -1,0 +1,568 @@
+{
+ "env": "mimo_v2_flash",
+ "repo": "XiaomiMiMo/MiMo-V2-Flash",
+ "revision": "a1a537e9331fc85a7b57b3ad327f43c43e22d7e7",
+ "sha": "a1a537e9331fc85a7b57b3ad327f43c43e22d7e7",
+ "sharded": true,
+ "files": [
+  "model_0.safetensors",
+  "model_1.safetensors",
+  "model_10.safetensors",
+  "model_10_linear_fc1.safetensors",
+  "model_10_linear_fc2.safetensors",
+  "model_11.safetensors",
+  "model_11_linear_fc1.safetensors",
+  "model_11_linear_fc2.safetensors",
+  "model_12.safetensors",
+  "model_12_linear_fc1.safetensors",
+  "model_12_linear_fc2.safetensors",
+  "model_13.safetensors",
+  "model_13_linear_fc1.safetensors",
+  "model_13_linear_fc2.safetensors",
+  "model_14.safetensors",
+  "model_14_linear_fc1.safetensors",
+  "model_14_linear_fc2.safetensors",
+  "model_15.safetensors",
+  "model_15_linear_fc1.safetensors",
+  "model_15_linear_fc2.safetensors",
+  "model_16.safetensors",
+  "model_16_linear_fc1.safetensors",
+  "model_16_linear_fc2.safetensors",
+  "model_17.safetensors",
+  "model_17_linear_fc1.safetensors",
+  "model_17_linear_fc2.safetensors",
+  "model_18.safetensors",
+  "model_18_linear_fc1.safetensors",
+  "model_18_linear_fc2.safetensors",
+  "model_19.safetensors",
+  "model_19_linear_fc1.safetensors",
+  "model_19_linear_fc2.safetensors",
+  "model_1_linear_fc1.safetensors",
+  "model_1_linear_fc2.safetensors",
+  "model_2.safetensors",
+  "model_20.safetensors",
+  "model_20_linear_fc1.safetensors",
+  "model_20_linear_fc2.safetensors",
+  "model_21.safetensors",
+  "model_21_linear_fc1.safetensors",
+  "model_21_linear_fc2.safetensors",
+  "model_22.safetensors",
+  "model_22_linear_fc1.safetensors",
+  "model_22_linear_fc2.safetensors",
+  "model_23.safetensors",
+  "model_23_linear_fc1.safetensors",
+  "model_23_linear_fc2.safetensors",
+  "model_24.safetensors",
+  "model_24_linear_fc1.safetensors",
+  "model_24_linear_fc2.safetensors",
+  "model_25.safetensors",
+  "model_25_linear_fc1.safetensors",
+  "model_25_linear_fc2.safetensors",
+  "model_26.safetensors",
+  "model_26_linear_fc1.safetensors",
+  "model_26_linear_fc2.safetensors",
+  "model_27.safetensors",
+  "model_27_linear_fc1.safetensors",
+  "model_27_linear_fc2.safetensors",
+  "model_28.safetensors",
+  "model_28_linear_fc1.safetensors",
+  "model_28_linear_fc2.safetensors",
+  "model_29.safetensors",
+  "model_29_linear_fc1.safetensors",
+  "model_29_linear_fc2.safetensors",
+  "model_2_linear_fc1.safetensors",
+  "model_2_linear_fc2.safetensors",
+  "model_3.safetensors",
+  "model_30.safetensors",
+  "model_30_linear_fc1.safetensors",
+  "model_30_linear_fc2.safetensors",
+  "model_31.safetensors",
+  "model_31_linear_fc1.safetensors",
+  "model_31_linear_fc2.safetensors",
+  "model_32.safetensors",
+  "model_32_linear_fc1.safetensors",
+  "model_32_linear_fc2.safetensors",
+  "model_33.safetensors",
+  "model_33_linear_fc1.safetensors",
+  "model_33_linear_fc2.safetensors",
+  "model_34.safetensors",
+  "model_34_linear_fc1.safetensors",
+  "model_34_linear_fc2.safetensors",
+  "model_35.safetensors",
+  "model_35_linear_fc1.safetensors",
+  "model_35_linear_fc2.safetensors",
+  "model_36.safetensors",
+  "model_36_linear_fc1.safetensors",
+  "model_36_linear_fc2.safetensors",
+  "model_37.safetensors",
+  "model_37_linear_fc1.safetensors",
+  "model_37_linear_fc2.safetensors",
+  "model_38.safetensors",
+  "model_38_linear_fc1.safetensors",
+  "model_38_linear_fc2.safetensors",
+  "model_39.safetensors",
+  "model_39_linear_fc1.safetensors",
+  "model_39_linear_fc2.safetensors",
+  "model_3_linear_fc1.safetensors",
+  "model_3_linear_fc2.safetensors",
+  "model_4.safetensors",
+  "model_40.safetensors",
+  "model_40_linear_fc1.safetensors",
+  "model_40_linear_fc2.safetensors",
+  "model_41.safetensors",
+  "model_41_linear_fc1.safetensors",
+  "model_41_linear_fc2.safetensors",
+  "model_42.safetensors",
+  "model_42_linear_fc1.safetensors",
+  "model_42_linear_fc2.safetensors",
+  "model_43.safetensors",
+  "model_43_linear_fc1.safetensors",
+  "model_43_linear_fc2.safetensors",
+  "model_44.safetensors",
+  "model_44_linear_fc1.safetensors",
+  "model_44_linear_fc2.safetensors",
+  "model_45.safetensors",
+  "model_45_linear_fc1.safetensors",
+  "model_45_linear_fc2.safetensors",
+  "model_46.safetensors",
+  "model_46_linear_fc1.safetensors",
+  "model_46_linear_fc2.safetensors",
+  "model_47.safetensors",
+  "model_47_linear_fc1.safetensors",
+  "model_47_linear_fc2.safetensors",
+  "model_4_linear_fc1.safetensors",
+  "model_4_linear_fc2.safetensors",
+  "model_5.safetensors",
+  "model_5_linear_fc1.safetensors",
+  "model_5_linear_fc2.safetensors",
+  "model_6.safetensors",
+  "model_6_linear_fc1.safetensors",
+  "model_6_linear_fc2.safetensors",
+  "model_7.safetensors",
+  "model_7_linear_fc1.safetensors",
+  "model_7_linear_fc2.safetensors",
+  "model_8.safetensors",
+  "model_8_linear_fc1.safetensors",
+  "model_8_linear_fc2.safetensors",
+  "model_9.safetensors",
+  "model_9_linear_fc1.safetensors",
+  "model_9_linear_fc2.safetensors",
+  "model_embedding.safetensors",
+  "model_final.safetensors",
+  "model_mtp.safetensors"
+ ],
+ "patterns": {
+  "lm_head.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    152576,
+    4096
+   ],
+   "count": 1
+  },
+  "model.embed_tokens.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    152576,
+    4096
+   ],
+   "count": 1
+  },
+  "model.layers.N.input_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 48
+  },
+  "model.layers.N.mlp.down_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    16384
+   ],
+   "count": 1
+  },
+  "model.layers.N.mlp.down_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    32,
+    128
+   ],
+   "count": 1
+  },
+  "model.layers.N.mlp.experts.N.down_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    2048
+   ],
+   "count": 12032
+  },
+  "model.layers.N.mlp.experts.N.down_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    32,
+    16
+   ],
+   "count": 12032
+  },
+  "model.layers.N.mlp.experts.N.gate_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    4096
+   ],
+   "count": 12032
+  },
+  "model.layers.N.mlp.experts.N.gate_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    16,
+    32
+   ],
+   "count": 12032
+  },
+  "model.layers.N.mlp.experts.N.up_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    4096
+   ],
+   "count": 12032
+  },
+  "model.layers.N.mlp.experts.N.up_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    16,
+    32
+   ],
+   "count": 12032
+  },
+  "model.layers.N.mlp.gate.e_score_correction_bias": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    256
+   ],
+   "count": 47
+  },
+  "model.layers.N.mlp.gate.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    256,
+    4096
+   ],
+   "count": 47
+  },
+  "model.layers.N.mlp.gate_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    16384,
+    4096
+   ],
+   "count": 1
+  },
+  "model.layers.N.mlp.gate_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    128,
+    32
+   ],
+   "count": 1
+  },
+  "model.layers.N.mlp.up_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    16384,
+    4096
+   ],
+   "count": 1
+  },
+  "model.layers.N.mlp.up_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    128,
+    32
+   ],
+   "count": 1
+  },
+  "model.layers.N.post_attention_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 48
+  },
+  "model.layers.N.self_attn.attention_sink_bias": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    64
+   ],
+   "count": 39
+  },
+  "model.layers.N.self_attn.k_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    1536,
+    4096
+   ],
+   "count": 48
+  },
+  "model.layers.N.self_attn.k_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    12,
+    32
+   ],
+   "count": 48
+  },
+  "model.layers.N.self_attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    8192
+   ],
+   "count": 48
+  },
+  "model.layers.N.self_attn.q_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    12288,
+    4096
+   ],
+   "count": 48
+  },
+  "model.layers.N.self_attn.q_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    96,
+    32
+   ],
+   "count": 48
+  },
+  "model.layers.N.self_attn.v_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    1024,
+    4096
+   ],
+   "count": 48
+  },
+  "model.layers.N.self_attn.v_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    8,
+    32
+   ],
+   "count": 48
+  },
+  "model.mtp.layers.N.eh_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    8192
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.enorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.final_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.hnorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.input_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.mlp.down_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    16384
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.mlp.down_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    32,
+    128
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.mlp.gate_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    16384,
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.mlp.gate_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    128,
+    32
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.mlp.up_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    16384,
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.mlp.up_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    128,
+    32
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.pre_mlp_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.self_attn.attention_sink_bias": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    64
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.self_attn.k_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    1536,
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.self_attn.k_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    12,
+    32
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.self_attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    8192
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.self_attn.q_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    12288,
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.self_attn.q_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    96,
+    32
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.self_attn.v_proj.weight": {
+   "dtype": "F8_E4M3",
+   "rank": 2,
+   "example_shape": [
+    1024,
+    4096
+   ],
+   "count": 3
+  },
+  "model.mtp.layers.N.self_attn.v_proj.weight_scale_inv": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    8,
+    32
+   ],
+   "count": 3
+  },
+  "model.norm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 1
+  }
+ }
+}

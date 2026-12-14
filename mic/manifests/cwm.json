@@ -1,0 +1,86 @@
+{
+ "env": "cwm",
+ "repo": "facebook/cwm",
+ "revision": null,
+ "sha": "1b572b04e7f9613bb8ea902fedff4a1ed887c573",
+ "derived": "gated: header not readable without access. Names = CwmForCausalLM state dict (the PR's tests load facebook/cwm with CwmForCausalLM.from_pretrained, no key_mapping, and the tree has no conversion_mapping); dtype BF16 from the released config; 14 shards per the Hub file list. Re-capture with mic/release_manifest.py once access is granted.",
+ "sharded": true,
+ "files": [
+  "model-00001-of-00014.safetensors",
+  "model-00002-of-00014.safetensors",
+  "model-00003-of-00014.safetensors",
+  "model-00004-of-00014.safetensors",
+  "model-00005-of-00014.safetensors",
+  "model-00006-of-00014.safetensors",
+  "model-00007-of-00014.safetensors",
+  "model-00008-of-00014.safetensors",
+  "model-00009-of-00014.safetensors",
+  "model-00010-of-00014.safetensors",
+  "model-00011-of-00014.safetensors",
+  "model-00012-of-00014.safetensors",
+  "model-00013-of-00014.safetensors",
+  "model-00014-of-00014.safetensors"
+ ],
+ "patterns": {
+  "lm_head.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 1
+  },
+  "model.embed_tokens.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 1
+  },
+  "model.layers.N.input_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "count": 3
+  },
+  "model.layers.N.mlp.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 3
+  },
+  "model.layers.N.mlp.gate_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 3
+  },
+  "model.layers.N.mlp.up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 3
+  },
+  "model.layers.N.post_attention_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "count": 3
+  },
+  "model.layers.N.self_attn.k_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 3
+  },
+  "model.layers.N.self_attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 3
+  },
+  "model.layers.N.self_attn.q_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 3
+  },
+  "model.layers.N.self_attn.v_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "count": 3
+  },
+  "model.norm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "count": 1
+  }
+ }
+}

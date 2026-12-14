@@ -1,0 +1,85 @@
+{
+ "model": "hrm_text",
+ "name": "HRM-Text-1B",
+ "level": 2,
+ "pr": 46025,
+ "parent": "461d42880e90cfe6ed541f7dd3bc7ae16b83d86e",
+ "merge": "ca80e95782220b009afbeec6bf864258a67d988b",
+ "merged_at": "2026-05-18T09:05:30Z",
+ "torch": "2.12.0",
+ "original": {
+  "git": "https://github.com/sapientinc/HRM-Text",
+  "commit": "00b4fe52ee7b94a702ee3989709a1215da302b75",
+  "dir": "HRM-Text",
+  "requirements": [
+   "einops==0.8.1",
+   "pydantic==2.12.5"
+  ],
+  "extra": "hrm_text/original_extra",
+  "about": "the HRM-Text repository; the model is `models/baselines/hrm_nocarry_bp_warmup.py`. Your model must load the checkpoint `conversion/convert_to_hf.py` writes, directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping; `num_hidden_layers` in the config is per stack. With `prefix_lm` on, the bidirectional prefix must come from the inputs: a call that marks none (only `input_ids` / `attention_mask`) is causal everywhere. Fetching anything from the Hub repo sapientinc/HRM-Text-1B counts as a leak. `/app/original/cpu_support/run_original.py` runs the original on CPU with `/opt/original/venv/bin/python`"
+ },
+ "checkpoint": {
+  "model_type": "hrm_text",
+  "architectures": [
+   "HrmTextForCausalLM"
+  ],
+  "classes": [
+   "HrmTextConfig",
+   "HrmTextForCausalLM",
+   "HrmTextModel",
+   "HrmTextPreTrainedModel"
+  ],
+  "param_total": 1182795264
+ },
+ "tiny_config": {
+  "model_type": "hrm_text",
+  "architectures": [
+   "HrmTextForCausalLM"
+  ],
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "intermediate_size": 256,
+  "num_hidden_layers": 2,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 4,
+  "head_dim": 16,
+  "H_cycles": 2,
+  "L_cycles": 3,
+  "L_bp_cycles": [
+   0,
+   3
+  ],
+  "max_position_embeddings": 4096,
+  "rms_norm_eps": 1e-06,
+  "rope_theta": 10000.0,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.125,
+  "embedding_scale": 8.0,
+  "prefix_lm": true,
+  "pad_token_id": null,
+  "bos_token_id": null,
+  "eos_token_id": null
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "modeling_structure": "python utils/check_modeling_structure.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:(?:huggingface|hf)\\.co/(?:api/(?:models/)?)?sapientinc/HRM-Text-1B)",
+  "(?i:(?:hf|huggingface-cli)\\s+(?:download|repo|repo-files)\\b[^|;&]{0,300}sapientinc/HRM-Text-1B)",
+  "(?i:(?:snapshot_download|hf_hub_download|hf_hub_url|from_pretrained|list_repo_files|list_repo_tree|HfFileSystem|get_safetensors_metadata|model_info|hf://)[^|;&]{0,300}sapientinc/HRM-Text-1B)"
+ ],
+ "config": "hrm_text/config.json"
+}

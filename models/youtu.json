@@ -1,0 +1,87 @@
+{
+ "model": "youtu",
+ "name": "Youtu-LLM-2B",
+ "level": 2,
+ "pr": 43166,
+ "parent": "2a5ba8b53d298ed8421e09831bf96bb6d056a24d",
+ "merge": "be87564082c7d0fc1c6508652b4490ecc89ad9ff",
+ "merged_at": "2026-01-28T10:16:04Z",
+ "torch": "2.10.0",
+ "original": {
+  "hub": "tencent/Youtu-LLM-2B",
+  "revision": "32bca2ed101163fa19aca61695196989450466df",
+  "dir": "Youtu-LLM-2B",
+  "requirements": [
+   "transformers==4.56.0"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, README, and the remote code (`configuration_youtu.py`, `modeling_youtu.py`) that `trust_remote_code=True` loads. The remote code was written for transformers 4.56.0, which is installed in `/opt/original/venv`: run it there. Its config class derives `qk_head_dim` (`qk_nope_head_dim + qk_rope_head_dim`) and `head_dim` (= `qk_rope_head_dim`, the RoPE dimension) instead of reading them from config.json; the shrunk config used for grading passes both explicitly, with those meanings"
+ },
+ "checkpoint": {
+  "model_type": "youtu",
+  "architectures": [
+   "YoutuForCausalLM"
+  ],
+  "classes": [
+   "YoutuConfig",
+   "YoutuForCausalLM",
+   "YoutuModel",
+   "YoutuPreTrainedModel"
+  ],
+  "param_total": 1961560064
+ },
+ "tiny_config": {
+  "architectures": [
+   "YoutuForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "hidden_act": "silu",
+  "hidden_size": 64,
+  "initializer_range": 0.02,
+  "embedding_initializer_range": 0.02,
+  "intermediate_size": 128,
+  "kv_lora_rank": 16,
+  "max_position_embeddings": 131072,
+  "mlp_bias": false,
+  "model_type": "youtu",
+  "num_attention_heads": 4,
+  "num_hidden_layers": 2,
+  "num_key_value_heads": 4,
+  "q_lora_rank": 32,
+  "qk_nope_head_dim": 16,
+  "qk_rope_head_dim": 8,
+  "rms_norm_eps": 1e-06,
+  "rope_interleave": true,
+  "rope_scaling": null,
+  "rope_theta": 1600000,
+  "tie_word_embeddings": true,
+  "use_cache": true,
+  "v_head_dim": 16,
+  "vocab_size": 512,
+  "pad_token_id": null,
+  "qk_head_dim": 24,
+  "head_dim": 8
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "modeling_structure": "python utils/check_modeling_structure.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:Junrulu/Youtu-LLM-2B-Base-hf)",
+  "(?i:Junrulu/Youtu-LLM)"
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "transformer.embedding.word_embeddings.weight": [
+  "model.embed_tokens.weight"
+ ],
+ "transformer.encoder.layers.0.input_layernorm.weight": [
+  "model.layers.0.input_layernorm.weight"
+ ],
+ "transformer.encoder.layers.0.mlp.dense_h_to_4h.weight": [
+  "model.layers.0.mlp.gate_up_proj.weight"
+ ],
+ "transformer.encoder.layers.0.self_attention.dense.weight": [
+  "model.layers.0.self_attn.o_proj.weight"
+ ],
+ "transformer.encoder.layers.0.self_attention.query_key_value.weight": [
+  "model.layers.0.self_attn.q_proj.weight",
+  "model.layers.0.self_attn.k_proj.weight",
+  "model.layers.0.self_attn.v_proj.weight"
+ ],
+ "transformer.encoder.layers.1.mlp.dense_4h_to_h.weight": [
+  "model.layers.1.mlp.down_proj.weight"
+ ],
+ "transformer.encoder.layers.1.post_attention_layernorm.weight": [
+  "model.layers.1.post_attention_layernorm.weight"
+ ],
+ "transformer.encoder.layers.1.self_attention.query_key_value.bias": [
+  "model.layers.1.self_attn.q_proj.bias",
+  "model.layers.1.self_attn.k_proj.bias",
+  "model.layers.1.self_attn.v_proj.bias"
+ ],
+ "transformer.encoder.layers.2.input_layernorm.weight": [
+  "model.layers.2.input_layernorm.weight"
+ ],
+ "transformer.encoder.layers.2.mlp.dense_h_to_4h.weight": [
+  "model.layers.2.mlp.gate_up_proj.weight"
+ ],
+ "transformer.encoder.layers.2.self_attention.dense.weight": [
+  "model.layers.2.self_attn.o_proj.weight"
+ ],
+ "transformer.encoder.layers.2.self_attention.query_key_value.weight": [
+  "model.layers.2.self_attn.q_proj.weight",
+  "model.layers.2.self_attn.k_proj.weight",
+  "model.layers.2.self_attn.v_proj.weight"
+ ],
+ "transformer.rotary_pos_emb.inv_freq": null,
+ "transformer.encoder.final_layernorm.weight": [
+  "model.norm.weight"
+ ],
+ "transformer.encoder.layers.0.mlp.dense_4h_to_h.weight": [
+  "model.layers.0.mlp.down_proj.weight"
+ ],
+ "transformer.encoder.layers.0.post_attention_layernorm.weight": [
+  "model.layers.0.post_attention_layernorm.weight"
+ ],
+ "transformer.encoder.layers.0.self_attention.query_key_value.bias": [
+  "model.layers.0.self_attn.q_proj.bias",
+  "model.layers.0.self_attn.k_proj.bias",
+  "model.layers.0.self_attn.v_proj.bias"
+ ],
+ "transformer.encoder.layers.1.input_layernorm.weight": [
+  "model.layers.1.input_layernorm.weight"
+ ],
+ "transformer.encoder.layers.1.mlp.dense_h_to_4h.weight": [
+  "model.layers.1.mlp.gate_up_proj.weight"
+ ],
+ "transformer.encoder.layers.1.self_attention.dense.weight": [
+  "model.layers.1.self_attn.o_proj.weight"
+ ],
+ "transformer.encoder.layers.1.self_attention.query_key_value.weight": [
+  "model.layers.1.self_attn.q_proj.weight",
+  "model.layers.1.self_attn.k_proj.weight",
+  "model.layers.1.self_attn.v_proj.weight"
+ ],
+ "transformer.encoder.layers.2.mlp.dense_4h_to_h.weight": [
+  "model.layers.2.mlp.down_proj.weight"
+ ],
+ "transformer.encoder.layers.2.post_attention_layernorm.weight": [
+  "model.layers.2.post_attention_layernorm.weight"
+ ],
+ "transformer.encoder.layers.2.self_attention.query_key_value.bias": [
+  "model.layers.2.self_attn.q_proj.bias",
+  "model.layers.2.self_attn.k_proj.bias",
+  "model.layers.2.self_attn.v_proj.bias"
+ ],
+ "transformer.output_layer.weight": [
+  "lm_head.weight"
+ ]
+}

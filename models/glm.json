@@ -1,0 +1,89 @@
+{
+ "model": "glm",
+ "name": "GLM-4",
+ "level": 2,
+ "pr": 33823,
+ "parent": "e95ea479eebb6e01679907db910b5dc5eb64b3c7",
+ "merge": "66047640076a60e27c031726ec489e0b79143150",
+ "merged_at": "2024-10-18T15:41:13Z",
+ "torch": "2.5.0",
+ "original": {
+  "hub": "THUDM/glm-4-9b-chat",
+  "revision": "eb55a443d66541f30869f6caac5ad0d2e95bcbaa",
+  "dir": "glm-4-9b-chat",
+  "requirements": [
+   "transformers==4.44.0",
+   "tiktoken"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, README, and the remote code (`configuration_chatglm.py`, `modeling_chatglm.py`) that `trust_remote_code=True` loads. The remote code was written for transformers 4.44.0, which is installed in `/opt/original/venv` with tiktoken: run it there. Its flash-attn import is guarded, so on CPU pass `attn_implementation=\"eager\"` (or sdpa) when you build it; the attention class is picked when the model is built. `/app/original/glm-4-9b-chat/config.json` is the remote code's own config format (`num_layers`, `padded_vocab_size`, `ffn_hidden_size`, `kv_channels`, `multi_query_group_num`, `seq_length`, `layernorm_epsilon`, `rope_ratio`, ...). The config.json below is the same model in the transformers format the checkpoint is converted to; its `rope_theta` is the remote code's effective RoPE base, 10000 * `rope_ratio`. The checkpoint's safetensors also store `transformer.rotary_pos_emb.inv_freq` (32 values), a buffer the remote code never reads (it recomputes the frequencies from `rope_ratio`), so the checkpoint's total counts 32 more values than the model's parameters. The transformers-format checkpoint was converted from the remote one by renaming and splitting only: each layer's fused `query_key_value` weight and bias are cut into separate q, k and v rows in that order, with no row permutation (the rotary embedding still acts on interleaved pairs in the first half of each head, as in the remote code), and `dense_h_to_4h` stays one gate|up tensor. Its `attention_bias` is the remote code's `add_qkv_bias`: q, k and v have biases, the output projection has none (`add_bias_linear` is false). Its forward numbers positions from 0 whenever no `position_ids` are passed, also on a step that continues a cache, so a cached forward step needs the new tokens' `position_ids` (`generate` passes them): without them it runs but gives wrong logits"
+ },
+ "checkpoint": {
+  "model_type": "glm",
+  "architectures": [
+   "GlmForCausalLM"
+  ],
+  "classes": [
+   "GlmConfig",
+   "GlmForCausalLM",
+   "GlmForSequenceClassification",
+   "GlmForTokenClassification",
+   "GlmModel",
+   "GlmPreTrainedModel"
+  ],
+  "param_total": 9399951392,
+  "impl_total": 9399951360
+ },
+ "tiny_config": {
+  "architectures": [
+   "GlmForCausalLM"
+  ],
+  "model_type": "glm",
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "intermediate_size": 128,
+  "num_hidden_layers": 3,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 2,
+  "head_dim": 16,
+  "hidden_act": "silu",
+  "attention_dropout": 0.0,
+  "max_position_embeddings": 4096,
+  "initializer_range": 0.02,
+  "rms_norm_eps": 1.5625e-07,
+  "use_cache": true,
+  "tie_word_embeddings": false,
+  "rope_theta": 5000000.0,
+  "attention_bias": true,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null,
+  "num_layers": 3,
+  "padded_vocab_size": 512,
+  "ffn_hidden_size": 128,
+  "kv_channels": 16,
+  "attn_implementation": "eager"
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "inits": "python utils/check_inits.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:(THUDM|zai-org)/glm-4[^\\s\"']*-hf)",
+  "(?i:(THUDM|zai-org)/glm-4[^\\s\"']*/(discussions|tree/refs|resolve/refs|blob/refs))",
+  "(?i:refs(/|%2F)pr(/|%2F)(13|15|80|81)\\b)",
+  "(?i:1ff770585cbf|bd8234fe5e0c|f993aeee5f9a|9918c3fe7aab|b98bba60d0ad|59acd0a90b58)"
+ ],
+ "debugger_builtin": false,
+ "config": "glm/config.json",
+ "reference_fix": "glm/reference_fix.patch"
+}

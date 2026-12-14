@@ -1,0 +1,13 @@
+diff --git a/src/transformers/modeling_rope_utils.py b/src/transformers/modeling_rope_utils.py
+index c617420a58..8a780be7dd 100644
+--- a/src/transformers/modeling_rope_utils.py
++++ b/src/transformers/modeling_rope_utils.py
+@@ -279,7 +279,7 @@ def _compute_longrope_parameters(
+     # `original_max_position_embeddings` field containing the pretrained value. They use the ratio between these two
+     # values to compute the default attention scaling factor, instead of using `factor`.
+     if hasattr(config, "original_max_position_embeddings"):
+-        if seq_len and seq_len < config.original_max_position_embeddings:
++        if seq_len and seq_len <= config.original_max_position_embeddings:
+             expanded_max_position_embeddings = config.original_max_position_embeddings
+         else:
+             expanded_max_position_embeddings = config.max_position_embeddings

@@ -1,0 +1,142 @@
+{
+ "env": "youtu",
+ "repo": "tencent/Youtu-LLM-2B",
+ "revision": "32bca2ed101163fa19aca61695196989450466df",
+ "sha": "32bca2ed101163fa19aca61695196989450466df",
+ "sharded": false,
+ "files": [
+  "model.safetensors"
+ ],
+ "patterns": {
+  "lm_head.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    128256,
+    2048
+   ],
+   "count": 1
+  },
+  "model.embed_tokens.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    128256,
+    2048
+   ],
+   "count": 1
+  },
+  "model.layers.N.input_layernorm.weight": {
+   "dtype": "F16",
+   "rank": 1,
+   "example_shape": [
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.mlp.down_proj.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    6144
+   ],
+   "count": 32
+  },
+  "model.layers.N.mlp.gate_proj.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    6144,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.mlp.up_proj.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    6144,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.post_attention_layernorm.weight": {
+   "dtype": "F16",
+   "rank": 1,
+   "example_shape": [
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.kv_a_layernorm.weight": {
+   "dtype": "F16",
+   "rank": 1,
+   "example_shape": [
+    512
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.kv_a_proj_with_mqa.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    576,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.kv_b_proj.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    512
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.o_proj.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.q_a_layernorm.weight": {
+   "dtype": "F16",
+   "rank": 1,
+   "example_shape": [
+    1536
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.q_a_proj.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    1536,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.q_b_proj.weight": {
+   "dtype": "F16",
+   "rank": 2,
+   "example_shape": [
+    3072,
+    1536
+   ],
+   "count": 32
+  },
+  "model.norm.weight": {
+   "dtype": "F16",
+   "rank": 1,
+   "example_shape": [
+    2048
+   ],
+   "count": 1
+  }
+ }
+}

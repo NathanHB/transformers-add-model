@@ -1,0 +1,335 @@
+{
+ "env": "kimi_linear",
+ "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+ "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+ "sha": "e1df551a447157d4658b573f9a695d57658590e9",
+ "sharded": true,
+ "files": [
+  "model-00001-of-00020.safetensors",
+  "model-00002-of-00020.safetensors",
+  "model-00003-of-00020.safetensors",
+  "model-00004-of-00020.safetensors",
+  "model-00005-of-00020.safetensors",
+  "model-00006-of-00020.safetensors",
+  "model-00007-of-00020.safetensors",
+  "model-00008-of-00020.safetensors",
+  "model-00009-of-00020.safetensors",
+  "model-00010-of-00020.safetensors",
+  "model-00011-of-00020.safetensors",
+  "model-00012-of-00020.safetensors",
+  "model-00013-of-00020.safetensors",
+  "model-00014-of-00020.safetensors",
+  "model-00015-of-00020.safetensors",
+  "model-00016-of-00020.safetensors",
+  "model-00017-of-00020.safetensors",
+  "model-00018-of-00020.safetensors",
+  "model-00019-of-00020.safetensors",
+  "model-00020-of-00020.safetensors"
+ ],
+ "patterns": {
+  "lm_head.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    163840,
+    2304
+   ],
+   "count": 1
+  },
+  "model.embed_tokens.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    163840,
+    2304
+   ],
+   "count": 1
+  },
+  "model.layers.N.block_sparse_moe.experts.N.w1.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1024,
+    2304
+   ],
+   "count": 6656
+  },
+  "model.layers.N.block_sparse_moe.experts.N.w2.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2304,
+    1024
+   ],
+   "count": 6656
+  },
+  "model.layers.N.block_sparse_moe.experts.N.w3.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1024,
+    2304
+   ],
+   "count": 6656
+  },
+  "model.layers.N.block_sparse_moe.gate.e_score_correction_bias": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    256
+   ],
+   "count": 26
+  },
+  "model.layers.N.block_sparse_moe.gate.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    256,
+    2304
+   ],
+   "count": 26
+  },
+  "model.layers.N.block_sparse_moe.shared_experts.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2304,
+    1024
+   ],
+   "count": 26
+  },
+  "model.layers.N.block_sparse_moe.shared_experts.gate_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1024,
+    2304
+   ],
+   "count": 26
+  },
+  "model.layers.N.block_sparse_moe.shared_experts.up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1024,
+    2304
+   ],
+   "count": 26
+  },
+  "model.layers.N.input_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    2304
+   ],
+   "count": 27
+  },
+  "model.layers.N.mlp.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2304,
+    9216
+   ],
+   "count": 1
+  },
+  "model.layers.N.mlp.gate_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    9216,
+    2304
+   ],
+   "count": 1
+  },
+  "model.layers.N.mlp.up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    9216,
+    2304
+   ],
+   "count": 1
+  },
+  "model.layers.N.post_attention_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    2304
+   ],
+   "count": 27
+  },
+  "model.layers.N.self_attn.A_log": {
+   "dtype": "F32",
+   "rank": 4,
+   "example_shape": [
+    1,
+    1,
+    32,
+    1
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.b_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    32,
+    2304
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.dt_bias": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.f_a_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    128,
+    2304
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.f_b_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    128
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.g_a_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    128,
+    2304
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.g_b_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    128
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.k_conv1d.weight": {
+   "dtype": "BF16",
+   "rank": 3,
+   "example_shape": [
+    4096,
+    1,
+    4
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.k_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    2304
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.kv_a_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    512
+   ],
+   "count": 7
+  },
+  "model.layers.N.self_attn.kv_a_proj_with_mqa.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    576,
+    2304
+   ],
+   "count": 7
+  },
+  "model.layers.N.self_attn.kv_b_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    8192,
+    512
+   ],
+   "count": 7
+  },
+  "model.layers.N.self_attn.o_norm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    128
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2304,
+    4096
+   ],
+   "count": 27
+  },
+  "model.layers.N.self_attn.q_conv1d.weight": {
+   "dtype": "BF16",
+   "rank": 3,
+   "example_shape": [
+    4096,
+    1,
+    4
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.q_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    2304
+   ],
+   "count": 27
+  },
+  "model.layers.N.self_attn.v_conv1d.weight": {
+   "dtype": "BF16",
+   "rank": 3,
+   "example_shape": [
+    4096,
+    1,
+    4
+   ],
+   "count": 20
+  },
+  "model.layers.N.self_attn.v_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    2304
+   ],
+   "count": 20
+  },
+  "model.norm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    2304
+   ],
+   "count": 1
+  }
+ }
+}

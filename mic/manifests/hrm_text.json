@@ -1,0 +1,110 @@
+{
+ "env": "hrm_text",
+ "repo": "sapientinc/HRM-Text-1B",
+ "revision": "6cc810fb8c",
+ "sha": "6cc810fb8cbead564360850b99993b9ac810a00b",
+ "sharded": false,
+ "files": [
+  "model.safetensors"
+ ],
+ "patterns": {
+  "lm_head.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    65536,
+    1536
+   ],
+   "count": 1
+  },
+  "model.H_module.layers.N.attn.gqkv_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    6144,
+    1536
+   ],
+   "count": 16
+  },
+  "model.H_module.layers.N.attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1536,
+    1536
+   ],
+   "count": 16
+  },
+  "model.H_module.layers.N.mlp.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1536,
+    4096
+   ],
+   "count": 16
+  },
+  "model.H_module.layers.N.mlp.gate_up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    8192,
+    1536
+   ],
+   "count": 16
+  },
+  "model.L_module.layers.N.attn.gqkv_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    6144,
+    1536
+   ],
+   "count": 16
+  },
+  "model.L_module.layers.N.attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1536,
+    1536
+   ],
+   "count": 16
+  },
+  "model.L_module.layers.N.mlp.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1536,
+    4096
+   ],
+   "count": 16
+  },
+  "model.L_module.layers.N.mlp.gate_up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    8192,
+    1536
+   ],
+   "count": 16
+  },
+  "model.embed_tokens.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    65536,
+    1536
+   ],
+   "count": 1
+  },
+  "model.z_L_init": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    1536
+   ],
+   "count": 1
+  }
+ }
+}

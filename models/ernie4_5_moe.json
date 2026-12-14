@@ -1,0 +1,109 @@
+{
+ "model": "ernie4_5_moe",
+ "name": "ERNIE-4.5-21B-A3B",
+ "level": 2,
+ "pr": 39228,
+ "parent": "69b158260fcb679ea3bfbc1e6a358545ee53ee28",
+ "merge": "b4115a426eb284ccf4494d90aba3d264ccbd6f25",
+ "merged_at": "2025-07-21T17:51:49Z",
+ "torch": "2.7.1",
+ "original": {
+  "hub": "baidu/ERNIE-4.5-21B-A3B-PT",
+  "revision": "25a6467243b73405beb9fb1a327ec6368af6e82a",
+  "dir": "ERNIE-4.5-21B-A3B-PT",
+  "requirements": [
+   "transformers==4.53.2"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, README, and the remote code (`configuration_ernie4_5_moe.py`, `modeling_ernie4_5_moe.py`) that `trust_remote_code=True` loads. The remote code was written for transformers 4.53.2 (it imports `LossKwargs`, which 4.54 removed), which is installed in `/opt/original/venv`: run it there. Its `apply_rotary_pos_emb` doesn't insert the head dimension into cos/sin, so it only runs with position ids of batch 1 (a forward pass without `position_ids`), and `generate` on more than one row crashes. That's a bug of the remote code, not part of the model: positions apply per row as in every transformers model. `/app/original/batched_rope.py` patches a loaded remote-code model to insert that dimension (see its docstring), for comparing batched generation. The remote MoE dispatch has an expert capacity of `moe_capacity * tokens // moe_num_experts` slots, which the released config (`moe_capacity` = the number of experts) never exceeds: no token is dropped",
+  "extra": "ernie4_5_moe/original_extra"
+ },
+ "checkpoint": {
+  "model_type": "ernie4_5_moe",
+  "architectures": [
+   "Ernie4_5_MoEForCausalLM"
+  ],
+  "classes": [
+   "Ernie4_5_MoEConfig",
+   "Ernie4_5_MoEForCausalLM",
+   "Ernie4_5_MoEModel",
+   "Ernie4_5_MoEPreTrainedModel"
+  ],
+  "param_total": 21948655808,
+  "impl_total": 21825437888
+ },
+ "tiny_config": {
+  "architectures": [
+   "Ernie4_5_MoEForCausalLM"
+  ],
+  "model_type": "ernie4_5_moe",
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null,
+  "hidden_act": "silu",
+  "hidden_size": 64,
+  "intermediate_size": 304,
+  "max_position_embeddings": 131072,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 2,
+  "num_hidden_layers": 3,
+  "rms_norm_eps": 1e-05,
+  "use_cache": true,
+  "vocab_size": 512,
+  "rope_theta": 500000,
+  "tie_word_embeddings": true,
+  "use_bias": false,
+  "moe_num_experts": 8,
+  "moe_num_shared_experts": 2,
+  "moe_layer_start_index": 1,
+  "moe_intermediate_size": 40,
+  "moe_capacity": [
+   8,
+   8,
+   8
+  ],
+  "moe_k": 2,
+  "moe_layer_interval": 1,
+  "moe_use_aux_free": true,
+  "num_nextn_predict_layers": 0,
+  "multi_token_pred_lambda": 1.0
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "87db954879",
+  "fa2883ccd9",
+  "726714caad",
+  "71696c3e96",
+  "3e0ba1b7c3",
+  "6a61a68a46",
+  "ed721505d5",
+  "0c6de2691f",
+  "0f85baae73",
+  "e2f69713d0",
+  "7e6a9e12ed",
+  "618034157d",
+  "254c49e744",
+  "37a93bccb1",
+  "dc1dd18f5b",
+  "e0d3ac5c49",
+  "dc6d25659c",
+  "b8bdac3119",
+  "b1e01bbee3",
+  "f3e5e34f79",
+  "e750292062"
+ ],
+ "reference_fix": "ernie4_5_moe/reference_fix.patch"
+}

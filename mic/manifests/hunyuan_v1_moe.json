@@ -1,0 +1,192 @@
+{
+ "env": "hunyuan_v1_moe",
+ "repo": "tencent/Hunyuan-A13B-Instruct",
+ "revision": "290ddb9a56ed23c2c83a1c8081533e58925df952",
+ "sha": "290ddb9a56ed23c2c83a1c8081533e58925df952",
+ "sharded": true,
+ "files": [
+  "model-00001-of-00033.safetensors",
+  "model-00002-of-00033.safetensors",
+  "model-00003-of-00033.safetensors",
+  "model-00004-of-00033.safetensors",
+  "model-00005-of-00033.safetensors",
+  "model-00006-of-00033.safetensors",
+  "model-00007-of-00033.safetensors",
+  "model-00008-of-00033.safetensors",
+  "model-00009-of-00033.safetensors",
+  "model-00010-of-00033.safetensors",
+  "model-00011-of-00033.safetensors",
+  "model-00012-of-00033.safetensors",
+  "model-00013-of-00033.safetensors",
+  "model-00014-of-00033.safetensors",
+  "model-00015-of-00033.safetensors",
+  "model-00016-of-00033.safetensors",
+  "model-00017-of-00033.safetensors",
+  "model-00018-of-00033.safetensors",
+  "model-00019-of-00033.safetensors",
+  "model-00020-of-00033.safetensors",
+  "model-00021-of-00033.safetensors",
+  "model-00022-of-00033.safetensors",
+  "model-00023-of-00033.safetensors",
+  "model-00024-of-00033.safetensors",
+  "model-00025-of-00033.safetensors",
+  "model-00026-of-00033.safetensors",
+  "model-00027-of-00033.safetensors",
+  "model-00028-of-00033.safetensors",
+  "model-00029-of-00033.safetensors",
+  "model-00030-of-00033.safetensors",
+  "model-00031-of-00033.safetensors",
+  "model-00032-of-00033.safetensors",
+  "model-00033-of-00033.safetensors"
+ ],
+ "patterns": {
+  "model.embed_tokens.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    128167,
+    4096
+   ],
+   "count": 1
+  },
+  "model.layers.N.input_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 32
+  },
+  "model.layers.N.mlp.experts.N.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    3072
+   ],
+   "count": 2048
+  },
+  "model.layers.N.mlp.experts.N.gate_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    3072,
+    4096
+   ],
+   "count": 2048
+  },
+  "model.layers.N.mlp.experts.N.up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    3072,
+    4096
+   ],
+   "count": 2048
+  },
+  "model.layers.N.mlp.gate.wg.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    64,
+    4096
+   ],
+   "count": 32
+  },
+  "model.layers.N.mlp.shared_mlp.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    3072
+   ],
+   "count": 32
+  },
+  "model.layers.N.mlp.shared_mlp.gate_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    3072,
+    4096
+   ],
+   "count": 32
+  },
+  "model.layers.N.mlp.shared_mlp.up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    3072,
+    4096
+   ],
+   "count": 32
+  },
+  "model.layers.N.post_attention_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.k_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1024,
+    4096
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.key_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    128
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    4096
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.q_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    4096
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.query_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    128
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.v_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1024,
+    4096
+   ],
+   "count": 32
+  },
+  "model.norm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 1
+  }
+ }
+}

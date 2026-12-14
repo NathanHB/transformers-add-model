@@ -4,17 +4,23 @@ Harbor tasks where an agent adds a model architecture to 🤗 transformers from 
 graded by logprob equivalence with the merged implementation.
 
 ```
-models/<model>.json   one file per task: the PR, the original code (pinned), the tiny config, the repo checks
+models/<model>.json   one file per v1 task (27): the PR, the original code (pinned), the tiny config, the repo checks
 task/                 what every task is made of
   instruction.md        prompt template ($placeholders)
   Dockerfile            image: transformers at the PR's parent commit + the original code + its own venv
   task.toml             Harbor config template
   tests/                the verifier, copied unchanged into every task (verify.sh + grade.py + checks)
   tools/                the transformers model debugger, for the agent
-build.py              models/<m>.json -> tasks/<m>/ (a Harbor task); also `new` and `validate`
-review/               offline review-quality judge (report-only, not part of the reward)
-infra/                HF infra: task images as Spaces, bucket staging, HF Jobs launch
-tasks/  .cache/       generated
+build.py              models/<m>.json -> tasks/<m>/ (a Harbor task); also `new`, `validate` and `revise`
+mic/                  v1 grading, MIC-style: the vendor's release format + from_pretrained (mic/REPORT.md);
+                      make_tasks.py builds the v1 tasks (tasks_mic_v1) from tasks/, job_gpu.sh / launch_gpu.sh run them
+  harness/sbx_root_prep.py  huggingface_hub >= 2.7 runs sandboxes unprivileged: prepares the image as root at start
+infra/                HF infra: task images, bucket staging, HF Jobs launch, review loop (+ harness/: the pi-sr agent)
+review/               offline review-quality judge (used by build.py revise and infra/review_loop.py)
+(legacy)              everything not needed to build and run v1 (v1/v2 docs and scripts, the review judge, the
+                      lean-port skill and review gate, result pages and explorers, research, non-v1 models, local data)
+                      is in the private bucket hf://buckets/SaylorTwift/transformers-add-model-legacy
+tasks/  .cache/       generated (gitignored)
 ```
 
 Adding a new model: follow `ENV_BUILDING.md` (workflow, pitfalls, fixes). Agent tooling: `TOOLING.md`.

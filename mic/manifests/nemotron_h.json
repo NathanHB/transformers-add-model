@@ -1,0 +1,215 @@
+{
+ "env": "nemotron_h",
+ "repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+ "revision": "5a48de7e98cce824b3456eb9857ded839c3b6475",
+ "sha": "5a48de7e98cce824b3456eb9857ded839c3b6475",
+ "sharded": true,
+ "files": [
+  "model-00001-of-00013.safetensors",
+  "model-00002-of-00013.safetensors",
+  "model-00003-of-00013.safetensors",
+  "model-00004-of-00013.safetensors",
+  "model-00005-of-00013.safetensors",
+  "model-00006-of-00013.safetensors",
+  "model-00007-of-00013.safetensors",
+  "model-00008-of-00013.safetensors",
+  "model-00009-of-00013.safetensors",
+  "model-00010-of-00013.safetensors",
+  "model-00011-of-00013.safetensors",
+  "model-00012-of-00013.safetensors",
+  "model-00013-of-00013.safetensors"
+ ],
+ "patterns": {
+  "backbone.embeddings.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    131072,
+    2688
+   ],
+   "count": 1
+  },
+  "backbone.layers.N.mixer.A_log": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    64
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.D": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    64
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.conv1d.bias": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    6144
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.conv1d.weight": {
+   "dtype": "BF16",
+   "rank": 3,
+   "example_shape": [
+    6144,
+    1,
+    4
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.dt_bias": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    64
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.experts.N.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2688,
+    1856
+   ],
+   "count": 2944
+  },
+  "backbone.layers.N.mixer.experts.N.up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    1856,
+    2688
+   ],
+   "count": 2944
+  },
+  "backbone.layers.N.mixer.gate.e_score_correction_bias": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    128
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.gate.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    128,
+    2688
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.in_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    10304,
+    2688
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.k_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    256,
+    2688
+   ],
+   "count": 6
+  },
+  "backbone.layers.N.mixer.norm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2688,
+    4096
+   ],
+   "count": 6
+  },
+  "backbone.layers.N.mixer.out_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2688,
+    4096
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.q_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    2688
+   ],
+   "count": 6
+  },
+  "backbone.layers.N.mixer.shared_experts.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2688,
+    3712
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.shared_experts.up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    3712,
+    2688
+   ],
+   "count": 23
+  },
+  "backbone.layers.N.mixer.v_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    256,
+    2688
+   ],
+   "count": 6
+  },
+  "backbone.layers.N.norm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    2688
+   ],
+   "count": 52
+  },
+  "backbone.norm_f.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    2688
+   ],
+   "count": 1
+  },
+  "lm_head.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    131072,
+    2688
+   ],
+   "count": 1
+  }
+ }
+}

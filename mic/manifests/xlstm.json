@@ -1,0 +1,173 @@
+{
+ "env": "xlstm",
+ "repo": "NX-AI/xLSTM-7b",
+ "revision": null,
+ "sha": "9dc507bd0939cf372a4a4f667335651d8e49dddb",
+ "sharded": true,
+ "files": [
+  "model-00001-of-00006.safetensors",
+  "model-00002-of-00006.safetensors",
+  "model-00003-of-00006.safetensors",
+  "model-00004-of-00006.safetensors",
+  "model-00005-of-00006.safetensors",
+  "model-00006-of-00006.safetensors"
+ ],
+ "patterns": {
+  "backbone.blocks.N.ffn.proj_down.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    10944
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.ffn.proj_up.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    10944,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.ffn.proj_up_gate.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    10944,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.fgate_preact.bias": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    8
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.fgate_preact.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    8,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.igate_preact.bias": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    8
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.igate_preact.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    8,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.k.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.multihead_norm.weight": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.ogate_preact.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.out_proj.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.q.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.mlstm_layer.v.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.norm_ffn.weight": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.blocks.N.norm_mlstm.weight": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 32
+  },
+  "backbone.embeddings.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    50304,
+    4096
+   ],
+   "count": 1
+  },
+  "backbone.out_norm.weight": {
+   "dtype": "F32",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 1
+  },
+  "lm_head.weight": {
+   "dtype": "F32",
+   "rank": 2,
+   "example_shape": [
+    50304,
+    4096
+   ],
+   "count": 1
+  }
+ }
+}

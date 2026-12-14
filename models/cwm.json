@@ -1,0 +1,92 @@
+{
+ "model": "cwm",
+ "name": "CWM (Code World Model)",
+ "level": 3,
+ "pr": 41199,
+ "parent": "589fc29c9da0b98b8a9cdf3b0d4cbe949886c274",
+ "merge": "0eae41ad36c2a9823bf3906eb9e332f125583998",
+ "merged_at": "2025-10-09T15:57:45Z",
+ "torch": "2.8.0",
+ "original": {
+  "git": "https://github.com/facebookresearch/cwm",
+  "commit": "7930e0298bf32aae28cc0e35e18a54c772603364",
+  "dir": "cwm",
+  "requirements": [
+   "numpy",
+   "xxhash"
+  ],
+  "extra": "cwm/original_extra",
+  "about": "the CWM repository; the model is `cwm/model/transformer.py`, its forward `cwm/fastgen/forward.py`. Your model must load facebook/cwm's checkpoint (gated): Llama-format safetensors (Llama tensor names, q/k rows permuted for rotate-half RoPE), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. `/app/original/cpu_support/run_original.py` runs the original on CPU with `/opt/original/venv/bin/python` (it takes CWM's own unpermuted layout)"
+ },
+ "checkpoint": {
+  "model_type": "cwm",
+  "architectures": [
+   "CwmForCausalLM"
+  ],
+  "classes": [
+   "CwmConfig",
+   "CwmPreTrainedModel",
+   "CwmModel",
+   "CwmForCausalLM"
+  ],
+  "param_total": 32581097472
+ },
+ "tiny_config": {
+  "architectures": [
+   "CwmForCausalLM"
+  ],
+  "model_type": "cwm",
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "intermediate_size": 224,
+  "num_hidden_layers": 3,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 2,
+  "head_dim": 16,
+  "hidden_act": "silu",
+  "max_position_embeddings": 131072,
+  "initializer_range": 0.02,
+  "rms_norm_eps": 1e-05,
+  "rope_theta": 1000000.0,
+  "rope_scaling": {
+   "factor": 16.0,
+   "high_freq_factor": 4.0,
+   "low_freq_factor": 1.0,
+   "original_max_position_embeddings": 8192,
+   "rope_type": "llama3"
+  },
+  "sliding_window": 32,
+  "layer_types": [
+   "full_attention",
+   "sliding_attention",
+   "full_attention"
+  ],
+  "attention_dropout": 0.0,
+  "mlp_bias": false,
+  "tie_word_embeddings": false,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:hf-tiny-v2/tiny-random-cwm)",
+  "(?i:hf-internal-testing/[^\\s\"']*cwm)"
+ ],
+ "config": "cwm/config.json",
+ "reference_fix": "cwm/reference_fix.patch"
+}

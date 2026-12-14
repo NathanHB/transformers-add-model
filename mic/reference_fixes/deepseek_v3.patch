@@ -1,0 +1,66 @@
+deepseek_v3: the release is FP8 (block-scaled, quantization_config) and grading runs on CPU; the merged-era FP8 quantizer
+refuses to load without a CUDA GPU (compute capability >= 9). Upstream fixed this later for every FP8 model:
+  afd039d1ca [quantization] Dequant fp8 when cuda or xpu not available (#42511)
+which needs the v5 loading machinery (WeightConverter). Same behaviour on this tree: without a GPU a pre-quantized
+checkpoint loads, then every FP8Linear becomes an nn.Linear holding weight x block scale in the load dtype, and the
+model is no longer marked quantized (as upstream's dequantized model).
+
+diff --git a/src/transformers/quantizers/quantizer_finegrained_fp8.py b/src/transformers/quantizers/quantizer_finegrained_fp8.py
+index ac6b735512..6930b8c557 100644
+--- a/src/transformers/quantizers/quantizer_finegrained_fp8.py
++++ b/src/transformers/quantizers/quantizer_finegrained_fp8.py
+@@ -48,6 +48,13 @@ class FineGrainedFP8HfQuantizer(HfQuantizer):
+             )
+ 
+         if not torch.cuda.is_available():
++            if self.pre_quantized:
++                # as upstream #42511: without a GPU, a pre-quantized checkpoint is dequantized while loading
++                logger.warning_once(
++                    "Using FP8 quantized models requires a GPU, we will dequantize the model since no GPU is available"
++                )
++                self.dequantize_on_load = True
++                return
+             raise RuntimeError("No GPU found. A GPU is needed for FP8 quantization.")
+ 
+         compute_capability = torch.cuda.get_device_capability()
+@@ -79,6 +86,7 @@ class FineGrainedFP8HfQuantizer(HfQuantizer):
+         if torch_dtype is None:
+             logger.info("Setting torch_dtype to torch.float32 as no torch_dtype was specified in from_pretrained")
+             torch_dtype = torch.float32
++        self.torch_dtype = torch_dtype
+         return torch_dtype
+ 
+     def create_quantized_param(
+@@ -180,6 +188,32 @@ class FineGrainedFP8HfQuantizer(HfQuantizer):
+         model.config.quantization_config = self.quantization_config
+ 
+     def _process_model_after_weight_loading(self, model: "PreTrainedModel", **kwargs):
++        if getattr(self, "dequantize_on_load", False):
++            self._dequantize(model)
++            model.is_quantized = False
++        return model
++
++    def _dequantize(self, model):
++        """Every FP8Linear back to an nn.Linear holding weight (fp8) x weight_scale_inv (per block), in the load dtype."""
++        from ..integrations import FP8Linear
++
++        dtype = getattr(self, "torch_dtype", None) or torch.float32
++        for name, module in list(model.named_modules()):
++            if not isinstance(module, FP8Linear) or module.weight.element_size() > 1:
++                continue
++            out_features, in_features = module.weight.shape
++            bs = module.block_size
++            scale = module.weight_scale_inv.float().repeat_interleave(bs[0], 0)[:out_features]
++            scale = scale.repeat_interleave(bs[1], 1)[:, :in_features]
++            linear = torch.nn.Linear(
++                in_features, out_features, bias=module.bias is not None, device="cpu", dtype=dtype
++            )
++            with torch.no_grad():
++                linear.weight.copy_((module.weight.float() * scale).to(dtype))
++                if module.bias is not None:
++                    linear.bias.copy_(module.bias.to(dtype))
++            parent_name, _, child = name.rpartition(".")
++            setattr(model.get_submodule(parent_name) if parent_name else model, child, linear)
+         return model
+ 
+     def update_missing_keys(self, model, missing_keys: List[str], prefix: str) -> List[str]:

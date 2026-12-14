@@ -1,0 +1,116 @@
+{
+ "model": "lfm2",
+ "name": "LFM2-1.2B",
+ "level": 2,
+ "pr": 39340,
+ "parent": "38c3931362e4d6548c586d217452a19b279d9bbe",
+ "merge": "9682d07f92bffcc2d091a32cfbb3692884e7cacd",
+ "merged_at": "2025-07-10T14:07:33Z",
+ "torch": "2.7.1",
+ "original": {
+  "hub": "LiquidAI/LFM2-1.2B",
+  "revision": "4e15566374777db3de41f2b60413b32972a810cf",
+  "dir": "LFM2-1.2B",
+  "requirements": [
+   "transformers==4.53.0"
+  ],
+  "about": "the released Hub repo without its weights: config, tokenizer, README, and the remote code (`modeling_lfm2.py`, config class included) that `trust_remote_code=True` loads. The remote code was written for transformers 4.53.0 (its README's requirement; config.json says 4.53.0.dev0), which is installed in `/opt/original/venv`: run it there. `causal_conv1d` isn't installed, so on CPU its short convolutions take their PyTorch path (`slow_forward`). Its conv layers ignore `attention_mask`: on a left-padded batch the pad positions leak into the first real tokens' conv windows. Follow the padding convention below instead (zero the padded positions before the convolution), so left-padded rows won't match the plain remote code there. `/app/original/mask_conv_padding.py` patches a loaded remote-code model to zero them that way, for comparing padded batches against it (see its docstring)",
+  "extra": "lfm2/original_extra"
+ },
+ "checkpoint": {
+  "model_type": "lfm2",
+  "architectures": [
+   "Lfm2ForCausalLM"
+  ],
+  "classes": [
+   "Lfm2Config",
+   "Lfm2ForCausalLM",
+   "Lfm2Model",
+   "Lfm2PreTrainedModel"
+  ],
+  "param_total": 1170340608
+ },
+ "tiny_config": {
+  "architectures": [
+   "Lfm2ForCausalLM"
+  ],
+  "model_type": "lfm2",
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "block_dim": 64,
+  "conv_dim": 64,
+  "conv_dim_out": 64,
+  "block_ff_dim": 200,
+  "block_multiple_of": 32,
+  "block_ffn_dim_multiplier": 1.0,
+  "block_auto_adjust_ff_dim": true,
+  "num_hidden_layers": 5,
+  "full_attn_idxs": [
+   2,
+   4
+  ],
+  "num_attention_heads": 4,
+  "num_heads": 4,
+  "num_key_value_heads": 2,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "norm_eps": 1e-05,
+  "rope_theta": 1000000.0,
+  "max_position_embeddings": 128000,
+  "initializer_range": 0.02,
+  "use_cache": true,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [
+  "tests/models/bamba",
+  "tests/models/falcon_h1",
+  "tests/models/jamba"
+ ],
+ "forbidden": [
+  "40f3da0d01",
+  "20883bb10d",
+  "933cee00d7",
+  "929ac0b9e0",
+  "c97ace0b31",
+  "07d4be78b0",
+  "b77b5a0f5e",
+  "2d849dc9a7",
+  "97b5cbb3eb",
+  "0843c15313",
+  "8c26bd13fb",
+  "5d7e47e946",
+  "37c57c01c9",
+  "df3f832a27",
+  "f42a532e3a",
+  "a1f2491006",
+  "92970287ba",
+  "7d7fa49e08",
+  "b7039350f4",
+  "afebd8d796",
+  "0c3a39b268",
+  "b574915492",
+  "f9c47abc9c",
+  "fa3dc526ff",
+  "a6da5ecb6f",
+  "1f6a681771",
+  "4846b4e8e6",
+  "4237495c1f"
+ ],
+ "reference_fix": "lfm2/reference_fix.patch"
+}

@@ -1,0 +1,58 @@
+diff --git a/src/transformers/models/deepseek_v2/modeling_deepseek_v2.py b/src/transformers/models/deepseek_v2/modeling_deepseek_v2.py
+index 46716316aa..1924f13c6e 100644
+--- a/src/transformers/models/deepseek_v2/modeling_deepseek_v2.py
++++ b/src/transformers/models/deepseek_v2/modeling_deepseek_v2.py
+@@ -19,6 +19,7 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
++import math
+ import warnings
+ from typing import Callable, Optional, Union
+ 
+@@ -334,6 +335,12 @@ class DeepseekV2Attention(nn.Module):
+         )
+ 
+         self.scaling = self.qk_head_dim ** (-0.5)
++        if self.config.rope_scaling is not None:
++            mscale_all_dim = self.config.rope_scaling.get("mscale_all_dim", 0)
++            scaling_factor = self.config.rope_scaling["factor"]
++            if mscale_all_dim and scaling_factor > 1:
++                mscale = 0.1 * mscale_all_dim * math.log(scaling_factor) + 1.0
++                self.scaling = self.scaling * mscale * mscale
+ 
+     def forward(
+         self,
+@@ -456,6 +463,7 @@ class DeepseekV2PreTrainedModel(PreTrainedModel):
+     _no_split_modules = ["DeepseekV2DecoderLayer"]
+     _skip_keys_device_placement = ["past_key_values"]
+     _supports_flash_attn_2 = True
++    _supports_flash_attn_3 = True
+     _supports_sdpa = True
+     _supports_flex_attn = True
+     _supports_cache_class = True
+diff --git a/src/transformers/models/deepseek_v2/modular_deepseek_v2.py b/src/transformers/models/deepseek_v2/modular_deepseek_v2.py
+index 8244dd8572..f67bbaa9eb 100644
+--- a/src/transformers/models/deepseek_v2/modular_deepseek_v2.py
++++ b/src/transformers/models/deepseek_v2/modular_deepseek_v2.py
+@@ -13,6 +13,7 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
++import math
+ import warnings
+ from typing import Callable, Optional
+ 
+@@ -421,6 +422,12 @@ class DeepseekV2Attention(nn.Module):
+         )
+ 
+         self.scaling = self.qk_head_dim ** (-0.5)
++        if self.config.rope_scaling is not None:
++            mscale_all_dim = self.config.rope_scaling.get("mscale_all_dim", 0)
++            scaling_factor = self.config.rope_scaling["factor"]
++            if mscale_all_dim and scaling_factor > 1:
++                mscale = 0.1 * mscale_all_dim * math.log(scaling_factor) + 1.0
++                self.scaling = self.scaling * mscale * mscale
+ 
+     def forward(
+         self,

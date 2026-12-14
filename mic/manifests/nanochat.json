@@ -1,0 +1,84 @@
+{
+ "env": "nanochat",
+ "repo": "karpathy/nanochat-d32",
+ "revision": "refs/pr/1",
+ "sha": "22a40d181f09ab94fdc071f286b41ca5c965466a",
+ "sharded": false,
+ "files": [
+  "model.safetensors"
+ ],
+ "patterns": {
+  "lm_head.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    65536,
+    2048
+   ],
+   "count": 1
+  },
+  "model.embed_tokens.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    65536,
+    2048
+   ],
+   "count": 1
+  },
+  "model.layers.N.mlp.fc1.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    8192,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.mlp.fc2.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    8192
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.k_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.q_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    2048
+   ],
+   "count": 32
+  },
+  "model.layers.N.self_attn.v_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2048,
+    2048
+   ],
+   "count": 32
+  }
+ }
+}

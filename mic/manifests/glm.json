@@ -1,0 +1,115 @@
+{
+ "env": "glm",
+ "repo": "THUDM/glm-4-9b-chat",
+ "revision": "eb55a443d66541f30869f6caac5ad0d2e95bcbaa",
+ "sha": "eb55a443d66541f30869f6caac5ad0d2e95bcbaa",
+ "sharded": true,
+ "files": [
+  "model-00001-of-00010.safetensors",
+  "model-00002-of-00010.safetensors",
+  "model-00003-of-00010.safetensors",
+  "model-00004-of-00010.safetensors",
+  "model-00005-of-00010.safetensors",
+  "model-00006-of-00010.safetensors",
+  "model-00007-of-00010.safetensors",
+  "model-00008-of-00010.safetensors",
+  "model-00009-of-00010.safetensors",
+  "model-00010-of-00010.safetensors"
+ ],
+ "patterns": {
+  "transformer.embedding.word_embeddings.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    151552,
+    4096
+   ],
+   "count": 1
+  },
+  "transformer.encoder.final_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 1
+  },
+  "transformer.encoder.layers.N.input_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 40
+  },
+  "transformer.encoder.layers.N.mlp.dense_4h_to_h.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    13696
+   ],
+   "count": 40
+  },
+  "transformer.encoder.layers.N.mlp.dense_h_to_4h.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    27392,
+    4096
+   ],
+   "count": 40
+  },
+  "transformer.encoder.layers.N.post_attention_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4096
+   ],
+   "count": 40
+  },
+  "transformer.encoder.layers.N.self_attention.dense.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4096,
+    4096
+   ],
+   "count": 40
+  },
+  "transformer.encoder.layers.N.self_attention.query_key_value.bias": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    4608
+   ],
+   "count": 40
+  },
+  "transformer.encoder.layers.N.self_attention.query_key_value.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    4608,
+    4096
+   ],
+   "count": 40
+  },
+  "transformer.output_layer.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    151552,
+    4096
+   ],
+   "count": 1
+  },
+  "transformer.rotary_pos_emb.inv_freq": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    32
+   ],
+   "count": 1
+  }
+ }
+}

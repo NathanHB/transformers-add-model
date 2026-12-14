@@ -1,0 +1,94 @@
+diff --git a/src/transformers/models/cwm/configuration_cwm.py b/src/transformers/models/cwm/configuration_cwm.py
+index 8dd2887722..573956a5bc 100644
+--- a/src/transformers/models/cwm/configuration_cwm.py
++++ b/src/transformers/models/cwm/configuration_cwm.py
+@@ -21,11 +21,11 @@
+ 
+ from typing import Optional
+ 
+-from ...configuration_utils import PretrainedConfig, layer_type_validation
++from ...configuration_utils import PreTrainedConfig, layer_type_validation
+ from ...modeling_rope_utils import rope_config_validation
+ 
+ 
+-class CwmConfig(PretrainedConfig):
++class CwmConfig(PreTrainedConfig):
+     """
+     Configuration for Code World Model (CWM).
+     This is an inherited Llama3-compatible configuration with layer-interleaved
+@@ -136,13 +136,6 @@ class CwmConfig(PretrainedConfig):
+         layer_types: Optional[list[str]] = None,  # ["full_attention"|"sliding_attention"] per layer
+         **kwargs,
+     ):
+-        super().__init__(
+-            pad_token_id=pad_token_id,
+-            bos_token_id=bos_token_id,
+-            eos_token_id=eos_token_id,
+-            tie_word_embeddings=tie_word_embeddings,
+-            **kwargs,
+-        )
+         if rope_scaling is None:
+             rope_scaling = {
+                 "factor": 16.0,
+@@ -189,6 +182,14 @@ class CwmConfig(PretrainedConfig):
+             self.rope_scaling["rope_type"] = self.rope_scaling["type"]
+         rope_config_validation(self)
+ 
++        super().__init__(
++            pad_token_id=pad_token_id,
++            bos_token_id=bos_token_id,
++            eos_token_id=eos_token_id,
++            tie_word_embeddings=tie_word_embeddings,
++            **kwargs,
++        )
++
+         self.sliding_window = int(sliding_window) if sliding_window else None
+         self.layer_types = list(layer_types)
+ 
+diff --git a/src/transformers/models/cwm/modeling_cwm.py b/src/transformers/models/cwm/modeling_cwm.py
+index 1f0c099960..5ab732e7d6 100644
+--- a/src/transformers/models/cwm/modeling_cwm.py
++++ b/src/transformers/models/cwm/modeling_cwm.py
+@@ -19,7 +19,8 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
+-from typing import Callable, Optional, Union
++from collections.abc import Callable
++from typing import Optional, Union
+ 
+ import torch
+ from torch import nn
+@@ -36,7 +37,6 @@ from ...modeling_rope_utils import ROPE_INIT_FUNCTIONS, dynamic_rope_update
+ from ...modeling_utils import ALL_ATTENTION_FUNCTIONS, PreTrainedModel
+ from ...processing_utils import Unpack
+ from ...utils import TransformersKwargs, auto_docstring, can_return_tuple
+-from ...utils.deprecation import deprecate_kwarg
+ from ...utils.generic import check_model_inputs
+ from .configuration_cwm import CwmConfig
+ 
+@@ -131,7 +131,6 @@ class CwmAttention(nn.Module):
+         self.o_proj = nn.Linear(config.num_attention_heads * self.head_dim, config.hidden_size, bias=False)
+         self.sliding_window = config.sliding_window if config.layer_types[layer_idx] == "sliding_attention" else None
+ 
+-    @deprecate_kwarg("past_key_value", new_name="past_key_values", version="4.58")
+     def forward(
+         self,
+         hidden_states: torch.Tensor,
+@@ -225,7 +224,6 @@ class CwmDecoderLayer(GradientCheckpointingLayer):
+         self.post_attention_layernorm = CwmRMSNorm(config.hidden_size, eps=config.rms_norm_eps)
+         self.attention_type = config.layer_types[layer_idx]
+ 
+-    @deprecate_kwarg("past_key_value", new_name="past_key_values", version="4.58")
+     def forward(
+         self,
+         hidden_states: torch.Tensor,
+@@ -339,7 +337,7 @@ class CwmModel(CwmPreTrainedModel):
+         # Initialize weights and apply final processing
+         self.post_init()
+ 
+-    @check_model_inputs
++    @check_model_inputs()
+     @auto_docstring
+     def forward(
+         self,

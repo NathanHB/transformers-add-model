@@ -1,0 +1,141 @@
+## glm  merge 6604764007 2024-10-18: 122 commits touch it, 5 specific
+  5a45617887 2024-11-26 [1 models] change apply_rotary_pos_emb of Glmmodel for GLM-Edge Series model (#34629)  (configuration_glm.py, convert_glm_weights_to_hf.py, modeling_glm.py, modular_glm.py)
+  3d99f1746e 2024-10-24 [2 models] Fix glm  (#34388)  (modeling_glm.py, modular_glm.py)
+  450b9cbfac 2024-10-24 [1 models] Add code sample docstrings and checkpoint reference for GLM models (#34360)  (modeling_glm.py, modular_glm.py)
+  65753d6065 2024-10-24 [3 models] Remove graph breaks for torch.compile() in flash_attention_forward when Lllama Model is padding free tuned (#3  (modeling_glm.py, modular_glm.py)
+  24bdc94da5 2024-10-21 [2 models] Change Paligemma import logging to work with modular  (#34211)  (modeling_glm.py)
+## youtu  merge be87564082 2026-01-28: 50 commits touch it, 0 specific
+
+## ernie4_5_moe  merge b4115a426e 2025-07-21: 90 commits touch it, 8 specific
+  be56b7fd8c 2026-11-26 [2 models] Add MTP support to Ernie 4.5 MoE (#51126)  (configuration_ernie4_5_moe.py, modeling_ernie4_5_moe.py, modular_ernie4_5_moe.py)
+  e82b00dd04 2026-10-30 [1 models] Shard the parameters kept in float32 in their own FSDP2 group (#49501)  (modeling_ernie4_5_moe.py, modular_ernie4_5_moe.py)
+  4e7cecb24d 2025-12-16 [1 models] [`Ernie 4.5 Moe`] Fix routing, weights, and update expectations (#42653)  (modeling_ernie4_5_moe.py, modular_ernie4_5_moe.py)
+  0fa49db120 2025-12-01 [1 models] Fix ernie moe (#42535)  (modeling_ernie4_5_moe.py, modular_ernie4_5_moe.py)
+  baecdb8a97 2025-10-16 [1 models] [`Ernie 4.5 Moe`] Fix Moe and offloading (#41385)  (modeling_ernie4_5_moe.py, modular_ernie4_5_moe.py)
+  a91653561e 2025-07-25 [2 models] [`Ernie 4.5`] Post merge adaptations (#39664)  (configuration_ernie4_5_moe.py, modeling_ernie4_5_moe.py, modular_ernie4_5_moe.py)
+  a62f65a989 2025-07-23 [1 models] fix moe routing_weights (#39581)  (modeling_ernie4_5_moe.py, modular_ernie4_5_moe.py)
+  049a674e68 2025-07-21 [2 models] [`CI`] Fix post merge ernie 4.5 (#39561)  (modeling_ernie4_5_moe.py)
+## deepseek_v2  merge c980904204 2025-07-09: 97 commits touch it, 5 specific
+  e4dd56a373 2026-08-20 [2 models] Fix DeepSeek V2 default vocab size (#48159)  (configuration_deepseek_v2.py, modular_deepseek_v2.py)
+  396caf5602 2026-01-15 [1 models] Fix eager experts for DeepSeekV2 (#43288)  (modeling_deepseek_v2.py, modular_deepseek_v2.py)
+  663b4cf121 2025-11-27 [1 models] tiny fix for deepseekocr support [vllm] (#42423)  (configuration_deepseek_v2.py, modular_deepseek_v2.py)
+  9176af574a 2025-10-16 [1 models] Double router compute? (#41653)  (modeling_deepseek_v2.py, modular_deepseek_v2.py)
+  a2e76b908b 2025-08-19 [3 models] 🚨🚨 Switch default compilation to fullgraph=False (#40137)  (modeling_deepseek_v2.py, modular_deepseek_v2.py)
+## axk1  merge c27860a266 2026-07-23: 37 commits touch it, 2 specific
+  0923f62cff 2026-11-12 [1 models] Load the released A.X-K1 checkpoints without unexpected or missing keys (#50644)  (modeling_axk1.py, modular_axk1.py)
+  ca35879024 2026-10-14 [1 models] Use mlp_layer_types for AXK1 so the MoE layer layout honours moe_layer_freq (#49518)  (configuration_axk1.py, modeling_axk1.py, modular_axk1.py)
+## hyperclovax  merge 0f90c8e3cb 2026-05-07: 23 commits touch it, 0 specific
+
+## lfm3  merge 7d6cae0807 2026-11-05: 15 commits touch it, 1 specific
+  8f9c231c86 2026-11-18 [1 models] [LFM3] Hub causal-conv1d kernels and packed sequences (#50732)  (modeling_lfm3.py, modular_lfm3.py)
+## nemotron_h  merge 5c1c72be5f 2026-03-03: 73 commits touch it, 11 specific
+  2f6f6912af 2026-11-23 [1 models] :red-circle: fix(nemotron_h): honor configured Mamba time-step limits (#48989)  (modeling_nemotron_h.py, modular_nemotron_h.py)
+  86a6c97c7e 2026-09-04 [3 models] Pass kwargs to the Mamba2 mixer in Nemotron-H, Falcon-H1 and Mamba2 (#48490)  (modeling_nemotron_h.py, modular_nemotron_h.py)
+  7ac9912915 2026-06-08 [2 models] Fix dtype mismatch in NemotronH/Zamba2 Mamba2 CUDA-kernel path (`out_proj`) (#46487)  (modeling_nemotron_h.py)
+  41c3a5ac42 2026-05-05 [1 models] fix: forward use_cache kwarg to attention mixer in nemotron_h (#45792)  (modeling_nemotron_h.py, modular_nemotron_h.py)
+  eed95d8c44 2026-05-01 [1 models] [nemotron_h] respect _no_reinit flag on dt_bias and out_proj.weight (#45591)  (modeling_nemotron_h.py, modular_nemotron_h.py)
+  ded2b747bd 2026-04-27 [1 models] Add `supports_gradient_checkpointing` to `NemotronHPreTrainedModel` (#45625)  (modeling_nemotron_h.py, modular_nemotron_h.py)
+  77c0e6e7ce 2026-04-22 [1 models] [nemotron_h] Add support for MLP mixers (#44763)  (configuration_nemotron_h.py, modeling_nemotron_h.py, modular_nemotron_h.py)
+  2fd2618359 2026-04-20 [2 models] Fix Zamba2MambaMixer ignoring use_mamba_kernels=False (#44853)  (modeling_nemotron_h.py)
+  e87125508b 2026-03-20 [1 models] Fix core dumped when `NemotronH` is torch compiled (#44854)  (modeling_nemotron_h.py, modular_nemotron_h.py)
+  f5e573080a 2026-03-20 [1 models] Fix nemotron config docstrings (#44878)  (configuration_nemotron_h.py)
+  8dc7a52d76 2026-03-20 [1 models] Fix nemotron_h modular (#44876)  (modeling_nemotron_h.py, modular_nemotron_h.py)
+## xlstm  merge 6630c5b714 2025-07-25: 36 commits touch it, 3 specific
+  a47a89a455 2026-02-09 [1 models] [xLSTM] Fix bugs preventing small model training (#43209)  (modeling_xlstm.py)
+  060b86e21d 2025-08-13 [1 models] changed xLSTMRMSNorm to RMSNorm (#40113)  (modeling_xlstm.py)
+  67cfe11528 2025-07-30 [2 models] Fix Evolla and xLSTM tests (#39769)  (modeling_xlstm.py)
+## blt  merge ddfa3d4402 2025-09-19: 72 commits touch it, 9 specific
+  baa3646ebf 2026-11-04 [1 models] Restore BLT's 512-byte sliding windows (entropy patcher + local encoder/decoder) (#49188)  (configuration_blt.py, convert_blt_weights_to_hf.py, modeling_blt.py, modular_blt.py)
+  ffddd25146 2026-09-17 [2 models] Fix `StaticCache` for Mllama and enable `torch.compile` (#48141)  (modeling_blt.py, modular_blt.py)
+  2514a5e95b 2026-08-26 [1 models] fix bug for blt model parallel bug (#48327)  (modeling_blt.py, modular_blt.py)
+  84cc3bce8f 2026-07-21 [1 models] BLT: vectorize patch length processing (#47385)  (modeling_blt.py, modular_blt.py)
+  81fd7ae4aa 2026-06-08 [1 models] revisit history parallel beam search tests to avoid unnecessary fix (#46495)  (modeling_blt.py, modular_blt.py)
+  9120f5e485 2026-04-29 [1 models] fix failed test cases for blt model (#45596)  (modeling_blt.py, modular_blt.py)
+  0f97c688d5 2025-12-16 [1 models] Fix BLT training_ci overfit test (#42685)  (modeling_blt.py, modular_blt.py)
+  309180f93a 2025-11-14 [2 models] [`BLT`] Fix cache usage (#42188)  (modeling_blt.py, modular_blt.py)
+  071eb5334f 2025-09-26 [1 models] handle flash slow tests (#41072)  (modeling_blt.py, modular_blt.py)
+## olmo_1124  merge 3ee24e2208 2024-11-18: 128 commits touch it, 3 specific
+  aef12349b6 2025-05-19 [2 models] Make HF implementation match original OLMo 2 models for lower precisions (#38131)  (modeling_olmo2.py, modular_olmo2.py)
+  615bf9c5e4 2025-01-15 [1 models] Add future import for Py < 3.10 (#35666)  (convert_olmo2_weights_to_hf.py)
+  9121ab8fe8 2024-11-25 [2 models] Rename OLMo November to OLMo2 (#34864)  (__init__.py, configuration_olmo2.py, convert_olmo2_weights_to_hf.py, modeling_olmo2.py)
+## nanochat  merge 7c8d72bde8 2025-11-27: 48 commits touch it, 3 specific
+  6495756aed 2026-11-16 [1 models] Fix NanoChat inheriting an incompatible rotary kernel (#50823)  (modeling_nanochat.py, modular_nanochat.py)
+  6e3f2f8f52 2025-12-01 [3 models] [TP plans] Fix some incorrects TP plans (#42448)  (configuration_nanochat.py)
+  01823d7e46 2025-12-01 [1 models] [`CI`] Fix copies (#42487)  (modeling_nanochat.py)
+## hrm_text  merge ca80e95782 2026-05-18: 22 commits touch it, 1 specific
+  9bda615d7b 2026-10-01 [1 models] 🚨 Attention 🚨 Deprecate "paged|" prefix for SDPA and flash  (#49112)  (configuration_hrm_text.py, modeling_hrm_text.py, modular_hrm_text.py)
+## hunyuan_v1_moe  merge cf487cdf1f 2025-08-22: 76 commits touch it, 6 specific
+  3f4af1700b 2026-10-13 [3 models] Stop treating HunYuan's DynamicNTKAlpha RoPE as dynamic (#49445)  (modeling_hunyuan_v1_moe.py, modular_hunyuan_v1_moe.py)
+  4cd791d6ee 2026-02-02 [2 models] [`HunYuan`] Fix RoPE init (#43411)  (modeling_hunyuan_v1_moe.py, modular_hunyuan_v1_moe.py)
+  0dbb56e3e4 2026-01-27 [2 models] Fix some MoE routers (#43445)  (modeling_hunyuan_v1_moe.py, modular_hunyuan_v1_moe.py)
+  3aa21543dd 2026-01-08 [3 models] Fix typos: Remove duplicate duplicate words words (#43040)  (configuration_hunyuan_v1_moe.py)
+  4c64a8fb15 2025-12-16 [1 models] fix: typehits for Causal LM models (#42885)  (__init__.py)
+  40299134a8 2025-08-25 [1 models] Fix CI (hunyuan moe does not support fullgraph) (#40423)  (modeling_hunyuan_v1_moe.py, modular_hunyuan_v1_moe.py)
+## lfm2  merge 9682d07f92 2025-07-10: 96 commits touch it, 9 specific
+  50a952d06c 2026-10-27 [2 models] Fix: Add kwargs in LFM2.5 conv layers (#50022)  (modeling_lfm2.py, modular_lfm2.py)
+  2934a0fee6 2026-06-29 [2 models] Reject assisted generation for LFM2 and LFM2-MoE (set _is_stateful) (#46937)  (modeling_lfm2.py, modular_lfm2.py)
+  c97736b716 2026-06-16 [2 models] Lfm2: also thread `seq_idx` through ShortConv.slow_forward (non-fast-path) (#46633)  (modeling_lfm2.py, modular_lfm2.py)
+  2d68208cdc 2026-06-12 [2 models] Lfm2: thread `seq_idx` through ShortConv for packed/varlen inputs (#46588)  (modeling_lfm2.py, modular_lfm2.py)
+  cef2830048 2026-03-20 [2 models] Align lfm2 cache to other mamba caches (#44866)  (modeling_lfm2.py, modular_lfm2.py)
+  e5a861d381 2026-03-12 [2 models] Fix lfm2 kernel path (#44634)  (modeling_lfm2.py, modular_lfm2.py)
+  0c9a72e457 2025-10-07 [3 models] [Model] Lfm2Moe (#41401)  (modeling_lfm2.py, modular_lfm2.py)
+  0464d9eb37 2025-10-07 [1 models] [Cache] lfm2 cache: allocate empty kv layers during init (#41396)  (modeling_lfm2.py, modular_lfm2.py)
+  36e80a18da 2025-07-10 [1 models] [modeling][lfm2] LFM2: Remove deprecated seen_tokens (#39342)  (modeling_lfm2.py, modular_lfm2.py)
+## longcat_flash  merge 6cade29278 2025-09-17: 77 commits touch it, 2 specific
+  c2622a9e71 2026-09-17 [1 models] Make LongcatFlashConfig self-consistent without building the model (#48899)  (configuration_longcat_flash.py, modeling_longcat_flash.py, modular_longcat_flash.py)
+  c0328af6d5 2025-12-03 [1 models] Fix the FA2 logic in the longcat_flash model (#42549)  (modeling_longcat_flash.py, modular_longcat_flash.py)
+## solar_open  merge 93dd4fb9fa 2026-01-21: 49 commits touch it, 2 specific
+  2d92ded1db 2026-09-16 [2 models] [GPTNeoXJapanese] Fix RoPE ignoring partial_rotary_factor (#48652)  (configuration_solar_open.py, modular_solar_open.py)
+  6c6aeb2da2 2026-01-23 [2 models] Cleanup rope conversion (#43407)  (configuration_solar_open.py, modular_solar_open.py)
+## kimi_linear  merge c93057d483 2026-09-05: 27 commits touch it, 1 specific
+  0b179b2df5 2026-09-07 [2 models] [GLM 5.3 Flash] Fix NaN gradients in chunked KDA (#48455)  (modeling_kimi_linear.py)
+## bailing_hybrid  merge d70b233f45 2026-10-14: 25 commits touch it, 2 specific
+  323aa47fcb 2026-11-30 [2 models] Fix per-layer SwiGLU clipping in BailingHybrid (#50574)  (configuration_bailing_hybrid.py, modeling_bailing_hybrid.py, modular_bailing_hybrid.py)
+  5e5df04399 2026-11-18 [1 models] Add native Ling 3.1 Flash support to BailingHybrid (#49737)  (configuration_bailing_hybrid.py, modeling_bailing_hybrid.py, modular_bailing_hybrid.py)
+## minimax  merge 55736eea99 2025-06-04: 112 commits touch it, 4 specific
+  4b24a197a1 2026-09-04 [1 models] [generate] stop synchronizing the accelerator on every decode step (#47975)  (modeling_minimax.py, modular_minimax.py)
+  d24d79da55 2026-08-05 [2 models] 🚨 [cache] Cropping can only be done with negative values (#47720)  (modeling_minimax.py, modular_minimax.py)
+  93747d89ea 2025-07-07 [3 models] Simplify Mixtral and its modular children (#39252)  (modeling_minimax.py, modular_minimax.py)
+  e1e11b0299 2025-06-24 [1 models] Fix undeterministic order in modular dependencies (#39005)  (modeling_minimax.py)
+## deepseek_v3  merge eca74d1367 2025-03-28: 134 commits touch it, 7 specific
+  8725ce10ed 2025-10-16 [3 models] [Fix] Deepseek V3 expert bias routing (#41647)  (modeling_deepseek_v3.py, modular_deepseek_v3.py)
+  505387c05b 2025-10-06 [1 models] Update from pretrained error when loading (#33380)  (configuration_deepseek_v3.py)
+  03708ccf6f 2025-09-03 [2 models] add DeepseekV3ForTokenClassification (#40641)  (modeling_deepseek_v3.py, modular_deepseek_v3.py)
+  adf84aec21 2025-08-21 [2 models] Add DeepseekV3ForSequenceClassification for Deepseek V3 models (#40200)  (modeling_deepseek_v3.py, modular_deepseek_v3.py)
+  a2e76b908b 2025-08-19 [3 models] 🚨🚨 Switch default compilation to fullgraph=False (#40137)  (modeling_deepseek_v3.py, modular_deepseek_v3.py)
+  0bf53e69e2 2025-06-11 [1 models] [DeepSeek-V3] implement when q_lora_rank is None (#38743)  (modeling_deepseek_v3.py, modular_deepseek_v3.py)
+  0fc683d1cd 2025-04-08 [1 models] convert float for yarn related arguments in rope_scaling (#37139)  (configuration_deepseek_v3.py)
+## mimo_v2_flash  merge 9f909e0f70 2026-07-01: 36 commits touch it, 3 specific
+  b7601f7325 2026-11-16 [1 models] Keep MiMo-V2-Flash's router in float32 in bfloat16 models (#50722)  (modeling_mimo_v2_flash.py, modular_mimo_v2_flash.py)
+  429e69162e 2026-10-09 [1 models] [MiMo-V2-Flash] Count the query token in the sliding window (#49170)  (configuration_mimo_v2_flash.py, convert_mimo_v2_flash_weights_to_hf.py, modular_mimo_v2_flash.py)
+  ffec245bee 2026-07-25 [1 models] Fix failing tests for mimo_v2_flash (#47284)  (modeling_mimo_v2_flash.py, modular_mimo_v2_flash.py)
+## minicpm3  merge 8964b4b81c 2026-06-23: 28 commits touch it, 0 specific
+
+## deepseek_v4  merge b6fb4ec0f2 2026-05-02: 55 commits touch it, 18 specific
+  b11ef225d5 2026-12-07 [1 models] perf(deepseek_v4): avoid redundant transposes in attention and indexer RoPE (#51725)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  22c26e798b 2026-11-06 [1 models] Fix DeepSeek-V4 compression cache reordering for beam search (#50348)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  9a6925a92c 2026-10-22 [1 models] Fine-grained FP8: DeepSeek-V4's expert_dtype in the quantization config (#49848)  (configuration_deepseek_v4.py)
+  fa40619176 2026-10-08 [1 models] [Bugfix] [Modeling] Fix DSV4 norm (#47486)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  8073e6dcae 2026-10-06 [1 models] remove colwise_gather_output for lm_head for DeepseekV4  (#49314)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  ae05b6b9ec 2026-09-21 [3 models] Fix typos in DeepseekV4 comments (#48953)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  230e6f3207 2026-09-17 [3 models] [Improvement] Rework the docstring and comments of mHC (#48888)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  a5d98c3497 2026-09-16 [2 models] Fix `reset` on the dynamic cache layers (#48809)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  cad2334950 2026-07-07 [2 models] [cache] Simplify cache dispatch based on layer_types (#47118)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  246ed266fc 2026-07-06 [1 models] [Model] Support `use_cache=False` for DeepSeek V4 (#46965)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  f208766a65 2026-06-12 [3 models] Add minimax m3vl (#46600)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  fa6c8308e2 2026-06-02 [1 models] DeepGEMM BF16 + mixed FP8/FP4 + MegaMoE + refactor (#45634)  (configuration_deepseek_v4.py, modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  0d48241419 2026-06-01 [1 models] Fix fp8 moe reverse substring (#46265)  (configuration_deepseek_v4.py, modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  9ded3dbbfc 2026-05-27 [1 models] [deepseek_v4] keep hc_head / sinks / position_bias in fp32 (#46198)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  2ad5a9b8d4 2026-05-13 [1 models] Deepseek v4 csa mask collapse (#45928)  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  a1b77cca4e 2026-05-12 [1 models] Fix deepseek v4 (#45892)  (configuration_deepseek_v4.py, modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  436ba195ab 2026-05-11 [1 models] Revert "[deepseek_v4] fix CSA per-query masking in eager path"  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+  ac372e10f2 2026-05-11 [1 models] [deepseek_v4] fix CSA per-query masking in eager path  (modeling_deepseek_v4.py, modular_deepseek_v4.py)
+## deepseek_v32  merge 513146c175 2026-06-10: 43 commits touch it, 3 specific
+  dfb0d03442 2026-10-23 [2 models] [Fix] Remove duplicate assignment in DeepseekV3.2 config (#49896)  (configuration_deepseek_v32.py, modular_deepseek_v32.py)
+  fc236b6141 2026-09-02 [3 models] [`DSA`] Fix vanillas SDPA with padding (#48363)  (modeling_deepseek_v32.py, modular_deepseek_v32.py)
+  5204b4fe36 2026-07-06 [2 models] fix mask return-type contract regression and add correctness guard for (#47019)  (modeling_deepseek_v32.py, modular_deepseek_v32.py)
+## cwm  merge 0eae41ad36 2025-10-09: 50 commits touch it, 1 specific
+  776eea8612 2025-10-09 [1 models] deprecate `overwrite_output_dir` (#41323)  (configuration_cwm.py, modeling_cwm.py)
+## phimoe  merge e3775539c8 2024-10-04: 134 commits touch it, 2 specific
+  6a33cb58b3 2026-10-07 [2 models] Fix Phi3 LongRoPE cache rebuild at the context boundary (#49361)  (modeling_phimoe.py, modular_phimoe.py)
+  0dbb56e3e4 2026-01-27 [2 models] Fix some MoE routers (#43445)  (modeling_phimoe.py, modular_phimoe.py)

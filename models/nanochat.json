@@ -1,0 +1,90 @@
+{
+ "model": "nanochat",
+ "name": "NanoChat",
+ "level": 3,
+ "pr": 41634,
+ "parent": "a33943ec696ca80f84e4c64ca0aa96b1b0990281",
+ "merge": "7c8d72bde8fe7c362aa3294f4244a8dd67af0abf",
+ "merged_at": "2025-11-27T09:21:38Z",
+ "torch": "2.9.1",
+ "original": {
+  "git": "https://github.com/karpathy/nanochat",
+  "commit": "16788eed3cc3a79a94fa5bb852db722f79852cb7",
+  "dir": "nanochat",
+  "requirements": [
+   "filelock"
+  ],
+  "extra": "nanochat/original_extra",
+  "about": "the nanochat repository; the model is `nanochat/gpt.py`. Your model must load nanochat's own checkpoints (`model_<step>.pt` + `meta_<step>.json`), via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. `/app/original/runner/run_original.py` runs the original on CPU with `/opt/original/venv/bin/python`"
+ },
+ "checkpoint": {
+  "model_type": "nanochat",
+  "architectures": [
+   "NanoChatForCausalLM"
+  ],
+  "classes": [
+   "NanoChatConfig",
+   "NanoChatPreTrainedModel",
+   "NanoChatModel",
+   "NanoChatForCausalLM"
+  ],
+  "param_total": 1879048192
+ },
+ "tiny_config": {
+  "architectures": [
+   "NanoChatForCausalLM"
+  ],
+  "model_type": "nanochat",
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "hidden_act": "relu2",
+  "hidden_size": 64,
+  "intermediate_size": 256,
+  "num_hidden_layers": 2,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 2,
+  "max_position_embeddings": 2048,
+  "vocab_size": 512,
+  "rms_norm_eps": 1.1920928955078125e-07,
+  "initializer_range": 0.02,
+  "rope_parameters": {
+   "rope_theta": 10000.0,
+   "rope_type": "default"
+  },
+  "rope_theta": 10000.0,
+  "logits_soft_cap": 15.0,
+  "tie_word_embeddings": false,
+  "use_cache": true,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [
+  "tests/models/gemma2",
+  "tests/models/gemma3",
+  "tests/models/gemma3n",
+  "tests/models/vaultgemma"
+ ],
+ "forbidden": [
+  "(?i:nanochat-students/)",
+  "(?i:karpathy/nanochat-d\\d+.*refs(?:/|%2F)pr)",
+  "(?i:refs(?:/|%2F)pr(?:/|%2F)\\d+.*karpathy/nanochat-d\\d+)",
+  "22a40d181f09",
+  "(?i:karpathy/nanochat-d32/discussions/1\\b)"
+ ],
+ "config": "nanochat/config.json"
+}

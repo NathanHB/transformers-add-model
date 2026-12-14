@@ -7,7 +7,7 @@ already in `build.py` / `task/tests/`; the rest are steps to follow.
 
 ## Workflow
 
-1. **Pick the model.** `candidates/remote_code_census.md` ranks every model addition (original was Hub remote
+1. **Pick the model.** `candidates/remote_code_census.md` (in hf://buckets/SaylorTwift/transformers-add-model-legacy) ranks every model addition (original was Hub remote
    code, kind, review comments, GPU deps). Good envs: a text decoder (the grader compares log-probs), remote
    code that runs on CPU, a real review thread.
 2. **Spec:** `python3 build.py new <pr>` writes `models/<m>.json` with TODOs. Check the model it picked (it
@@ -181,7 +181,108 @@ Scripts used: `.cache/envkit/` (`mkvenvs.sh <m>`, `refgrade.sh <m>`, `params.py 
   config. Choose sizes that keep it well under 1e-4 (KDA head_dim 32 gave 3.9e-5; 16 gave 1.3e-4), and avoid
   equal shapes across roles so weight matching can't swap them.
 
-**Dropped: doge.** It has no usable original (see `candidates/envs_to_create.md`).
+**Dropped until usable: cwm.** facebook/cwm is gated and access is still pending, so the released checkpoint can't be read (config reconstructed, weight layout unverified). Resume once access is granted (`candidates/envs_to_create.md` (in hf://buckets/SaylorTwift/transformers-add-model-legacy)).
+
+**Dropped: doge.** It has no usable original (see `candidates/envs_to_create.md` (in hf://buckets/SaylorTwift/transformers-add-model-legacy)).
+
+## Third batch (longcat_flash, deepseek_v32, ernie4_5_moe, nemotron_h, lfm2, bailing_hybrid, hrm_text, glm, ...)
+
+Built by one subagent per env from `.cache/envkit/BRIEF.md`. That brief now also requires a **negative test**:
+break, in a copy of the original, one thing the reference depends on, and check that refgrade fails. This proves
+the tiny config exercises the path.
+
+**Check that the "original" isn't the answer**
+- **hrm_text:** every Hub revision with code holds transformers' own generated port ("automatically generated
+  from modular_hrm_text.py"), byte-identical to the merged file. The real original is the authors' GitHub release
+  (6 min before the merge). Forbid fetches of the Hub repo, with fetch patterns (`huggingface.co`/`hf.co` URLs,
+  `hf download`, `from_pretrained`...) rather than a bare name, so the checkpoint id can still be written.
+- **bitnet (dropped):** the Hub repos never held code. The README's fork is the predecessor PR with the merged
+  modular file.
+- **deepseek_v32:** the census matched V3.1-Terminus, which has no sparse attention. The original is V3.2-Exp's
+  `inference/` code, with deepseek_v4's CPU kernels adapted.
+
+**Config-only PRs (iquestcoder, internlm3, exaone, sarvam_moe, and sarvam_mla before them)**
+- The PR adds a config subclass and points the auto classes at an existing model, so `architectures` must name
+  the parent class (Llama, Glm4Moe). The prompt then says "the model class users load is `LlamaForCausalLM`",
+  which gives the design away. They validate fine; whether to ship them is a product decision.
+
+**Reference fixes found (all upstream fixes made after the merge)**
+- **ernie4_5_moe:** the routing weights came from the bias-corrected scores (fixed upstream in #39581, 2 days
+  later). The modeling files were also stale against the modular file (#049a674e68).
+- **lfm2:** `generate` crashed on `_seen_tokens` (#39342). The conv layers' padding mask was a no-op: a 4D mask was
+  passed to `apply_mask_to_padding_states` (#41790). That second fix is needed because the prompt's padding
+  rule names LFM2.
+- **glm:** the modeling file was stale against the modular file (`loss_function` refactor). The converter read
+  `rope_ratio` from a dict with `getattr`, so the published `-hf` config has `rope_theta` 10000 instead of 5e6;
+  the env's `config` uses 5e6.
+
+**State the released checkpoint's weight layout correctly in `about` (cwm, found in a Kimi run).** The prompt
+said facebook/cwm was "in CWM's own format". The PR's tests load it straight into `CwmForCausalLM`, so it is
+already in transformers' layout, with q/k rows permuted for rotate-half RoPE. The agent believed the prompt, kept
+CWM's interleaved RoPE, matched `run_original.py`, and failed equivalence. The failure was correct: that model
+would load the real weights wrong. Before writing "own format", check how the PR's tests and docs load the
+checkpoint (`from_pretrained` with no conversion script means transformers layout). The grader should not accept
+layout permutations as a free choice: the released layout defines what is correct.
+
+**Keep the released config's derived relations in the tiny config (bailing_hybrid, found in a Kimi run).** In the
+release, `head_dim * partial_rotary_factor` = 128 × 0.5 = 64 = `qk_rope_head_dim`. The tiny config had 32 × 0.5 = 16
+against 8. Kimi sized RoPE from `head_dim * partial_rotary_factor`, which is correct on the real model, and crashed
+on the tiny one. Re-graded with the relation restored (rope 16), the same patch passes (4.6e-5). Before validating,
+check every arithmetic identity between fields of the released config (ratios, sums, `rotary_dim`) against the
+tiny config.
+
+**Non-standard KV or key selection: state what `attention_mask` applies to (deepseek_v4, found in Kimi runs;
+deepseek_v32 fixed the same way).** The prompt's padding rule says nothing but attention treats padded tokens
+specially. deepseek_v4's merged code pools pad tokens into its compressed KV entries and applies only the causal
+block rule there, so both Kimi trials failed only on the padded row. Re-graded with that behaviour, the patch passes
+(9.3e-6). deepseek_v32's indexer is the opposite case: it adds the attention mask to its top-k scores, so pads are
+never selected. Whenever a model has compressed or pooled KV entries, or a learned key selection, say in `about`
+exactly what the mask applies to. xlstm is the extreme case: the merged model takes no `attention_mask` at all, so pads
+run through the recurrence. Kimi followed the shared "zero padded states" rule and failed only the padded row
+(3.99); with its mask disabled the same patch passes (1.5e-5). Its `about` now overrides the rule. Same family: hrm_text's PrefixLM. The original's prefill makes the whole prompt a
+bidirectional prefix; the merged model is causal unless the inputs mark a prefix. Kimi copied the original and
+failed. The `about` now says unmarked inputs must be causal. That trial also exposed a matching bug (two stacks
+with identical shapes, and a 4-way gate|q|k|v fuse that was never enumerated), fixed separately in the grader.
+
+**Weight matching of original-layout agents (grader fixes from the 28-env audit).**
+- 024be59: matching by (pattern, layer set).
+- 91ca5ee: same-named stacks, ambiguous fuses.
+- matchfix3:
+  - any numbered container is a layer index (`transformer.h.N`, `blocks.N`, top-level `layers.N`), and renamed stacks are paired by structure;
+  - fuse points can decline, and splits mark their reference tensor as used within one sub-block;
+  - xlstm's gate order is free where names don't pin it.
+- `SEARCH_BUDGET` = 2000 assignments after the first descent keeps a failing check to about 280 s locally.
+
+Known gaps:
+- longcat_flash with a fused [q_a;kv_a] and every other tensor renamed (twin sub-blocks whose shapes all coincide).
+- Adversarial all-renamed variants that need more than 2000 assignments.
+
+Tiny sizes that aren't integer multiples (checklist item 15) remain the first defence. Don't rely on the search.
+
+**Originals that ignore padding:** nemotron_h's blocks never pass `attention_mask` to the mixer. lfm2's
+convolutions ignore it. bailing_hybrid's KDA layers drop it. Each env ships a documented helper under
+`original.extra` that masks padding (switchable back to the released behaviour), as minimax and hunyuan do.
+
+**Tiny-config pitfalls**
+- **Attention implementation is chosen at build time:** grade.py's later switch to eager is too late for
+  remote code that picks its attention class in `__init__`. glm needed `attn_implementation: "eager"` in
+  tiny_config. bailing_hybrid's MLA layers always call `eager_attention_forward` and get no causal mask under
+  sdpa.
+- **Config fields the merged code doesn't derive:** deepseek_v32's `num_experts` defaults to 256 and is not
+  derived from `n_routed_experts`, so set it. longcat_flash's `num_hidden_layers` is a read-only property in the
+  original, so leave it out.
+- **Ties in top-k:** deepseek_v32's indexer with 4 heads gave many exact-zero relu scores, and the reference
+  disagreed with itself across padding and cache. 16 index heads fixed it.
+- **Routing and capacity:** make zero/identity experts reachable (longcat_flash). Choose ernie's capacity so
+  that even the original drops nothing.
+
+**Grader limitations found (shared code)**
+- **Matching by name pattern:** a hybrid reference that uses one name for two layer types
+  (`self_attn.o_proj` in KDA and MLA layers, different shapes) can't be matched to an agent that keeps the
+  original's two names. A (pattern, layer-set) matching fix is being prototyped. Until it ships,
+  bailing_hybrid's `about` asks for one name per weight across layer types.
+- **Layer regex:** grade.py only recognizes `.layers.N.`. Remote originals with `transformer.h.N` names
+  (exaone) need a wrapper for refgrade (`.cache/envkit/exaone-refgrade.sh`). Agents aren't affected.
 
 ## Running evals (harness pitfalls)
 

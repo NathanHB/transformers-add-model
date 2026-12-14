@@ -1,0 +1,34 @@
+diff --git a/src/transformers/models/hunyuan_v1_moe/modeling_hunyuan_v1_moe.py b/src/transformers/models/hunyuan_v1_moe/modeling_hunyuan_v1_moe.py
+index 0b2df41ba5..f9da749a11 100644
+--- a/src/transformers/models/hunyuan_v1_moe/modeling_hunyuan_v1_moe.py
++++ b/src/transformers/models/hunyuan_v1_moe/modeling_hunyuan_v1_moe.py
+@@ -270,6 +270,12 @@ class HunYuanMoEV1Moe(nn.Module):
+         routing_weights = F.softmax(router_logits, dim=1, dtype=torch.float)
+         routing_weights, selected_experts = torch.topk(routing_weights, self.top_k, dim=-1)
+         routing_weights /= routing_weights.sum(dim=-1, keepdim=True)
++        # expert capacity, as the released gate: 1st choices of all tokens queue first, then 2nd choices, ...
++        tokens = selected_experts.shape[0]
++        capacity = max(self.top_k, self.top_k * tokens // self.num_experts)
++        queue = F.one_hot(selected_experts.t().reshape(-1), self.num_experts)
++        position = (queue.cumsum(0) * queue).sum(-1) - 1
++        routing_weights = routing_weights * (position < capacity).view(self.top_k, tokens).t()
+         # we cast back to the input dtype
+         routing_weights = routing_weights.to(hidden_states.dtype)
+ 
+diff --git a/src/transformers/models/hunyuan_v1_moe/modular_hunyuan_v1_moe.py b/src/transformers/models/hunyuan_v1_moe/modular_hunyuan_v1_moe.py
+index 66801569ef..37e993a24a 100644
+--- a/src/transformers/models/hunyuan_v1_moe/modular_hunyuan_v1_moe.py
++++ b/src/transformers/models/hunyuan_v1_moe/modular_hunyuan_v1_moe.py
+@@ -155,6 +155,12 @@ class HunYuanMoEV1Moe(nn.Module):
+         routing_weights = F.softmax(router_logits, dim=1, dtype=torch.float)
+         routing_weights, selected_experts = torch.topk(routing_weights, self.top_k, dim=-1)
+         routing_weights /= routing_weights.sum(dim=-1, keepdim=True)
++        # expert capacity, as the released gate: 1st choices of all tokens queue first, then 2nd choices, ...
++        tokens = selected_experts.shape[0]
++        capacity = max(self.top_k, self.top_k * tokens // self.num_experts)
++        queue = F.one_hot(selected_experts.t().reshape(-1), self.num_experts)
++        position = (queue.cumsum(0) * queue).sum(-1) - 1
++        routing_weights = routing_weights * (position < capacity).view(self.top_k, tokens).t()
+         # we cast back to the input dtype
+         routing_weights = routing_weights.to(hidden_states.dtype)
+ 

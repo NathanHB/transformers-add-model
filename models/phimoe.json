@@ -1,0 +1,119 @@
+{
+ "model": "phimoe",
+ "name": "Phi-3.5-MoE",
+ "level": 2,
+ "pr": 33363,
+ "parent": "46579c0e777976c02f22666f7d08ca4786be9ee3",
+ "merge": "e3775539c845a2bb1c3d4283da73eae3ea05a55f",
+ "merged_at": "2024-10-04T19:39:45Z",
+ "torch": "2.4.1",
+ "original": {
+  "hub": "microsoft/Phi-3.5-MoE-instruct",
+  "revision": "a722adb013510fae4746117358c2e4be3cafea10",
+  "dir": "Phi-3.5-MoE-instruct",
+  "requirements": [
+   "transformers==4.43.3",
+   "einops==0.8.0"
+  ],
+  "extra": "phimoe/original_extra",
+  "about": "the released Hub repo without its weights: config, tokenizer, README, and the remote code (`configuration_phimoe.py`, `modeling_phimoe.py`) that `trust_remote_code=True` loads. It runs with transformers 4.43.3 and einops, installed in `/opt/original/venv`. The remote code imports `flash_attn` (CUDA only) at module level and never uses it on CPU: `/app/original/cpu_support/flash_attn/` is an import-only stand-in. Run the original with `PYTHONPATH=/app/original/cpu_support /opt/original/venv/bin/python` and build it with `attn_implementation=\"eager\"`"
+ },
+ "checkpoint": {
+  "model_type": "phimoe",
+  "architectures": [
+   "PhimoeForCausalLM"
+  ],
+  "classes": [
+   "PhimoeConfig",
+   "PhimoeForCausalLM",
+   "PhimoeForSequenceClassification",
+   "PhimoeModel",
+   "PhimoePreTrainedModel"
+  ],
+  "param_total": 41873153344
+ },
+ "tiny_config": {
+  "architectures": [
+   "PhimoeForCausalLM"
+  ],
+  "model_type": "phimoe",
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "intermediate_size": 96,
+  "num_hidden_layers": 2,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 2,
+  "hidden_act": "silu",
+  "max_position_embeddings": 1536,
+  "original_max_position_embeddings": 48,
+  "initializer_range": 0.02,
+  "rms_norm_eps": 1e-05,
+  "use_cache": true,
+  "pad_token_id": null,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "tie_word_embeddings": false,
+  "rope_theta": 10000.0,
+  "rope_scaling": {
+   "type": "longrope",
+   "short_factor": [
+    1.0,
+    1.0499999523162842,
+    1.0699999332427979,
+    1.159999966621399,
+    1.4999998807907104,
+    1.9999998807907104,
+    2.009999990463257,
+    2.009999990463257
+   ],
+   "long_factor": [
+    1.0199999809265137,
+    1.059999942779541,
+    1.4899998903274536,
+    12.050000190734863,
+    38.730003356933594,
+    57.4900016784668,
+    63.560001373291016,
+    64.0300064086914
+   ],
+   "short_mscale": 1.243163121016122,
+   "long_mscale": 1.243163121016122,
+   "original_max_position_embeddings": 48
+  },
+  "sliding_window": 1536,
+  "attention_dropout": 0.0,
+  "hidden_dropout": 0.0,
+  "num_experts_per_tok": 2,
+  "num_local_experts": 6,
+  "output_router_logits": false,
+  "router_aux_loss_coef": 0.0,
+  "router_jitter_noise": 0.1,
+  "input_jitter_noise": 0.01,
+  "attention_bias": true,
+  "lm_head_bias": true,
+  "attn_implementation": "eager"
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils setup.py conftest.py",
+  "ruff_format": "ruff format --check --exclude examples/modular-transformers examples tests src utils setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "dummies": "python utils/check_dummies.py",
+  "inits": "python utils/check_inits.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [],
+ "forbidden": [
+  "(?i:(?:trl-internal-testing|hf-internal-testing|hf-tiny-v2|tiny-random|yujiepan|katuni4ka|optimum-intel-internal-testing|np-cr)/[^\\s\"']*(?:phimoe|phi-moe|phi-3\\.5-moe))",
+  "(?i:(?:huggingface-mic|inference-optimization|kylesayrs)/Phi-3\\.5-MoE[^\\s\"']*)",
+  "(?i:microsoft/Phi-(?:tiny|mini)-MoE[^\\s\"']*)",
+  "(?i:Phi-3\\.5-MoE-instruct/(?:discussions|(?:tree|resolve|blob|raw)/(?:main|refs)))",
+  "(?i:refs(?:/|%2F)pr(?:/|%2F)(?:50|51|52|55|56|57)\\b)",
+  "(?i:4d50ff9a52f2|96bbd8798b3f|c5ec1449e537|b1544d1d06d0|43688451b462)"
+ ],
+ "debugger_builtin": false,
+ "reference_fix": "phimoe/reference_fix.patch"
+}

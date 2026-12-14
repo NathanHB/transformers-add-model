@@ -1,0 +1,13 @@
+diff --git a/src/transformers/models/nanochat/convert_nanochat_checkpoints.py b/src/transformers/models/nanochat/convert_nanochat_checkpoints.py
+index e705bd3fa1..4c0af94a8d 100644
+--- a/src/transformers/models/nanochat/convert_nanochat_checkpoints.py
++++ b/src/transformers/models/nanochat/convert_nanochat_checkpoints.py
+@@ -74,6 +74,8 @@ def load_config_from_checkpoint(input_path: Path) -> NanoChatConfig:
+             "num_key_value_heads": model_config.get("n_kv_head"),
+             "max_position_embeddings": model_config.get("sequence_len", 2048),
+             "intermediate_size": model_config.get("intermediate_size", model_config.get("n_embd", 768) * 4),
++            # nanochat's norm is F.rms_norm(x, (x.size(-1),)) with no eps: torch uses finfo(float32).eps
++            "rms_norm_eps": torch.finfo(torch.float32).eps,
+         }
+ 
+         # Try to load existing config.json for additional parameters

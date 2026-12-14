@@ -1,0 +1,144 @@
+{
+ "env": "minicpm3",
+ "repo": "openbmb/MiniCPM3-4B",
+ "revision": "d6b14ddaefdb11c624dd75c3c779549bc90b08cb",
+ "sha": "d6b14ddaefdb11c624dd75c3c779549bc90b08cb",
+ "sharded": false,
+ "files": [
+  "pytorch_model.bin"
+ ],
+ "format": "bin",
+ "note": "the release is one pytorch_model.bin (no safetensors header to read): names and shapes from the remote model at full size (save_pretrained's state dict), BF16 as config.json's torch_dtype",
+ "patterns": {
+  "lm_head.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    73448,
+    2560
+   ],
+   "count": 1
+  },
+  "model.embed_tokens.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    73448,
+    2560
+   ],
+   "count": 1
+  },
+  "model.layers.N.input_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    2560
+   ],
+   "count": 62
+  },
+  "model.layers.N.mlp.down_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2560,
+    6400
+   ],
+   "count": 62
+  },
+  "model.layers.N.mlp.gate_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    6400,
+    2560
+   ],
+   "count": 62
+  },
+  "model.layers.N.mlp.up_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    6400,
+    2560
+   ],
+   "count": 62
+  },
+  "model.layers.N.post_attention_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    2560
+   ],
+   "count": 62
+  },
+  "model.layers.N.self_attn.kv_a_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    256
+   ],
+   "count": 62
+  },
+  "model.layers.N.self_attn.kv_a_proj_with_mqa.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    288,
+    2560
+   ],
+   "count": 62
+  },
+  "model.layers.N.self_attn.kv_b_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    5120,
+    256
+   ],
+   "count": 62
+  },
+  "model.layers.N.self_attn.o_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    2560,
+    2560
+   ],
+   "count": 62
+  },
+  "model.layers.N.self_attn.q_a_layernorm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    768
+   ],
+   "count": 62
+  },
+  "model.layers.N.self_attn.q_a_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    768,
+    2560
+   ],
+   "count": 62
+  },
+  "model.layers.N.self_attn.q_b_proj.weight": {
+   "dtype": "BF16",
+   "rank": 2,
+   "example_shape": [
+    3840,
+    768
+   ],
+   "count": 62
+  },
+  "model.norm.weight": {
+   "dtype": "BF16",
+   "rank": 1,
+   "example_shape": [
+    2560
+   ],
+   "count": 1
+  }
+ }
+}

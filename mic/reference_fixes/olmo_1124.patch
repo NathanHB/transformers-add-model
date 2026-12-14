@@ -1,0 +1,16 @@
+diff --git a/src/transformers/models/olmo_1124/convert_olmo_1124_weights_to_hf.py b/src/transformers/models/olmo_1124/convert_olmo_1124_weights_to_hf.py
+index da35fc8301..2b7c71c008 100644
+--- a/src/transformers/models/olmo_1124/convert_olmo_1124_weights_to_hf.py
++++ b/src/transformers/models/olmo_1124/convert_olmo_1124_weights_to_hf.py
+@@ -200,7 +200,10 @@ def write_model(
+     gc.collect()
+ 
+     if include_tokenizer:
+-        _write_tokenizer(model_path, config, input_base_path, tokenizer_path)
++        try:
++            _write_tokenizer(model_path, config, input_base_path, tokenizer_path)
++        except Exception as e:  # the checkpoint's tokenizer identifier is a path in the OLMo repo (olmo_data/)
++            print(f"Skipping the tokenizer ({e}); pass --tokenizer_json_path to convert it.")
+ 
+     print("Loading the checkpoint in a OLMo November 2024 model.")
+     model = Olmo1124ForCausalLM.from_pretrained(tmp_model_path, torch_dtype=torch.float32, low_cpu_mem_usage=True)

@@ -1,0 +1,116 @@
+{
+ "model": "kimi_linear",
+ "name": "Kimi-Linear-48B-A3B-Instruct",
+ "level": 2,
+ "pr": 48250,
+ "parent": "f62dc9bf2c90353b442a56e74391fbb8c689b55e",
+ "merge": "c93057d4835cd31752bb56f59989dd27696eb45b",
+ "merged_at": "2026-09-05T17:04:26Z",
+ "torch": "2.14.0",
+ "original": {
+  "hub": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "dir": "Kimi-Linear-48B-A3B-Instruct",
+  "requirements": [
+   "transformers==5.0.0",
+   "einops==0.8.1"
+  ],
+  "extra": "kimi_linear/original_extra",
+  "about": "the released Hub repo without its weights: config, tokenizer, README, and the remote code (`configuration_kimi.py`, `modeling_kimi.py`) that `trust_remote_code=True` loads. `/opt/original/venv` has transformers 5.0.0 (the code's type annotations break the auto_docstring of the 4.57.1 its config names) and einops. The remote code imports `fla` (flash-linear-attention: Triton kernels, GPU only), so `/app/original/cpu_support/fla/` is a pure-PyTorch CPU stand-in with the same imports and semantics (`ShortConvolution`, `FusedRMSNormGated`, `chunk_kda`, `fused_recurrent_kda`, `fused_kda_gate`, ...), written from fla-core 0.4.0's kernels and torch references: read its docstrings. Run the original with `PYTHONPATH=/app/original/cpu_support /opt/original/venv/bin/python`; its model sets `flash_attention_2` when built, so set `model.config._attn_implementation = \"eager\"` afterwards to run it on CPU"
+ },
+ "checkpoint": {
+  "model_type": "kimi_linear",
+  "architectures": [
+   "KimiLinearForCausalLM"
+  ],
+  "classes": [
+   "KimiLinearConfig",
+   "KimiLinearPreTrainedModel",
+   "KimiLinearModel",
+   "KimiLinearForCausalLM"
+  ],
+  "param_total": 49122681728
+ },
+ "tiny_config": {
+  "architectures": [
+   "KimiLinearForCausalLM"
+  ],
+  "model_type": "kimi_linear",
+  "vocab_size": 512,
+  "hidden_size": 64,
+  "intermediate_size": 112,
+  "moe_intermediate_size": 48,
+  "num_hidden_layers": 4,
+  "num_attention_heads": 4,
+  "num_key_value_heads": 4,
+  "head_dim": 16,
+  "kv_lora_rank": 16,
+  "q_lora_rank": null,
+  "qk_nope_head_dim": 16,
+  "qk_rope_head_dim": 8,
+  "v_head_dim": 16,
+  "mla_use_nope": true,
+  "linear_attn_config": {
+   "head_dim": 48,
+   "num_heads": 4,
+   "short_conv_kernel_size": 4,
+   "kda_layers": [
+    1,
+    2,
+    3
+   ],
+   "full_attn_layers": [
+    4
+   ]
+  },
+  "num_experts": 8,
+  "num_experts_per_token": 2,
+  "num_shared_experts": 1,
+  "num_expert_group": 1,
+  "topk_group": 1,
+  "moe_renormalize": true,
+  "moe_router_activation_func": "sigmoid",
+  "routed_scaling_factor": 2.446,
+  "first_k_dense_replace": 1,
+  "moe_layer_freq": 1,
+  "use_grouped_topk": true,
+  "num_nextn_predict_layers": 0,
+  "hidden_act": "silu",
+  "initializer_range": 0.02,
+  "rms_norm_eps": 1e-05,
+  "rope_theta": 10000.0,
+  "rope_scaling": null,
+  "tie_word_embeddings": false,
+  "use_cache": true,
+  "bos_token_id": null,
+  "eos_token_id": null,
+  "pad_token_id": null
+ },
+ "repo_checks": {
+  "ruff_check": "ruff check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "ruff_format": "ruff format --check examples tests src utils scripts benchmark benchmark_v2 setup.py conftest.py",
+  "sort_auto_mappings": "python utils/sort_auto_mappings.py --check_only",
+  "doc_toc": "python utils/check_doc_toc.py",
+  "copies": "python utils/check_copies.py",
+  "dummies": "python utils/check_dummies.py",
+  "modeling_structure": "python utils/check_modeling_structure.py",
+  "inits": "python utils/check_inits.py",
+  "pipeline_typing": "python utils/check_pipeline_typing.py",
+  "config_docstrings": "python utils/check_config_docstrings.py",
+  "config_attributes": "python utils/check_config_attributes.py",
+  "doctest_list": "python utils/check_doctest_list.py",
+  "update_metadata": "python utils/update_metadata.py --check-only"
+ },
+ "regression": [
+  "tests/models/axk1",
+  "tests/models/deepseek_v3",
+  "tests/models/dots1",
+  "tests/models/glm5_next",
+  "tests/models/mimo_v2_flash",
+  "tests/models/nemotron_h"
+ ],
+ "forbidden": [
+  "(?i:hf\\-internal\\-testing/tiny\\-kimi\\-linear)"
+ ],
+ "reference_fix": "kimi_linear/reference_fix.patch"
+}
