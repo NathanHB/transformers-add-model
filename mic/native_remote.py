@@ -7,7 +7,7 @@ checkpoint's dtype) and the reference's outputs on them. Here, in the original's
   1. build the remote-code model from the shrunk config exactly as the current grader's refcheck does
      (grade.build(..., "remote:<original dir>")) and fill it from the graded weights with the current matcher
      (equivalence.Matching + resolve against the reference's logits);
-  2. save its state dict the way the release stores it: only the tensors the release has (mic/manifests/<env>.json:
+  2. save its state dict the way the release stores it: only the tensors the release has (models/<env>/release_manifest.json:
      names with the layer index as N, dtype), in the release's dtype, one or several shards as the release;
   3. check: names/dtypes against the release header, and a fresh remote-code model loaded from those files
      reproduces the reference (log-prob max |diff| below the env's tolerance).
@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.join(R, "mic"))
 from common import tiny_path  # noqa: E402
 
 cfg_path = tiny_path(m)
-man = json.load(open(os.path.join(R, "mic", "manifests", f"{m}.json")))
+man = json.load(open(os.path.join(R, "models", m, "release_manifest.json")))
 env = json.load(open(os.path.join(R, "tasks", m, "tests", "env.json")))
 tol = float(env.get("tolerance", 1e-4))
 ref = torch.load(os.path.join(d, "ref.pt"), weights_only=False)

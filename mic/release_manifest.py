@@ -17,6 +17,6 @@ for fname, fm in md.files_metadata.items():
         pats.setdefault(p, {"dtype": t.dtype, "rank": len(t.shape), "example_shape": t.shape, "count": 0})["count"] += 1
 out = {"env": env, "repo": repo, "revision": rev, "sha": info.sha, "sharded": md.sharded,
        "files": sorted(md.files_metadata), "patterns": dict(sorted(pats.items()))}
-path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "manifests", f"{env}.json")
+path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", env, "release_manifest.json")
 json.dump(out, open(path, "w"), indent=1)
 print(path, len(pats), "patterns")

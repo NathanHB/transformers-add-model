@@ -155,7 +155,7 @@ Make the switch together with the prompt changes in `CHANGE_REQUESTS.md`.
 | file | what |
 |---|---|
 | `fixture.py` | builds `<env>-random` / `<env>-overfit` fixtures. Starts from grade.py's own randomized reference weights (seed 0); `--overfit N` adds N AdamW steps on the grading inputs. Saves them in the release format and checks against `manifests/<env>.json`. |
-| `release_manifest.py`, `manifests/` | the released checkpoints' layouts (names → dtype/rank/count, sharding, revision), read from the Hub's safetensors headers |
+| `release_manifest.py`, `models/<env>/release_manifest.json` | the released checkpoints' layouts (names → dtype/rank/count, sharding, revision), read from the Hub's safetensors headers |
 | `check.py` | loads a fixture with `AutoModelForCausalLM.from_pretrained` (float32, eager, `output_loading_info`) in one tree, then records grade.py's `run()` outputs. Guards are described under "Load-failure detection" below. Optional `--diagnose`: today's Matching, as a diagnostic only. |
 | `compare.py` | the verdict: grade.py's comparisons and the env's tolerance. Any load problem fails. |
 | `run_submission.sh` | applies an `agent.patch` to a worktree at the env's parent commit and grades it on each fixture |

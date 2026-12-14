@@ -38,7 +38,7 @@ def tolerance(m):
 
 
 def manifest(m):
-    p = os.path.join(MIC, "manifests", f"{m}.json")
+    p = os.path.join(R, "models", m, "release_manifest.json")
     return json.load(open(p)) if os.path.isfile(p) else None
 
 

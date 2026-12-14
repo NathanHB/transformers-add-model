@@ -5,7 +5,7 @@ inference-code releases: deepseek_v32, deepseek_v4): the reference writes its we
 
   1. the reference model (tiny config) holds ref.pt's weights; `revert_weight_conversion` (what save_pretrained's
      save_original_format does) gives them the release's names and layout;
-  2. each tensor is stored in the release's dtype (mic/manifests/<env>.json):
+  2. each tensor is stored in the release's dtype (models/<env>/release_manifest.json):
        F8_E4M3 + a block scale (128x128): `<w>_scale_inv` F32 (v32) or `<module>.scale` F8_E8M0 (v4, ue8m0),
        I8 = FP4 e2m1, two values per byte (first value in the low nibble) + `<module>.scale` F8_E8M0 per 32 values;
      every scale is the constant SCALE: fixture.py rounded the weights onto the FP4/FP8 grid times SCALE, so they are
@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.join(R, "mic"))
 from common import tiny_path  # noqa: E402
 
 cfg_path = tiny_path(m)
-man = json.load(open(os.path.join(R, "mic", "manifests", f"{m}.json")))
+man = json.load(open(os.path.join(R, "models", m, "release_manifest.json")))
 want = man["patterns"]
 env = json.load(open(os.path.join(R, "tasks", m, "tests", "env.json")))
 tol = float(env.get("tolerance", 1e-4))

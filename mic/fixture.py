@@ -1,5 +1,5 @@
 """Build an env's MIC fixture: the tiny config with seeded random (optionally overfit) weights, saved in the RELEASED
-checkpoint's format (tensor names, fusions, dtype, sharding, as on the Hub), checked against mic/manifests/<m>.json.
+checkpoint's format (tensor names, fusions, dtype, sharding, as on the Hub), checked against models/<m>/release_manifest.json.
 
   PYTHONPATH=<merge tree>/src <ref venv python> mic/fixture.py <env> <out_dir> [--overfit STEPS]
 
@@ -8,7 +8,7 @@ the same values the current grader uses (rounded to the release dtype). --overfi
 AdamW steps on the grading inputs, so the fixture's logits are peaked and generation follows a memorised continuation
 (the MIC blog's stronger variant).
 
-Release formats (see manifests/ and REPORT.md):
+Release formats (see models/<m>/release_manifest.json and REPORT.md):
   hrm_text   sapientinc/HRM-Text-1B@6cc810f (pre-merge): BF16, one file, fused attn.gqkv_proj = [gate; q; k; v] and
              mlp.gate_up_proj = [gate; up]; the merged model splits them with its conversion_mapping.
   olmo_1124  allenai/OLMo-2-1124-7B@c68226a (pre-merge): F32, 6 shards, the merged model's names.
@@ -137,7 +137,7 @@ def native_rounding(m, sd):
     for k, v in sd.items():
         if (m in ("nanochat", "cwm") and v.is_floating_point()) or (m == "hrm_text" and k == "model.z_L_init"):
             sd[k] = v.to(torch.bfloat16).float()
-    # Hub remote-code originals: every tensor in the checkpoint's single dtype (mic/manifests/<m>.json)
+    # Hub remote-code originals: every tensor in the checkpoint's single dtype (models/<m>/release_manifest.json)
     man = manifest(m)
     if m in REMOTE and man:
         dts = {p["dtype"] for p in man["patterns"].values()}
@@ -170,7 +170,7 @@ REMOTE = ("glm", "lfm2", "youtu", "ernie4_5_moe", "deepseek_v2", "axk1", "hyperc
 
 def build_xlstm_native(sd, out_dir):
     """NX-AI/xLSTM-7b (2024-12-11, written by NX-AI's own xLSTMForCausalLM integration): F32 safetensors, the merged
-    names except mlstm_layer.q / k / v for query / key / value (mic/manifests/xlstm.json), and its config.json."""
+    names except mlstm_layer.q / k / v for query / key / value (models/xlstm/release_manifest.json), and its config.json."""
     from safetensors.torch import save_file
 
     ren = {".mlstm_layer.query.": ".mlstm_layer.q.", ".mlstm_layer.key.": ".mlstm_layer.k.",
