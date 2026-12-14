@@ -16,7 +16,7 @@ mic/                  v1 grading, MIC-style: the vendor's release format + from_
                       make_tasks.py builds the v1 tasks (tasks_mic_v1) from tasks/
 launch.sh             run an agent on the v1 tasks on HF Jobs (Harbor, hf-sandbox), and job status: one script
 pi_self_review/       the pi-sr agent: Harbor's pi plus the self-review tools as a pi extension (TOOLING.md)
-review/               offline review-quality judge (used by build.py revise)
+reviewer-agent/       offline review-quality judge (used by build.py revise)
 (legacy)              everything not needed to build and run v1 (v1/v2 docs and scripts, the review judge, the
                       lean-port skill and review gate, result pages and explorers, research, non-v1 models, local data)
                       is in the private bucket hf://buckets/SaylorTwift/transformers-add-model-legacy
@@ -105,7 +105,7 @@ to HF Jobs as an encrypted secret through a temporary file. Never commit it.
 
 ## Review quality (report-only)
 
-`review/review_judge.py prompt <agent.patch> <model> --repo <starting-commit tree>` builds an LLM-judge
+`reviewer-agent/review_judge.py prompt <agent.patch> <model> --repo <starting-commit tree>` builds an LLM-judge
 prompt. The judge lists issues by severity (blocking 4, major 2, nit 0.5), and `score` sums them into a
-review load. `review/calibrate_review.py` compares the first reviewed draft and the merged commit of real
+review load. `reviewer-agent/calibrate_review.py` compares the first reviewed draft and the merged commit of real
 PRs.

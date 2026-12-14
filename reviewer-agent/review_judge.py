@@ -3,7 +3,7 @@
   python review_judge.py prompt <agent.patch> <model> [--repo <dir>] [--checks review.json] > prompt.md
   python review_judge.py score <answer.json> [--checks review.json] > judge.json
 
-The judge lists the issues a maintainer would raise, each under a category of review/rubric.json
+The judge lists the issues a maintainer would raise, each under a category of reviewer-agent/rubric.json
 with a severity; the review load is their weighted count (blocking 4, major 2, nit 0.5). With --repo it gets
 a read-only copy of the repository at the PR's starting commit (no git history) to check that what it says
 already exists does. It sees the diff and, if given, review_checks.py's mechanical findings, never the

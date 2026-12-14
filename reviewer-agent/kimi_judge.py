@@ -1,6 +1,6 @@
 """Run the review judge as a pi agent on an open model through HF Inference Providers.
 
-  python review/kimi_judge.py <prompt.md> <repo_snapshot> <answer.json> [--model M] [--sessions DIR]
+  python reviewer-agent/kimi_judge.py <prompt.md> <repo_snapshot> <answer.json> [--model M] [--sessions DIR]
 
 The prompt comes from `review_judge.py prompt ... --repo <repo_snapshot>`. pi runs in the snapshot with read-only
 tools (read, grep, find, ls), no context files, skills, extensions or MCP, and must end with the JSON answer the
