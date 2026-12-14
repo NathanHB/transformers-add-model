@@ -6,6 +6,7 @@ from there; locally from task-template/tests and tasks/<m>/tests.
 """
 import json
 import os
+import tempfile
 import sys
 
 R = "/Users/nathan_habib/repos/transformers-add-model"
@@ -22,10 +23,15 @@ def spec(m):
 
 
 def tiny_path(m):
-    """mic/tiny/<m>.json when MIC needs its own sizes (block-quantized releases: FP8 / FP4 dims in whole 128-blocks, as
-    the real releases have them, so a converter may assume it), else the env's tiny config."""
-    own = os.path.join(R, "mic", "tiny", f"{m}.json")
-    return own if os.path.isfile(own) else os.path.join(R, "tasks", m, "tests", "tiny_config.json")
+    """The tiny config the MIC fixtures use, as a file: models/<m>.json "mic_tiny_config" when MIC needs its own sizes
+    (block-quantized releases: FP8 / FP4 dims in whole 128-blocks, as the real releases have them, so a converter may
+    assume it; deepseek_v4/v32 also index_n_heads 16, no top-k ties), else the env's tiny config."""
+    own = spec(m).get("mic_tiny_config")
+    if own is None:
+        return os.path.join(R, "tasks", m, "tests", "tiny_config.json")
+    path = os.path.join(tempfile.gettempdir(), f"mic-tiny-{m}.json")
+    json.dump(own, open(path, "w"), indent=1)
+    return path
 
 
 def tiny(m):

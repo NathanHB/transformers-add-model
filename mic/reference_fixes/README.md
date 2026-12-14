@@ -34,7 +34,7 @@ with `topk` over the indexer's scores, `sum_h w_h * relu(q_h . k)`. With 2 (v4) 
 tiny configs, a key scores exactly 0 whenever every head is negative (1 in 4 / 1 in 16), so 15-20% of query rows cut
 the top-k inside a run of exact zeros, and ARM and x86 `torch.topk` break those ties differently. The `ref.pt` were
 made on ARM (macOS), the sandboxes are x86: the reference implementation got 0.0 on ARM and 3-9 on x86, and every
-agent scored 0 on both tasks. `mic/tiny/deepseek_v{4,32}.json` now have `index_n_heads: 16` (nothing else changed)
+agent scored 0 on both tasks. `models/deepseek_v{4,32}.json` ("mic_tiny_config") now have `index_n_heads: 16` (nothing else changed)
 and the four fixtures were rebuilt (`fixture.py --native`, `native_ref.py`; the old ones are kept as
 `.cache/mic-fx/<m>-native-<kind>.ties-bak`): no tie left at a real score (v32 keeps ties among masked `finfo.min`
 keys in rows with fewer than 32 visible keys, which the attention mask keeps masked). Reference vs fixture: 0.0 on
