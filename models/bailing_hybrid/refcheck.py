@@ -22,7 +22,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path[:0] = [os.path.join(HERE, "original_extra", "cpu_support"), os.path.join(ROOT, "task", "tests")]
+sys.path[:0] = [os.path.join(HERE, "original_extra", "cpu_support"), os.path.join(ROOT, "task-template", "tests")]
 
 import torch  # noqa: E402
 
@@ -101,7 +101,7 @@ def main():
 
     sys.argv = ["grade.py", "check", f"{grade_dir}/tiny.json", f"{grade_dir}/out", f"{grade_dir}/report.json",
                 "--impl", f"remote:{original_dir}"]
-    runpy.run_path(os.path.join(ROOT, "task", "tests", "grade.py"), run_name="__main__")
+    runpy.run_path(os.path.join(ROOT, "task-template", "tests", "grade.py"), run_name="__main__")
 
 
 if __name__ == "__main__":

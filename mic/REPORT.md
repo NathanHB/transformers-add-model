@@ -1,7 +1,7 @@
 # MIC-style grading prototype: hrm_text, olmo_1124, cwm, nanochat
 
 MIC-style grading builds a small checkpoint in the **released** format and loads it through each model's own
-`from_pretrained`. Here I compare it with today's grader (task/tests/grade.py + equivalence.py at 3c3aaa1), which
+`from_pretrained`. Here I compare it with today's grader (task-template/tests/grade.py + equivalence.py at 3c3aaa1), which
 matches weights by name and shape, on the 8 Kimi K3.1 full28 submissions (pi and pi-sr) and on 20 matching stress
 agents. Everything ran locally on CPU. Every number below comes from the scripts in this directory; the raw tables are
 in `results.md`.

@@ -2,7 +2,7 @@
 
 Every script here runs inside one transformers tree (PYTHONPATH=<tree>/src); the reference and the model under test
 never share a process. In a task image ($MIC_TESTS = the task's tests/ dir) grade.py / equivalence.py and env.json come
-from there; locally from task/tests and tasks/<m>/tests.
+from there; locally from task-template/tests and tasks/<m>/tests.
 """
 import json
 import os
@@ -11,7 +11,7 @@ import sys
 R = "/Users/nathan_habib/repos/transformers-add-model"
 MIC = os.path.join(R, "mic")
 IN_TASK = os.environ.get("MIC_TESTS")
-TESTS = IN_TASK or os.path.join(R, "task", "tests")  # grade.py / equivalence.py: inputs, run(), lp_diff (read-only)
+TESTS = IN_TASK or os.path.join(R, "task-template", "tests")  # grade.py / equivalence.py: inputs, run(), lp_diff (read-only)
 sys.path.insert(0, TESTS)
 
 ENVS = ("hrm_text", "olmo_1124", "cwm", "nanochat", "blt", "xlstm")

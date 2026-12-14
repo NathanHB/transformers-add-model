@@ -31,7 +31,7 @@ from common import R, manifest, tiny  # noqa: E402
 
 import torch  # noqa: E402
 
-import grade  # noqa: E402  (task/tests, read-only)
+import grade  # noqa: E402  (task-template/tests, read-only)
 from equivalence import SEED, inputs, randomize  # noqa: E402
 
 

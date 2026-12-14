@@ -1,6 +1,6 @@
 """Evaluate the `config` self-review tool on agent patches (recall vs the judges) and merged PRs (false positives).
 
-  python task/tools/self_review/tests/eval_config.py [--work DIR] [--only LABEL...]
+  python task-template/tools/self_review/tests/eval_config.py [--work DIR] [--only LABEL...]
 
 For each case: a worktree of .cache/transformers at the PR's parent commit with the patch applied, then
 `self_review <model> config` run with a venv that has that tree's dependencies. Judge issues in the categories
@@ -77,7 +77,7 @@ def main():
         path, base = tree(a.work, label, model, patch)
         py = f"{CACHE}/venvs/{VENV[model]}/bin/python"
         t0 = time.time()
-        r = sh(py, os.path.join(ROOT, "task/tools/self_review"), model, "config", "--repo", path, "--base", base,
+        r = sh(py, os.path.join(ROOT, "task-template/tools/self_review"), model, "config", "--repo", path, "--base", base,
                "--config", f"{ROOT}/tasks/{model}/tests/config.json", "--json")
         secs = round(time.time() - t0, 1)
         try:

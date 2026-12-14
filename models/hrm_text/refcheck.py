@@ -5,7 +5,7 @@ grader's own random weights, on the spec's tiny config.
   PYTHONPATH=<merge tree>/src <reference python> refcheck.py ref <work dir>     # grade.py ref -> <work>/out/ref.pt
   <original python> refcheck.py orig <original dir> <work dir> [--mutate X]     # HRM-Text on those weights, compare
 
-`ref` is exactly the grader's reference step (task/tests/grade.py ref). `orig` builds HRM-Text's model from its own
+`ref` is exactly the grader's reference step (task-template/tests/grade.py ref). `orig` builds HRM-Text's model from its own
 config fields (the tiny config translated), loads the grader's weights renamed and fused the way the PR's
 conversion_mapping.py splits the released checkpoint (gqkv_proj = [gate; q; k; v], gate_up_proj = [gate; up]), and
 compares with what the grader recorded:
@@ -81,7 +81,7 @@ def ref(work):
     tiny = os.path.join(work, "tiny.json")
     os.makedirs(work, exist_ok=True)
     json.dump(SPEC["tiny_config"], open(tiny, "w"), indent=1)
-    subprocess.run([sys.executable, os.path.join(ROOT, "task", "tests", "grade.py"), "ref", tiny,
+    subprocess.run([sys.executable, os.path.join(ROOT, "task-template", "tests", "grade.py"), "ref", tiny,
                     os.path.join(work, "out")], check=True, cwd="/tmp")
 
 

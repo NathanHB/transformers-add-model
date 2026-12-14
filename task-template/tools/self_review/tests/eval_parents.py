@@ -1,6 +1,6 @@
 """Evaluate the `parents` tool on agent rounds (recall vs the judges) and merged PRs (false positives).
 
-  python task/tools/self_review/tests/eval_parents.py <scratch dir>
+  python task-template/tools/self_review/tests/eval_parents.py <scratch dir>
 
 Agent rounds: each round's agent.patch applied to a worktree of the parent commit; recall = fraction of the
 judges' parent_choice / delta_only issues whose location or text names a class the tool flags. Merged PRs: the
@@ -54,7 +54,7 @@ def tree(scratch, name, parent, patches):
 
 def run_tool(model, path, parent):
     t0 = time.time()
-    r = sh(sys.executable, os.path.join(ROOT, "task", "tools", "self_review"), model, "parents", "--repo", path,
+    r = sh(sys.executable, os.path.join(ROOT, "task-template", "tools", "self_review"), model, "parents", "--repo", path,
            "--base", parent, "--json")
     try:
         return json.loads(r.stdout), time.time() - t0

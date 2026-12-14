@@ -13,7 +13,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "task", "tests"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "task-template", "tests"))
 sys.path.insert(0, os.path.join(HERE, "original_extra", "cpu_support"))
 
 import grade  # noqa: E402

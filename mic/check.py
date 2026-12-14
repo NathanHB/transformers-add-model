@@ -25,7 +25,7 @@ import time
 import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common  # noqa: E402,F401  (puts task/tests on sys.path)
+import common  # noqa: E402,F401  (puts task-template/tests on sys.path)
 
 import torch  # noqa: E402
 

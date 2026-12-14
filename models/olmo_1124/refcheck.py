@@ -27,7 +27,7 @@ TOL = 1e-4
 
 
 def ref(work):
-    sys.path.insert(0, os.path.join(ROOT, "task", "tests"))
+    sys.path.insert(0, os.path.join(ROOT, "task-template", "tests"))
     import grade
 
     os.makedirs(work, exist_ok=True)

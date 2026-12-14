@@ -4,7 +4,7 @@
 #   ./launch.sh run <job-name> [model ...]     launch (default: all 27 tasks); trials land in the jobs bucket at <job-name>/
 #   ./launch.sh status <job-name> ...          reward and failure per task of finished trials
 #
-# run, from your machine: uploads this script (and, for AGENT=pi-sr, pi_self_review/ + task/tools) to the jobs bucket,
+# run, from your machine: uploads this script (and, for AGENT=pi-sr, pi_self_review/ + task-template/tools) to the jobs bucket,
 # then starts one HF job per sandbox flavor: CPU tasks on cpu-upgrade, GPU tasks on rtx-pro-6000 (or the GPU their
 # original needs, mic/gpu.py LAUNCH_FLAVOR), each job named <job-name>[-<flavor>]. Inside the job the same script runs
 # with --in-job.
@@ -60,9 +60,9 @@ if [ "${1:-}" = run ]; then
   hf buckets cp launch.sh "hf://buckets/$BUCKET/launch.sh" >/dev/null
   if [ "$AGENT" = pi-sr ]; then  # the pi-sr harness: agent class, pi extension, and the checker it uploads to each sandbox
     hf buckets sync pi_self_review "hf://buckets/$BUCKET/harness" --delete --exclude "__pycache__/*" >/dev/null
-    hf buckets sync task/tools/self_review "hf://buckets/$BUCKET/harness/tools/self_review" --delete \
+    hf buckets sync task-template/tools/self_review "hf://buckets/$BUCKET/harness/tools/self_review" --delete \
       --exclude "__pycache__/*" --exclude "tests/*" --exclude ".cache/*" >/dev/null
-    hf buckets cp task/tools/parity/parity.sh "hf://buckets/$BUCKET/harness/tools/parity/parity.sh" >/dev/null
+    hf buckets cp task-template/tools/parity/parity.sh "hf://buckets/$BUCKET/harness/tools/parity/parity.sh" >/dev/null
   fi
   SF=$(mktemp); trap 'rm -f "$SF"' EXIT  # the token goes to HF Jobs as an encrypted secret, never on a command line
   if [ "$AGENT" = claude-code ]; then

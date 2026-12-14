@@ -1,7 +1,7 @@
 """Refcheck: NX-AI's xLSTM-large code (mlstm_kernels' native backends, via original_extra/cpu_support/run_original.py)
 vs the reference transformers implementation (merged PR + reference_fix.patch), with the grader's own random weights.
 
-  PYTHONPATH=<merge>/src <reference python> task/tests/grade.py ref <tiny.json> <out>   # the grader's weights + outputs
+  PYTHONPATH=<merge>/src <reference python> task-template/tests/grade.py ref <tiny.json> <out>   # the grader's weights + outputs
   <original python> models/xlstm/refcheck.py <original root> <out>                      # load them by name, compare
 
 <original root> holds `xlstm/` (the repo) and `cpu_support/` (original_extra), as /app/original does in the task.

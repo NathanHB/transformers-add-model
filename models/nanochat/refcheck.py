@@ -4,7 +4,7 @@ transformers implementation (the merged PR), under the grader's own random weigh
   PYTHONPATH=<merge tree>/src <reference python> refcheck.py ref <work dir>        # grade.py ref -> <work>/out/ref.pt
   <original python> refcheck.py orig <original dir> <work dir>                    # nanochat's GPT on those weights, compare
 
-`ref` is exactly the grader's reference step (task/tests/grade.py ref): the merged NanoChatForCausalLM with every
+`ref` is exactly the grader's reference step (task-template/tests/grade.py ref): the merged NanoChatForCausalLM with every
 weight seeded-random, its inputs and outputs. `orig` builds nanochat's GPT from its own GPTConfig (the tiny config's
 values), loads those weights renamed to nanochat's names (as the PR's convert_nanochat_checkpoints.py maps them, in
 reverse) and compares with what the grader recorded:
@@ -65,7 +65,7 @@ def ref(work):
     tiny = os.path.join(work, "tiny.json")
     os.makedirs(work, exist_ok=True)
     json.dump(SPEC["tiny_config"], open(tiny, "w"), indent=1)
-    subprocess.run([sys.executable, os.path.join(ROOT, "task", "tests", "grade.py"), "ref", tiny,
+    subprocess.run([sys.executable, os.path.join(ROOT, "task-template", "tests", "grade.py"), "ref", tiny,
                     os.path.join(work, "out")], check=True, cwd="/tmp")
 
 

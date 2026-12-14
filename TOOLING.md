@@ -55,7 +55,7 @@ Two lessons from the review loops:
 
 ## The tool: `/opt/tools/self_review`
 
-One CLI shipped in every task image (`task/tools/self_review/`, copied to `/opt/tools/`). It prints a markdown
+One CLI shipped in every task image (`task-template/tools/self_review/`, copied to `/opt/tools/`). It prints a markdown
 checklist; `--json` gives machine-readable output.
 
 ```
@@ -153,7 +153,7 @@ a pi extension. Both arms run the same tasks, and with or without the tool is ch
   `parity` (20 min) as pi tools, and appends one "Self-review tools" step to the system prompt. Because they are
   tools, there is no shell timeout for the agent to set too short. (In round 2, DeepSeek-V4-Pro killed the shell
   command and never saw the output.)
-- **Staging:** `AGENT=pi-sr ./launch.sh run ...` puts `pi_self_review/` plus `task/tools/self_review` and
+- **Staging:** `AGENT=pi-sr ./launch.sh run ...` puts `pi_self_review/` plus `task-template/tools/self_review` and
   `parity.sh` under `harness/` in the jobs bucket, and the job copies them for `pi-sr`.
 
 ## First A/B result and what changed (2026-11-24)

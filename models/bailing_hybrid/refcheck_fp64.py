@@ -18,7 +18,7 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path[:0] = [HERE, os.path.join(HERE, "original_extra", "cpu_support"), os.path.join(ROOT, "task", "tests")]
+sys.path[:0] = [HERE, os.path.join(HERE, "original_extra", "cpu_support"), os.path.join(ROOT, "task-template", "tests")]
 
 
 def logprobs(model, x):

@@ -15,7 +15,7 @@ import sys
 
 import torch
 
-TESTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "task", "tests")
+TESTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "task-template", "tests")
 sys.path.insert(0, TESTS)
 
 # Both eager attentions upcast their scores to float32 for the softmax (`softmax(..., dtype=torch.float32)`), which

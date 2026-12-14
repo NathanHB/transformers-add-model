@@ -3,7 +3,7 @@
 Lessons from building minimax_m2, deepseek_v4, blt and the tier-1 remote-code envs (minicpm3, hyperclovax,
 mimo_v2_flash, solar_open, axk1, hunyuan_v1_moe, lfm3), plus the second batch (youtu, deepseek_v3/v2,
 sarvam_mla, xlstm, ...). Each pitfall cost at least one wasted run. The fixes that live in shared code are
-already in `build.py` / `task/tests/`; the rest are steps to follow.
+already in `build.py` / `task-template/tests/`; the rest are steps to follow.
 
 ## Workflow
 
@@ -307,6 +307,6 @@ Check these before blaming the agent:
 ## Working alongside other sessions
 
 Several sessions build envs in this repo. Use your own `.cache/work/<m>-*` worktrees and `.cache/venvs/<m>-*`.
-Don't edit `build.py`, `task/*`, `launch.sh` or another session's models; ask the session that owns them.
+Don't edit `build.py`, `task-template/*`, `launch.sh` or another session's models; ask the session that owns them.
 `git worktree add` from `.cache/transformers` (blobless: some files need `git -C .cache/transformers show
 <sha>:<path>` to fetch). Never `rm -rf` a path built from shell variables.

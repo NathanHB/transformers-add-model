@@ -28,7 +28,7 @@ import textwrap
 from string import Template
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-TASK = os.path.join(ROOT, "task")
+TASK = os.path.join(ROOT, "task-template")
 CACHE = os.path.join(ROOT, ".cache")
 REPO = os.environ.get("TRANSFORMERS_REPO", os.path.join(CACHE, "transformers"))
 # The `make check-repo` commands to start a new spec from; keep those the merged PR passes in its tree.
@@ -122,7 +122,7 @@ def write(path, text, mode=0o644):
 
 
 def grader_tolerances():
-    """(TOL, TOL_MAX) from the grader (task/tests/equivalence.py): the default log-prob tolerance and the most a spec
+    """(TOL, TOL_MAX) from the grader (task-template/tests/equivalence.py): the default log-prob tolerance and the most a spec
     may set. Read from the source, since importing it needs torch."""
     tree = ast.parse(open(os.path.join(TASK, "tests", "equivalence.py")).read())
     found = {t.id: ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)

@@ -23,7 +23,7 @@ import sys
 import torch
 
 R = "/Users/nathan_habib/repos/transformers-add-model"
-sys.path.insert(0, os.path.join(R, "task", "tests"))
+sys.path.insert(0, os.path.join(R, "task-template", "tests"))
 import equivalence  # noqa: E402
 import grade  # noqa: E402
 

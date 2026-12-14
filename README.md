@@ -5,7 +5,7 @@ graded by logprob equivalence with the merged implementation.
 
 ```
 models/<model>.json   one file per v1 task (27): the PR, the original code (pinned), the tiny config, the repo checks
-task/                 what every task is made of
+task-template/        what every task is made of
   instruction.md        prompt template ($placeholders)
   Dockerfile            image: transformers at the PR's parent commit + the original code + its own venv
   task.toml             Harbor config template

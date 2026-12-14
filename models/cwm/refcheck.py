@@ -98,7 +98,7 @@ def ref(work):
     os.makedirs(work, exist_ok=True)
     tiny = os.path.join(work, "tiny.json")
     json.dump(SPEC["tiny_config"], open(tiny, "w"), indent=1)
-    subprocess.run([sys.executable, os.path.join(ROOT, "task", "tests", "grade.py"), "ref", tiny,
+    subprocess.run([sys.executable, os.path.join(ROOT, "task-template", "tests", "grade.py"), "ref", tiny,
                     os.path.join(work, "out")], check=True)
 
 
