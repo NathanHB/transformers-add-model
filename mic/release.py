@@ -2,7 +2,7 @@
 
   python3 mic/release.py <env>...     (olmo_1124 / blt run their part in the env's original venv)
 
-The checkpoint folder as the vendor released it, minus the weights: what the fidelity check (mic/fidelity_mic.py) gives
+The checkpoint folder as the vendor released it, minus the weights: what the fidelity check (task-template/tests/mic/fidelity_mic.py) gives
 the agent's converter, which must then write its own config (the parameter count of the model it builds is graded).
 Same formats as the fixtures' native/ (mic/fixture.py, mic/native.py, mic/native_remote.py), real sizes:
   Hub remote-code releases   config.json of the released repo (tasks/<m>/environment/original/<dir>/)
@@ -22,7 +22,7 @@ import subprocess
 import sys
 import urllib.request
 
-R = "/Users/nathan_habib/repos/transformers-add-model"
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 FX = os.path.join(R, ".cache", "mic-fx")
 REMOTE = ("glm", "lfm2", "youtu", "ernie4_5_moe", "deepseek_v2", "axk1", "hyperclovax", "lfm3", "hunyuan_v1_moe",
           "nemotron_h", "longcat_flash", "sarvam_mla", "solar_open", "kimi_linear", "bailing_hybrid",
@@ -44,7 +44,7 @@ def write(m, out):
     elif m == "hrm_text":
         json.dump(real(m), open(os.path.join(out, "config.json"), "w"), indent=2)
     elif m == "cwm":  # facebook/cwm as released (Llama format, model_type llama): mic/fixture.py CWM_RELEASE
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        sys.path.insert(0, os.path.join(R, "task-template", "tests", "mic"))
         from huggingface_hub import hf_hub_download
         from common import CWM_RELEASE
 

@@ -27,7 +27,7 @@ import tempfile
 
 import torch
 
-R = "/Users/nathan_habib/repos/transformers-add-model"
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 m, d = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join(R, "models", m))
 import refcheck  # noqa: E402  (the env's validated mapping, reference names -> the original's)

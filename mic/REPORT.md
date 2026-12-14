@@ -40,7 +40,7 @@ lookups: nanochat model searches, and xlstm's reads of NX-AI's public files. Edi
 effect (verify.sh restores the starting commit's utils). olmo trials also edit shared `masking_utils` /
 `modeling_utils`, and the other models' tests pass.
 
-Grader bug found in this run, fixed in `mic/mic_verify.sh` (not affecting verdicts): a converter error containing
+Grader bug found in this run, fixed in `task-template/tests/mic/mic_verify.sh` (not affecting verdicts): a converter error containing
 a control character produced an invalid route JSON and crashed the final summary. Route details were missing for 3
 trials, and the 0.0 verdicts were already decided.
 
@@ -396,7 +396,7 @@ source mic/env.sh
 for m in hrm_text olmo_1124 cwm nanochat; do for k in random overfit; do
   o=""; [ $k = overfit ] && o="--overfit 200"
   (cd /tmp && PYTHONPATH=$R/.cache/work/$m-merge/src $R/.cache/venvs/$m-ref/bin/python $R/mic/fixture.py $m $R/.cache/mic-fx/$m-$k $o)
-  (cd /tmp && PYTHONPATH=$R/.cache/work/$m-merge/src $R/.cache/venvs/$m-ref/bin/python $R/mic/check.py $R/.cache/mic-fx/$m-$k $R/.cache/mic-out/$m-$k-ref.pt --save-sd)
+  (cd /tmp && PYTHONPATH=$R/.cache/work/$m-merge/src $R/.cache/venvs/$m-ref/bin/python $R/task-template/tests/mic/check.py $R/.cache/mic-fx/$m-$k $R/.cache/mic-out/$m-$k-ref.pt --save-sd)
 done; done
 bash mic/run_submission.sh nanochat mic/submissions/nanochat-pi/agent.patch kimi-pi random overfit   # etc.
 bash mic/run_stress.sh

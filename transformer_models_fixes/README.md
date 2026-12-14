@@ -48,8 +48,8 @@ Meta changed it to Cwm on the Hub the day before the merge, agents pass with the
 Grader-side changes made alongside (not reference fixes):
 - `mic/release.py`: nanochat's and olmo_1124's `release/` hold the weights as meta-tensor stubs (vendor names, shapes,
   dtype, no data), checked against the checkpoint's parameter total: their PR converters read the weights.
-- `mic/fidelity_mic.py` (2026-12-09): where `release/` has stub weights, each converter is also run on the release
+- `task-template/tests/mic/fidelity_mic.py` (2026-12-09): where `release/` has stub weights, each converter is also run on the release
   without them, as before the stubs (an agent converter that loads the weights before writing its config stopped on
   the meta tensors: nanochat in mic-kimik31p-lean4-v1, a false fidelity failure; re-graded to pass).
-- `mic/fidelity_mic.py`: a converter's config is `<out>/config.json`, else the first `config.json` it wrote under
+- `task-template/tests/mic/fidelity_mic.py`: a converter's config is `<out>/config.json`, else the first `config.json` it wrote under
   `<out>` (olmo_1124's writes `<out>/tmp/config.json`, then needs the full model in memory to finish).

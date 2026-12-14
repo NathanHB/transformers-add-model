@@ -3,9 +3,8 @@
   python3 mic/make_tasks.py [<env> ...]      (default: nanochat olmo_1124 hrm_text blt xlstm)
 
 Each variant is the built task with:
-  - tests/mic/: check.py, compare.py, common.py, mic_verify.sh and the fixtures fx/<kind>/{native, native-st,
+  - tests/mic/ (the grader itself comes from task-template/tests/mic): the fixtures fx/<kind>/{native, native-st,
     config.json, ref.pt} (.cache/mic-fx/<m>-native-<kind>; hrm_text: its Hub-format fixture, which is the vendor's)
-  - tests/verify.sh: the equivalence step runs tests/mic/mic_verify.sh instead of grade.py (same step name)
   - instruction.md: the shared template's API bullet and grading paragraph rewritten for MIC (the env paragraph is
     the minimal one already in tasks/<m>)
 The original tasks/ are not touched.
@@ -16,7 +15,7 @@ import re
 import shutil
 import sys
 
-R = "/Users/nathan_habib/repos/transformers-add-model"
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 OUT = os.environ.get("MIC_TASKS_OUT", os.path.join(R, ".cache", "mic-tasks"))
 FX = os.path.join(R, ".cache", "mic-fx")
 ENVS = sys.argv[1:] or ["nanochat", "olmo_1124", "hrm_text", "blt", "xlstm", "glm", "lfm2", "youtu", "ernie4_5_moe",
@@ -139,9 +138,7 @@ def make(m):
             f.write('git apply "$(dirname "$0")/mic_reference_fix.patch"\n')
     t = os.path.join(dst, "tests")
     mic = os.path.join(t, "mic")
-    os.makedirs(os.path.join(mic, "fx"))
-    for f in ("check.py", "compare.py", "common.py", "mic_verify.sh", "fidelity_mic.py"):
-        shutil.copy(os.path.join(R, "mic", f), mic)
+    os.makedirs(os.path.join(mic, "fx"), exist_ok=True)
     shutil.copytree(os.path.join(FX, f"{m}-release"), os.path.join(mic, "release"))  # mic/release.py
     fxs = fixture_dirs(m)
     assert fxs, f"{m}: no fixture"
@@ -151,17 +148,6 @@ def make(m):
         shutil.copytree(os.path.join(d, "native"), os.path.join(q, "native"))
         for f in ("config.json", "ref.pt"):
             shutil.copy(os.path.join(d, f), q)
-    # verify.sh: the equivalence step runs MIC (same step name, so the reward is computed as before)
-    v = open(os.path.join(t, "verify.sh")).read()
-    i = v.index("equivalence() {")
-    j = v.index("\n}\n", i) + 3
-    v = v[:i] + ('equivalence() {  # MIC-style: the vendor\'s checkpoint format, converted by the agent (tests/mic)\n'
-                 '  REPO="$REPO" LOGS="$LOGS" PY="$PY" budget "${EQ_CHECK_BUDGET:-1500}" bash "$HERE/mic/mic_verify.sh"\n'
-                 '}\n') + v[j:]
-    fid = 'run fidelity "$PY" "$HERE/fidelity_check.py" "$HERE"'
-    assert fid in v, m
-    v = v.replace(fid, 'run fidelity "$PY" "$HERE/mic/fidelity_mic.py" "$HERE"  # MIC: the release config, converted by the agent')
-    open(os.path.join(t, "verify.sh"), "w").write(v)
     # instruction.md (the env paragraph from models/<m>.json "mic_prompt" when there is one)
     s = open(os.path.join(dst, "instruction.md")).read()
     text = json.load(open(os.path.join(R, "models", f"{m}.json"))).get("mic_prompt")

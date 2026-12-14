@@ -226,7 +226,7 @@ def build_task(m):
     shutil.rmtree(os.path.join(dst, "environment"))
     shutil.copytree(env, os.path.join(dst, "environment"), ignore=shutil.ignore_patterns("README.md"))
     # the current in-task grader script (the published copies of the first envs predate its converter-error fix)
-    shutil.copy(os.path.join(ROOT, "mic", "mic_verify.sh"), os.path.join(dst, "tests", "mic", "mic_verify.sh"))
+    shutil.copy(os.path.join(ROOT, "task-template", "tests", "mic", "mic_verify.sh"), os.path.join(dst, "tests", "mic", "mic_verify.sh"))
     # Existing models' tests see the GPU: the image's torch is a CUDA build, and some tests' setup asks CUDA for the
     # device (testing_utils.get_device_properties -> torch.cuda.get_device_capability), which raises with the GPU hidden.
     # Everything else in grading stays on CPU (CUDA_VISIBLE_DEVICES="").

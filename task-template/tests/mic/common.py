@@ -9,7 +9,7 @@ import os
 import tempfile
 import sys
 
-R = "/Users/nathan_habib/repos/transformers-add-model"
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repo root (local runs)
 MIC = os.path.join(R, "mic")
 IN_TASK = os.environ.get("MIC_TESTS")
 TESTS = IN_TASK or os.path.join(R, "task-template", "tests")  # grade.py / equivalence.py: inputs, run(), lp_diff (read-only)

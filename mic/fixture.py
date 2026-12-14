@@ -26,7 +26,7 @@ import shutil
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "task-template", "tests", "mic"))  # the grader: common, check
 from common import R, manifest, tiny  # noqa: E402
 
 import torch  # noqa: E402

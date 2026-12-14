@@ -109,7 +109,7 @@ done <<< "$(spec repo_checks)"
 run auto_mappings "$PY" "$HERE/auto_mappings_check.py" "$REPO" "$BASE" "$HERE/env.json"
 # The real checkpoint's config.json, unchanged, through the top-level names, in a fresh process: the
 # model builds (meta device) with the checkpoint's parameter total.
-run fidelity "$PY" "$HERE/fidelity_check.py" "$HERE"
+run fidelity "$PY" "$HERE/mic/fidelity_mic.py" "$HERE"  # MIC: the release config, converted by the agent
 REGRESSION=$(spec regression)
 # Every other model the agent's patch changes (e.g. a parent class edited to allow inheritance, propagated by
 # check_copies) gets its tests run too. Models changed beyond what the merged PR changed are also listed (report-only).
@@ -134,18 +134,8 @@ fi
 # Logprob equivalence: the reference (merged code + fixes, in a worktree of the starting commit) gives a
 # shrunk config random weights and records outputs and a debugger trace; the agent's model, filled with
 # the same weights, must give the same log-probabilities and generations.
-equivalence() {
-  local ref; ref=$(mktemp -d)/ref
-  git worktree add -q -f --detach "$ref" "$BASE" && git -C "$ref" apply "$HERE/reference.patch" || return 1
-  [ ! -f "$HERE/reference_fix.patch" ] || git -C "$ref" apply "$HERE/reference_fix.patch" || return 1
-  local out="$LOGS/equivalence"; rm -rf "$out"
-  (cd "$ref" && PYTHONPATH="$ref/src" budget "${EQ_REF_BUDGET:-600}" "$PY" "$HERE/grade.py" ref \
-    "$HERE/tiny_config.json" "$out") || return 1
-  budget "${EQ_CHECK_BUDGET:-1500}" "$PY" "$HERE/grade.py" check "$HERE/tiny_config.json" "$out" "$LOGS/equivalence.json"
-  local rc=$?
-  [ $rc != 124 ] || echo "equivalence: check exceeded its ${EQ_CHECK_BUDGET:-1500}s budget (failed)"
-  rm -f "$out/ref.pt"; find "$out" -name "*.safetensors" -delete  # keep the traces' JSON only
-  return $rc
+equivalence() {  # MIC-style: the vendor's checkpoint format, converted by the agent (tests/mic)
+  REPO="$REPO" LOGS="$LOGS" PY="$PY" budget "${EQ_CHECK_BUDGET:-1500}" bash "$HERE/mic/mic_verify.sh"
 }
 run equivalence equivalence
 

@@ -25,7 +25,7 @@ import tempfile
 
 import torch
 
-R = "/Users/nathan_habib/repos/transformers-add-model"
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 sys.path.insert(0, os.path.join(R, "task-template", "tests"))
 import equivalence  # noqa: E402
 import grade  # noqa: E402
@@ -34,7 +34,7 @@ m, d = sys.argv[1], sys.argv[2]
 spec = json.load(open(os.path.join(R, "models", f"{m}.json")))
 o = spec["original"]
 odir = os.path.join(R, "tasks", m, "environment", "original", o["dir"])
-sys.path.insert(0, os.path.join(R, "mic"))
+sys.path.insert(0, os.path.join(R, "task-template", "tests", "mic"))  # common.py (the grader's)
 from common import tiny_path  # noqa: E402
 
 cfg_path = tiny_path(m)

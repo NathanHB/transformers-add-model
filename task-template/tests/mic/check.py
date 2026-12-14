@@ -1,11 +1,11 @@
 """Load a MIC fixture through the tree's own from_pretrained (conversion mapping included) and record the graded outputs.
 
-  PYTHONPATH=<tree>/src <ref venv python> mic/check.py <fixture_dir> <out.pt> [--stress <variant>]
+  PYTHONPATH=<tree>/src <ref venv python> tests/mic/check.py <fixture_dir> <out.pt> [--stress <variant>]
 
 The model is AutoModelForCausalLM.from_pretrained(fixture, float32, eager), with output_loading_info: any missing,
 unexpected or mismatched key, or a load error, is recorded (the comparison fails on it). Then the same outputs as
 grade.py's run(): logits on the full batch, on the left-padded batch, greedy generation with and without the cache, on
-grade.py's inputs. Run once with the reference tree, once with the agent's tree; mic/compare.py compares the two files.
+grade.py's inputs. Run once with the reference tree, once with the agent's tree; tests/mic/compare.py compares the two files.
 
 --save-sd: also store the loaded state dict (reference runs: the diagnostic below needs it).
 --diagnose <ref.pt>: when loading reported a problem or the outputs differ from the reference's, ALSO run today's
