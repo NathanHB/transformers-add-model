@@ -14,6 +14,7 @@ task-template/        what every task is made of
 build.py              models/<m>.json -> tasks/<m>/ (a Harbor task); also `new`, `validate` and `revise`
 mic/                  v1 grading, MIC-style: the vendor's release format + from_pretrained (mic/REPORT.md);
                       make_tasks.py builds the v1 tasks (tasks_mic_v1) from tasks/
+transformer_models_fixes/  fixes to the merged PRs where they don't reproduce the original (transformer_models_fixes/README.md)
 launch.sh             run an agent on the v1 tasks on HF Jobs (Harbor, hf-sandbox), and job status: one script
 pi_self_review/       the pi-sr agent: Harbor's pi plus the self-review tools as a pi extension (TOOLING.md)
 reviewer-agent/       offline review-quality judge (used by build.py revise)

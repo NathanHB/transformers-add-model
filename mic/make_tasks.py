@@ -130,9 +130,9 @@ def make(m):
     dst = os.path.join(OUT, m)
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(os.path.join(R, "tasks", m), dst, ignore=shutil.ignore_patterns("__pycache__"))
-    # solution/: the oracle is the merged PR; mic/reference_fixes/<m>.patch, when there is one, fixes where the PR
+    # solution/: the oracle is the merged PR; transformer_models_fixes/<m>.patch, when there is one, fixes where the PR
     # disagrees with the original (applied after it, as build.py does for models/<m>.json reference_fix)
-    fix = os.path.join(R, "mic", "reference_fixes", f"{m}.patch")
+    fix = os.path.join(R, "transformer_models_fixes", f"{m}.patch")
     if os.path.isfile(fix):
         shutil.copy(fix, os.path.join(dst, "solution", "mic_reference_fix.patch"))
         with open(os.path.join(dst, "solution", "solve.sh"), "a") as f:

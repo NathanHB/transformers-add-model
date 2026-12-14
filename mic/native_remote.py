@@ -71,7 +71,7 @@ elif m in ("kimi_linear", "bailing_hybrid", "minimax"):  # the refchecks' CPU st
 
 def post_build(mod):
     # hunyuan_v1_moe: no patch. The MIC reference keeps the released gate's expert capacity
-    # (mic/reference_fixes/hunyuan_v1_moe.patch), so the remote model runs as released.
+    # (transformer_models_fixes/hunyuan_v1_moe.patch), so the remote model runs as released.
     if m == "mimo_v2_flash":  # build-time only: its eager attention passes position_ids its own function doesn't take
         sys.path.insert(0, os.path.join(EXTRA, "cpu_support"))
         import run_original as mimo_ro
