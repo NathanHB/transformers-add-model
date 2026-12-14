@@ -1,7 +1,7 @@
 """Record a released checkpoint's layout (tensor name patterns, dtype, rank, file layout) from the Hub's safetensors
 headers (range requests only, no weights downloaded). The fixture builder checks its output against this.
 
-  <python with huggingface_hub> mic/release_manifest.py <env> <repo> [<revision>]
+  <python with huggingface_hub> fixture-builder/release_manifest.py <env> <repo> [<revision>]
 """
 import json, os, re, sys
 from huggingface_hub import HfApi, get_safetensors_metadata

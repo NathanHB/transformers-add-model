@@ -1,17 +1,17 @@
 """Full-size release configs, no weights: .cache/mic-fx/<m>-release/ (shipped as tests/mic/release/).
 
-  python3 mic/release.py <env>...     (olmo_1124 / blt run their part in the env's original venv)
+  python3 fixture-builder/release.py <env>...     (olmo_1124 / blt run their part in the env's original venv)
 
 The checkpoint folder as the vendor released it, minus the weights: what the fidelity check (task-template/tests/mic/fidelity_mic.py) gives
 the agent's converter, which must then write its own config (the parameter count of the model it builds is graded).
-Same formats as the fixtures' native/ (mic/fixture.py, mic/native.py, mic/native_remote.py), real sizes:
+Same formats as the fixtures' native/ (fixture-builder/fixture.py, fixture-builder/native.py, fixture-builder/native_remote.py), real sizes:
   Hub remote-code releases   config.json of the released repo (tasks/<m>/environment/original/<dir>/)
   xlstm                      NX-AI/xLSTM-7b config.json at 8c5476860b (2025-02-13, the last commit before the PR merged)
   hrm_text                   config.json as the vendor's Hub release has it (the same keys as the env's config)
   cwm                        facebook/cwm config.json at 35e58094e5 (Llama format, model_type llama; pre 2025-10-08)
   nanochat                   meta_000001.json (checkpoint_manager's meta) + model_000001.pt with meta tensors
                              (keys, shapes, bf16, no data: the PR's converter reads the weights)
-  olmo_1124                  config.yaml (OLMo's TrainConfig, peteish7 with the env config's sizes; mic/native.py) +
+  olmo_1124                  config.yaml (OLMo's TrainConfig, peteish7 with the env config's sizes; fixture-builder/native.py) +
                              model.pt with meta tensors (the PR's converter reads it)
   blt                        config.json {"args"} + train_args.json + entropy_model/params.json (bytelatent/hf.py)
 """
@@ -43,7 +43,7 @@ def write(m, out):
         open(os.path.join(out, "config.json"), "wb").write(urllib.request.urlopen(url, timeout=30).read())
     elif m == "hrm_text":
         json.dump(real(m), open(os.path.join(out, "config.json"), "w"), indent=2)
-    elif m == "cwm":  # facebook/cwm as released (Llama format, model_type llama): mic/fixture.py CWM_RELEASE
+    elif m == "cwm":  # facebook/cwm as released (Llama format, model_type llama): fixture-builder/fixture.py CWM_RELEASE
         sys.path.insert(0, os.path.join(R, "task-template", "tests", "mic"))
         from huggingface_hub import hf_hub_download
         from common import CWM_RELEASE
@@ -123,7 +123,7 @@ STUBS = {"nanochat": nanochat_stub, "olmo_1124": olmo_stub}
 
 
 def inner(m, out):
-    """olmo_1124 / blt: the vendor's own config classes write the file (as in mic/native.py)."""
+    """olmo_1124 / blt: the vendor's own config classes write the file (as in fixture-builder/native.py)."""
     import tempfile
 
     sys.path.insert(0, os.path.join(R, "models", m))

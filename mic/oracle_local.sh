@@ -25,7 +25,7 @@ git -C "$TREE" add -A && git -C "$TREE" -c user.name=oracle -c user.email=oracle
 [ -f "$T/solution/mic_reference_fix.patch" ] && [ -z "${NO_MIC_FIX:-}" ] && git -C "$TREE" apply "$T/solution/mic_reference_fix.patch" && echo "applied mic_reference_fix.patch"
 for p in "$@"; do p=$(cd "$(dirname "$p")" && pwd)/$(basename "$p"); git -C "$TREE" apply "$p" && echo "applied $p"; done
 PY=$R/.cache/venvs/$m-ref/bin/python
-source mic/env.sh  # offline, single-threaded, no CUDA (as verify.sh)
+source fixture-builder/env.sh  # offline, single-threaded, no CUDA (as verify.sh)
 rm -rf "$LOGS"; mkdir -p "$LOGS"
 echo "== equivalence"
 REPO="$TREE" LOGS="$LOGS" PY="$PY" CUDA_VISIBLE_DEVICES= bash "$T/tests/mic/mic_verify.sh" 2>&1 | tail -8 || true

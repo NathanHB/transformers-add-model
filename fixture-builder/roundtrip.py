@@ -1,5 +1,5 @@
 """Exporter round trip: the reference loading the fixture holds exactly grade.py's randomized weights (in the release
-dtype). Catches a wrong fuse order or name in the fixture builder.  PYTHONPATH=<merge>/src python mic/roundtrip.py <env> <fixture>"""
+dtype). Catches a wrong fuse order or name in the fixture builder.  PYTHONPATH=<merge>/src python fixture-builder/roundtrip.py <env> <fixture>"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "task-template", "tests", "mic"))  # the grader: common, check
 from common import R

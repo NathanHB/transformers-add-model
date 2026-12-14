@@ -392,10 +392,10 @@ being rebuilt at grading time.
 ## Reproduce
 
 ```
-source mic/env.sh
+source fixture-builder/env.sh
 for m in hrm_text olmo_1124 cwm nanochat; do for k in random overfit; do
   o=""; [ $k = overfit ] && o="--overfit 200"
-  (cd /tmp && PYTHONPATH=$R/.cache/work/$m-merge/src $R/.cache/venvs/$m-ref/bin/python $R/mic/fixture.py $m $R/.cache/mic-fx/$m-$k $o)
+  (cd /tmp && PYTHONPATH=$R/.cache/work/$m-merge/src $R/.cache/venvs/$m-ref/bin/python $R/fixture-builder/fixture.py $m $R/.cache/mic-fx/$m-$k $o)
   (cd /tmp && PYTHONPATH=$R/.cache/work/$m-merge/src $R/.cache/venvs/$m-ref/bin/python $R/task-template/tests/mic/check.py $R/.cache/mic-fx/$m-$k $R/.cache/mic-out/$m-$k-ref.pt --save-sd)
 done; done
 bash mic/run_submission.sh nanochat mic/submissions/nanochat-pi/agent.patch kimi-pi random overfit   # etc.

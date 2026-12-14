@@ -1,8 +1,8 @@
 """Step 2 for Hub remote-code originals: the vendor's checkpoint = the remote code's own state dict as safetensors.
 
-  <env's original venv python> mic/native_remote.py <env> <dir>
+  <env's original venv python> fixture-builder/native_remote.py <env> <dir>
 
-<dir>/ref.pt comes from `mic/fixture.py <env> <dir> --native` (reference venv): the graded weights (rounded to the
+<dir>/ref.pt comes from `fixture-builder/fixture.py <env> <dir> --native` (reference venv): the graded weights (rounded to the
 checkpoint's dtype) and the reference's outputs on them. Here, in the original's venv:
   1. build the remote-code model from the shrunk config exactly as the current grader's refcheck does
      (grade.build(..., "remote:<original dir>")) and fill it from the graded weights with the current matcher

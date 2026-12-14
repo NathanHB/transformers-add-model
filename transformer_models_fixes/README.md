@@ -46,7 +46,7 @@ HF format instead): glm, youtu, minimax, longcat_flash, blt, cwm (facebook/cwm's
 Meta changed it to Cwm on the Hub the day before the merge, agents pass with their own converter).
 
 Grader-side changes made alongside (not reference fixes):
-- `mic/release.py`: nanochat's and olmo_1124's `release/` hold the weights as meta-tensor stubs (vendor names, shapes,
+- `fixture-builder/release.py`: nanochat's and olmo_1124's `release/` hold the weights as meta-tensor stubs (vendor names, shapes,
   dtype, no data), checked against the checkpoint's parameter total: their PR converters read the weights.
 - `task-template/tests/mic/fidelity_mic.py` (2026-12-09): where `release/` has stub weights, each converter is also run on the release
   without them, as before the stubs (an agent converter that loads the weights before writing its config stopped on

@@ -1,7 +1,7 @@
 """Fixture step 2 for originals with no transformers remote code whose release the MERGED PR itself loads (DeepSeek's
 inference-code releases: deepseek_v32, deepseek_v4): the reference writes its weights back in the release's names.
 
-  PYTHONPATH=<merge tree>/src <ref venv python> mic/native_ref.py <env> <dir>      (<dir>/ref.pt from fixture.py --native)
+  PYTHONPATH=<merge tree>/src <ref venv python> fixture-builder/native_ref.py <env> <dir>      (<dir>/ref.pt from fixture.py --native)
 
   1. the reference model (tiny config) holds ref.pt's weights; `revert_weight_conversion` (what save_pretrained's
      save_original_format does) gives them the release's names and layout;

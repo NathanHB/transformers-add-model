@@ -1,7 +1,7 @@
-"""Write a fixture in the ORIGINAL code's own checkpoint format (step 2; step 1 is `mic/fixture.py <env> <dir> --native`
+"""Write a fixture in the ORIGINAL code's own checkpoint format (step 2; step 1 is `fixture-builder/fixture.py <env> <dir> --native`
 in the reference venv, which writes <dir>/ref.pt: the graded weights and the reference's outputs on them).
 
-  <env's original venv python> mic/native.py <env> <dir>
+  <env's original venv python> fixture-builder/native.py <env> <dir>
 
 Builds the original model (the env's run_original.py, CPU), loads the graded weights mapped to the original's names by
 the env's validated refcheck mapping (models/<env>/refcheck.py), saves them the way the original code saves a

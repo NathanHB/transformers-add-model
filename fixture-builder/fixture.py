@@ -1,7 +1,7 @@
 """Build an env's MIC fixture: the tiny config with seeded random (optionally overfit) weights, saved in the RELEASED
 checkpoint's format (tensor names, fusions, dtype, sharding, as on the Hub), checked against models/<m>/release_manifest.json.
 
-  PYTHONPATH=<merge tree>/src <ref venv python> mic/fixture.py <env> <out_dir> [--overfit STEPS]
+  PYTHONPATH=<merge tree>/src <ref venv python> fixture-builder/fixture.py <env> <out_dir> [--overfit STEPS]
 
 Weights: grade.py's own randomization (equivalence.randomize, seed 0) of the reference model, so a random fixture holds
 the same values the current grader uses (rounded to the release dtype). --overfit then trains the reference for STEPS
@@ -142,7 +142,7 @@ def native_rounding(m, sd):
     if m in REMOTE and man:
         dts = {p["dtype"] for p in man["patterns"].values()}
         low = dts - {"F32"}  # a few F32 tensors (biases, A_log...) next to BF16 ones: BF16-exact values are exact in F32 too
-        if m in ("deepseek_v32", "deepseek_v4"):  # DeepSeek inference-code releases (mic/native_ref.py): FP4 (v4's
+        if m in ("deepseek_v32", "deepseek_v4"):  # DeepSeek inference-code releases (fixture-builder/native_ref.py): FP4 (v4's
             # experts) and FP8, one constant scale 2^-5: matrices on the FP4 grid x 2^-5 (FP8- and BF16-exact too)
             grid = torch.tensor([0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0])
 
@@ -152,7 +152,7 @@ def native_rounding(m, sd):
 
             sd = {k: (fp4(v.float()) if v.is_floating_point() and v.dim() >= 2
                       else v.to(torch.bfloat16).float() if v.is_floating_point() else v) for k, v in sd.items()}
-        elif "F8_E4M3" in low:  # FP8 release (block scales): matrices on the FP8 grid x 2^-6 (mic/native_remote.py
+        elif "F8_E4M3" in low:  # FP8 release (block scales): matrices on the FP8 grid x 2^-6 (fixture-builder/native_remote.py
             # stores them exactly with a constant block scale; those values are BF16-exact too), the rest BF16
             s8 = 2.0 ** -6
             sd = {k: (((v / s8).clamp(-448, 448).to(torch.float8_e4m3fn).float() * s8) if v.is_floating_point() and v.dim() >= 2
@@ -165,7 +165,7 @@ def native_rounding(m, sd):
 
 REMOTE = ("glm", "lfm2", "youtu", "ernie4_5_moe", "deepseek_v2", "axk1", "hyperclovax", "lfm3", "hunyuan_v1_moe", "nemotron_h",
           "longcat_flash", "sarvam_mla", "solar_open", "kimi_linear", "bailing_hybrid", "minimax", "deepseek_v3",
-          "minimax_m2", "mimo_v2_flash", "minicpm3", "deepseek_v32", "deepseek_v4", "phimoe")  # Hub remote-code originals: mic/native_remote.py
+          "minimax_m2", "mimo_v2_flash", "minicpm3", "deepseek_v32", "deepseek_v4", "phimoe")  # Hub remote-code originals: fixture-builder/native_remote.py
 
 
 def build_xlstm_native(sd, out_dir):
@@ -190,7 +190,7 @@ def build_xlstm_native(sd, out_dir):
 
 def xlstm_release_config(path):
     """native/config.json in NX-AI's release format (the keys of NX-AI/xLSTM-7b's config.json at 8c5476860b, the last
-    commit before the PR merged; mic/release.py fetches it), with the tiny config's sizes where the keys are shared.
+    commit before the PR merged; fixture-builder/release.py fetches it), with the tiny config's sizes where the keys are shared.
     The env config's own additions (hidden_size, num_hidden_layers) aren't in the release."""
     t = tiny("xlstm")
     rel = json.load(open(os.path.join(R, ".cache", "mic-fx", "xlstm-release", "config.json")))
@@ -278,10 +278,10 @@ def main():
     ap.add_argument("out_dir")
     ap.add_argument("--overfit", type=int, default=0)
     ap.add_argument("--weights", help="--native: the graded weights (reference names) to use instead of randomizing "
-                    "(blt: made on the original's side by mic/native.py, <dir>/ref_weights.pt)")
+                    "(blt: made on the original's side by fixture-builder/native.py, <dir>/ref_weights.pt)")
     ap.add_argument("--native", action="store_true", help="the original code's own checkpoint format (no PR artifact):"
                     " writes <out>/ref.pt (graded weights + reference outputs); nanochat's files too; the other envs'"
-                    " native files come from mic/native.py in the original's venv")
+                    " native files come from fixture-builder/native.py in the original's venv")
     a = ap.parse_args()
     m = a.env
     from common import tiny_path
@@ -299,7 +299,7 @@ def main():
     if a.overfit:
         sd = overfit(model, x, a.overfit)
     persistent = set(sd)
-    if not a.weights:  # --weights: the dir already holds native/ from mic/native.py
+    if not a.weights:  # --weights: the dir already holds native/ from fixture-builder/native.py
         shutil.rmtree(a.out_dir, ignore_errors=True)
     os.makedirs(a.out_dir, exist_ok=True)
     L = raw.get("num_hidden_layers")
@@ -314,7 +314,7 @@ def main():
         if m == "nanochat":
             build_nanochat_native(sd, L, a.out_dir)
         elif m == "blt":
-            pass  # native/ and native-st/ come from mic/native.py
+            pass  # native/ and native-st/ come from fixture-builder/native.py
         elif m == "xlstm":
             build_xlstm_native(sd, a.out_dir)
         elif m == "cwm":

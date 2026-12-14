@@ -139,7 +139,7 @@ def make(m):
     t = os.path.join(dst, "tests")
     mic = os.path.join(t, "mic")
     os.makedirs(os.path.join(mic, "fx"), exist_ok=True)
-    shutil.copytree(os.path.join(FX, f"{m}-release"), os.path.join(mic, "release"))  # mic/release.py
+    shutil.copytree(os.path.join(FX, f"{m}-release"), os.path.join(mic, "release"))  # fixture-builder/release.py
     fxs = fixture_dirs(m)
     assert fxs, f"{m}: no fixture"
     for k, d in fxs.items():

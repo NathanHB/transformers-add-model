@@ -48,5 +48,5 @@ def manifest(m):
     return json.load(open(p)) if os.path.isfile(p) else None
 
 
-# CWM's release as Meta published it on the Hub before the transformers PR (mic/fixture.py, mic/release.py)
+# CWM's release as Meta published it on the Hub before the transformers PR (fixture-builder/fixture.py, fixture-builder/release.py)
 CWM_RELEASE = ("facebook/cwm", "35e58094e55ce5e200f8e858bc9209f7ad32bd8a")
