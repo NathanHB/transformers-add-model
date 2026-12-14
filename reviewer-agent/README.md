@@ -1,33 +1,31 @@
-# reviewer-agent/ — a measured reviewer for model-addition patches
+# reviewer-agent
 
-## Review an agent run
+Reviews an agent's model addition the way a transformers maintainer would, so that runs can be compared on review
+load (blocking 4, major 2, nit 0.5) as well as on the grader's pass/fail.
 
-    hf buckets sync hf://buckets/SaylorTwift/transformers-add-model-legacy/judge/data reviewer-agent/data   # once
-    JUDGE_SET=mic python3 reviewer-agent/mic_agents.py run sonnet_pr <variant> --prefix <job name> --tasks <m ...>
-    JUDGE_SET=mic python3 reviewer-agent/mic_agents.py report sonnet_pr <variant> [<variant> ...]
+```
+python3 reviewer-agent/review.py <trial dir> [...] [--jobs N]     # -> <trial dir>/review.json
+```
 
-The trials are read from `.cache/mic-data/<job name>*/` (`hf buckets sync` them from the jobs bucket). `sonnet_pr`
-reviews the whole PR the way a maintainer sees it (generated files and conversion scripts included), with the
-maintainers' rulebook (`rulebook/`) and the canonical atlas, and is told the repo checks already passed. Each review
-costs about $2 (Claude Sonnet through `claude -p`, read-only tools). `open_agent_prs.py` and `post_review.py` put
-agent ports and their reviews on GitHub PRs of a fork. `review_judge.py` / `kimi_judge.py` / `calibrate_review.py`
-are the first, single-call judge (used by `build.py revise` and as `run_judge.py`'s Kimi runner).
+A trial dir is a Harbor trial of a v1 task (`<model>__<id>/` with `verifier/agent.patch`; `hf buckets sync` it from the
+jobs bucket). The reviewer is Claude Sonnet through `claude -p` with read-only tools, on a snapshot of transformers at
+the task's starting commit with the patch applied (build.py's `.cache/transformers` history). It reviews the whole PR,
+generated files and conversion scripts included, in four passes and a merge (`max_judge.py`):
 
-## How the judges were built and calibrated
+| pass | looks at | with |
+|---|---|---|
+| reuse | classes re-implemented instead of inherited, attention, outputs, init | `atlas.json` (the canonical atlas: existing block classes and their bases), `atlas_catalog.py` |
+| config | the config class, branches no released checkpoint takes, weight loading | `config_catalog.py` (every config class of the tree) |
+| rest | tests, docs, public API, scope, naming, style | |
+| conventions | the maintainers' rulebook, rule by rule | `rulebook/` (mined from maintainer review comments) |
 
-Step 1 (benchmark from real maintainer reviews). Run from `reviewer-agent/bench/`:
+Prompts: `prompts/max.md` (shared), `prompts/max_passes.json` (per pass), `prompts/checklist_v2.json` (the asks);
+answer schema: `rubric.json`. It is told the repo checks already passed, so it doesn't flag registration the checks
+cover. About $2 and a few minutes per trial.
 
-    python3 fetch.py pool                 # census -> data/pool.json (185 PRs: merged >= 2023-06, >= 40 review comments)
-    python3 select_prs.py candidates      # 52 candidates, stratified by era x remote-code x size
-    python3 fetch.py gh <prs...>          # gh api (read-only) -> .cache/judge-gh/<pr>/
-    python3 select_prs.py final           # data/prs.json: 32 PRs (>= 15 maintainer root comments), 20 dev / 12 test
-    python3 rounds.py <prs...>            # data/prs/<pr>/{meta,comments}.json, merged.patch, rounds/<k>_<sha>/patch.diff
-    python3 label.py                      # claude -p (sonnet, no tools) -> data/prs/<pr>/labels.json
-    python3 stats.py                      # data/stats.json, data/units.json (flat, with `target` flag)
+To show a review on GitHub: `open_agent_prs.py <owner/repo> <trial dir>...` opens one PR per trial on a fork (base =
+the starting commit, head = the agent's patch), and `post_review.py <trial dir>/review.json <trial
+dir>/verifier/agent.patch <owner/repo> <pr> [--replace]` posts the issues as inline comments.
 
-Git objects are fetched into `.cache/transformers` (a `--shared` clone of `.cache/transformers`), never into
-the shared clone. `data/` is local only (not published).
-
-Benchmark item ("target"): a maintainer unit labeled `defect`, severity major/blocking, `code_visible`, not
-written by a co-author of the PR (a maintainer with >= 30% of its commits). Test split = `split == "test"` in
-data/prs.json; never tune on it.
+Calibration (how the judge was chosen: it raises about 60% of real maintainer comments exactly, 90% loosely, on the
+27 v1 PRs) and the earlier judges are in hf://buckets/SaylorTwift/transformers-add-model-legacy/judge.

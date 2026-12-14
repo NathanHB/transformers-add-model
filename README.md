@@ -18,11 +18,8 @@ mic/                  the MIC design report (REPORT.md), and gpu_smoke.py: check
 transformer_models_fixes/  fixes to the merged PRs where they don't reproduce the original (transformer_models_fixes/README.md)
 launch.sh             run an agent on the v1 tasks on HF Jobs (Harbor, hf-sandbox), and job status: one script
 pi_self_review/       the pi-sr agent: Harbor's pi plus the self-review tools as a pi extension (TOOLING.md)
-reviewer-agent/       the review judge: Claude Sonnet reviews a model addition like a transformers maintainer
-                      (sonnet_pr: the whole PR, the maintainers' rulebook, the canonical atlas), calibrated on the real
-                      PRs' review comments; mic_agents.py reviews agent runs, open_agent_prs.py / post_review.py put them on
-                      GitHub PRs (reviewer-agent/README.md). Its data (PR snapshots, past reviews) is not in git:
-                      hf buckets sync hf://buckets/SaylorTwift/transformers-add-model-legacy/judge/data reviewer-agent/data
+reviewer-agent/       python3 reviewer-agent/review.py <trial dir>: Claude Sonnet reviews an agent's port like a
+                      transformers maintainer (review load next to pass/fail); also opens fork PRs and posts reviews
 (legacy)              everything not needed to build and run v1 (v1/v2 docs and scripts, the review judge, the
                       lean-port skill and review gate, result pages and explorers, research, non-v1 models, local data)
                       is in the private bucket hf://buckets/SaylorTwift/transformers-add-model-legacy

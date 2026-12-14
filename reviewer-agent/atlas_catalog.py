@@ -18,7 +18,7 @@ import re
 import subprocess
 import sys
 
-ATLAS = os.environ.get("ATLAS_JSON", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "atlas.json"))
+ATLAS = os.environ.get("ATLAS_JSON", os.path.join(os.path.dirname(os.path.abspath(__file__)), "atlas.json"))
 CLASS_RE = re.compile(r"^class (\w+)\(", re.M)
 
 

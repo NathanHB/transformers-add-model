@@ -1,20 +1,18 @@
-"""sonnet_max: an agentic, multi-pass review judge (Claude Sonnet via `claude -p`, read-only tools).
+"""The reviewer behind review.py: Claude Sonnet (`claude -p`, read-only tools) reviews a model-addition PR in focused
+passes, then a merge call dedups their issues.
 
-Used by run_judge.py (benchmark / MIC versions) and mic_agents.py (agent patches) for JUDGES["sonnet_max"].
-
-What differs from sonnet_v2 / sonnet_atlas:
-- The diff is NOT inlined: it is written to PATCH.diff (+ PATCH_INDEX.md with each file's line range) at the
-  snapshot root, so the judge has to read files; CANONICAL_ATLAS.md (reviewer-agent/atlas_catalog.py) and CONFIG_CATALOG.md
-  (reviewer-agent/config_catalog.py) sit next to it. Both catalogs list only classes of the snapshot, without the model under
-  review.
-- Three focused passes run in parallel (prompts/max.md + prompts/max_passes.json): reuse/modular (with the canonical
-  bases inline), config + released paths + weights loading, and the rest (tests, docs, API, scope, ...).
-- Each pass runs with `--output-format stream-json`: tool calls are counted; a pass that made no tool call or never
-  read PATCH.diff is retried once with a stricter preamble. Counts, turns and cost per pass go into `_passes`.
+- The diff is not inlined: it is written to PATCH.diff (+ PATCH_INDEX.md with each file's line range) at the snapshot
+  root, so the reviewer has to read files; CANONICAL_ATLAS.md (atlas_catalog.py) and CONFIG_CATALOG.md
+  (config_catalog.py) sit next to it, listing only classes of the snapshot, without the model under review.
+- Passes run in parallel (prompts/max.md + prompts/max_passes.json): reuse (with the canonical bases inline), config +
+  released paths + weight loading, the rest (tests, docs, API, scope, ...), and with `rulebook` the maintainers'
+  rulebook rule by rule (rulebook/, copied into the snapshot as REVIEW_RULEBOOK/).
+- With `full_pr` the reviewer sees the whole PR (generated files and conversion scripts included) and is told the repo
+  checks already passed.
+- Each pass runs with `--output-format stream-json`: a pass that made no tool call, never read PATCH.diff or (with the
+  rulebook) never opened it is retried once with a stricter preamble.
 - Every issue carries `evidence` (repository path:line it opened); a claim without evidence is capped at `nit`.
-- A merge call (no tools) dedups the union: one issue per distinct ask and place.
-The answer keeps the v2 schema (issues: item, severity, where, what, instead [+ evidence, pass]), so match.py and
-eval.py work unchanged.
+Answer: {"issues": [{item, severity, where, what, instead, evidence, pass}], "rounds_estimate", ...} (rubric.json).
 """
 
 import json
@@ -135,54 +133,8 @@ def parse_json(text):
     return json.loads(text[text.find("{"):text.rfind("}") + 1])
 
 
-def run_pi(prompt, cwd, model):
-    """One pass on an open model (e.g. Kimi) through review/kimi_judge.py: pi with read-only tools (read, grep, find,
-    ls) on HF Inference Providers; the token stays inside kimi_judge.py. Tool calls and usage come from pi's session."""
-    import glob
-    import shutil
-    import tempfile
-    work = tempfile.mkdtemp(prefix="pi_judge_")
-    try:
-        open(f"{work}/prompt.md", "w").write(prompt)
-        r = subprocess.run([sys.executable, os.path.join(HERE, "kimi_judge.py"), f"{work}/prompt.md",
-                            cwd, f"{work}/answer.json", "--model", model, "--sessions", f"{work}/sessions",
-                            "--attempts", "2"], capture_output=True, text=True, timeout=TIMEOUT)
-        calls, reads, read_patch, usage, turns = {}, [], False, {"input": 0, "output": 0, "cacheRead": 0, "cost": 0}, 0
-        for s in glob.glob(f"{work}/sessions/**/*.jsonl", recursive=True):
-            for line in open(s):
-                try:
-                    ev = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                msg = ev.get("message") or {}
-                if msg.get("role") != "assistant":
-                    continue
-                turns += 1
-                u = msg.get("usage") or {}
-                for k in ("input", "output", "cacheRead"):
-                    usage[k] += u.get(k) or 0
-                usage["cost"] += (u.get("cost") or {}).get("total") or 0
-                for c in msg.get("content") or []:
-                    if isinstance(c, dict) and c.get("type") == "toolCall":
-                        calls[c.get("name")] = calls.get(c.get("name"), 0) + 1
-                        args = json.dumps(c.get("arguments") or {})
-                        read_patch = read_patch or "PATCH" in args
-                        if c.get("name") == "read":
-                            reads.append(str((c.get("arguments") or {}).get("path", ""))[-120:])
-        stats = {"tool_calls": calls, "n_tool_calls": sum(calls.values()), "read_patch": read_patch,
-                 "rulebook_reads": [p.split("REVIEW_RULEBOOK/")[1] for p in reads if "REVIEW_RULEBOOK/" in p],
-                 "num_turns": turns, "cost_usd": usage["cost"], "tokens": usage}
-        if not os.path.isfile(f"{work}/answer.json"):
-            return None, stats, (r.stdout + r.stderr)[-2000:]
-        return json.load(open(f"{work}/answer.json")), stats, ""
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
-
-
 def run_stream(prompt, cwd, model, tools=True):
     """One claude -p call with stream-json; returns (answer dict or None, stats, error text)."""
-    if model.startswith("huggingface/"):
-        return run_pi(prompt, cwd, model)
     cmd = BASE + ["--model", model, "--output-format", "stream-json", "--verbose"]
     cmd += ["--tools", TOOLS, "--allowedTools", TOOLS] if tools else ["--tools", ""]
     r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=cwd, timeout=TIMEOUT)
