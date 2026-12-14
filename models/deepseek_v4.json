@@ -173,5 +173,30 @@
    128,
    4
   ]
+ },
+ "gpu": {
+  "cuda": "cu128",
+  "kernels": [
+   "uv pip install -q -p /opt/original/venv/bin/python --no-deps tilelang==0.1.8 apache-tvm-ffi==0.1.8.post2 torch-c-dlpack-ext transformers==5.0.0 https://github.com/Dao-AILab/fast-hadamard-transform/releases/download/v1.1.0.post2/fast_hadamard_transform-1.1.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl && uv pip install -q -p /opt/original/venv/bin/python cloudpickle ml-dtypes 'numpy>=1.23.5' psutil 'tqdm>=4.62.3' 'typing-extensions>=4.10.0' 'z3-solver>=4.13.0,<4.15.5' filelock 'huggingface-hub>=1.3.0,<2.0' packaging pyyaml regex 'tokenizers>=0.22.0,<=0.23.0' typer-slim 'safetensors>=0.4.3' 'nvidia-cuda-nvcc>=13.0.48' 'nvidia-cuda-cccl>=13.0.50'",
+   "ls -d /usr/local/lib/python3.12/site-packages/nvidia/*/lib > /etc/ld.so.conf.d/nvidia-pip.conf && ldconfig"
+  ],
+  "original_torch": [
+   [
+    "torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu128",
+    "torch==2.10.0 torchvision --index-url https://download.pytorch.org/whl/cu128"
+   ],
+   [
+    "torchaudio==2.11.0",
+    "torchaudio==2.10.0"
+   ],
+   [
+    "RUN uv venv -q -p 3.12 /opt/original/venv \\\n && uv pip install -q -p /opt/original/venv/bin/python torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128 \\\n",
+    "RUN uv venv -q -p 3.12 --system-site-packages /opt/original/venv \\\n"
+   ]
+  ],
+  "drop_from_original": [
+   "cpu_support"
+  ],
+  "flavor": "rtx-pro-6000"
  }
 }

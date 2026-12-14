@@ -1,6 +1,8 @@
 """Build Harbor tasks "add <model> to transformers" from models/<model>.json.
 
   python build.py [model ...] [--image REGISTRY/NAME:{model}]   models/<m>.json -> tasks/<m>/, the v1 task (all models by default)
+                  [--new-fixtures]                               fixtures: local, else the bucket's, else built now
+                                                                 (fixture-builder/, an HF job); --new-fixtures rebuilds them
   python build.py new <pr>                                       scaffold models/<m>.json from a merged transformers PR
   python build.py validate <model> --python <venv python>       local check: no-op scores 0, oracle scores 1
   python build.py revise <model> --start <agent.patch> --review <judge answer> [--name N]   tasks/<model>_revise: continue an
@@ -27,6 +29,7 @@ import shutil
 import subprocess
 import sys
 import textwrap
+import time
 from string import Template
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -215,6 +218,7 @@ def kind_text(spec):
 # fixture-builder/) must load through the agent's conversion and match the reference (task-template/tests/mic).
 FX = os.path.join(CACHE, "mic-fx")
 BUCKET = os.environ.get("BUCKET", "SaylorTwift/transformers-model-envs-jobs")
+DATASET = os.environ.get("DATASET", "SaylorTwift/transformers-add-model")
 
 API_OLD = re.compile(r"- Minimal user API: `AutoConfig` / `AutoModelForCausalLM` / `from_pretrained` on the released\n"
                      r"  checkpoint must just work, with the checkpoint's own config.json and weight names \(use the\n"
@@ -301,33 +305,47 @@ def era(s, m):
     s = re.sub(r"(?<=\S)  +", " ", s)  # spaces left by a removed clause (not indentation)
     return re.sub(r" +,", ",", s)
 
-def fixture_dirs(m):
-    if m == "hrm_text":  # the vendor's format is the Hub safetensors (made by the repo's own conversion/convert_to_hf.py)
-        out = {}
-        for k in ("random", "overfit"):
-            d = os.path.join(FX, f"hrm_text-vendor-{k}")
+def fixtures(m, rebuild=False):
+    """.cache/mic-fx/<m>/{fx/<kind>/, release/}: the model's fixtures, laid out as the task's tests/mic/ holds them.
+    Local, else the published task's (the dataset's <m>/tests/mic: the official ones), else (or with rebuild) built now
+    by fixture-builder/build.sh (an HF job on the task's image, from this build of tasks/<m>) and waited for."""
+    d = os.path.join(FX, m)
+    have = lambda: os.path.isdir(os.path.join(d, "release")) and glob.glob(os.path.join(d, "fx", "*", "ref.pt"))
+    if not rebuild and not have():
+        tmp = os.path.join(CACHE, "dataset-fx")
+        subprocess.run(["hf", "download", DATASET, "--repo-type", "dataset", "--include", f"{m}/tests/mic/fx/*",
+                        "--include", f"{m}/tests/mic/release/*", "--local-dir", tmp], capture_output=True)
+        src = os.path.join(tmp, m, "tests", "mic")
+        if os.path.isdir(os.path.join(src, "release")):
             shutil.rmtree(d, ignore_errors=True)
-            for sub in ("native", "native-st"):
-                shutil.copytree(os.path.join(FX, f"hrm_text-{k}"), os.path.join(d, sub),
-                                ignore=shutil.ignore_patterns("fixture_info.json"))
-            shutil.copy(os.path.join(FX, f"hrm_text-{k}", "config.json"), os.path.join(d, "config.json"))
-            shutil.copy(os.path.join(CACHE, "mic-out", f"hrm_text-{k}-ref.pt"), os.path.join(d, "ref.pt"))
-            out[k] = d
-        return out
-    return {k: os.path.join(FX, f"{m}-native-{k}") for k in ("random", "overfit")
-            if os.path.isfile(os.path.join(FX, f"{m}-native-{k}", "ref.pt"))}
+            for sub in ("fx", "release"):
+                shutil.copytree(os.path.join(src, sub), os.path.join(d, sub))
+    if not rebuild and have():
+        return d
+    out = subprocess.run(["bash", os.path.join(ROOT, "fixture-builder", "build.sh"), m], capture_output=True, text=True,
+                         cwd=ROOT, check=True).stdout
+    job = re.search(r"id=([a-f0-9]+)", out).group(1)
+    print(f"{m}: building the fixtures (HF job {job}, a few minutes)", flush=True)
+    while True:
+        stage = re.search(r"'stage': '(\w+)'", subprocess.run(["hf", "jobs", "inspect", job], capture_output=True,
+                                                               text=True).stdout)
+        if stage and stage.group(1) in ("COMPLETED", "ERROR", "CANCELED", "DELETED"):
+            break
+        time.sleep(30)
+    if stage.group(1) != "COMPLETED":
+        raise SystemExit(f"{m}: fixture job {job} {stage.group(1)}: hf jobs logs {job}")
+    shutil.rmtree(d, ignore_errors=True)
+    subprocess.run(["hf", "buckets", "sync", f"hf://buckets/{BUCKET}/fixtures/{m}", d], capture_output=True, check=True)
+    assert have(), f"{m}: fixture job {job} wrote no fixtures"
+    return d
 
 
-def mic(m, dst):
+def mic(m, dst, new_fixtures=False):
     """Make tasks/<m> the v1 task, graded MIC-style on the vendor's checkpoint format (the grader is in
     task-template/tests/mic): the fixtures and the release folder in tests/mic/, the reference fix in solution/, and the
     instruction rewritten for it (the env paragraph from the spec's "mic_prompt", MIC's API and grading paragraphs,
     no private config, the starting commit's API names)."""
-    if not os.path.isdir(os.path.join(FX, f"{m}-release")):  # built by fixture-builder/build.sh into the jobs bucket
-        subprocess.run(["hf", "buckets", "sync", f"hf://buckets/{BUCKET}/fixtures/{m}", FX], capture_output=True)
-    if not os.path.isdir(os.path.join(FX, f"{m}-release")) or not fixture_dirs(m):
-        print(f"{m}: no fixtures yet: run ./fixture-builder/build.sh {m} (it uses this build), then build.py {m} again")
-        return
+    src = fixtures(m, rebuild=new_fixtures)
     # solution/: the oracle is the merged PR; transformer_models_fixes/<m>.patch, when there is one, fixes where the PR
     # disagrees with the original (applied after it, as build.py does for models/<m>.json reference_fix)
     fix = os.path.join(ROOT, "transformer_models_fixes", f"{m}.patch")
@@ -335,18 +353,11 @@ def mic(m, dst):
         shutil.copy(fix, os.path.join(dst, "solution", "mic_reference_fix.patch"))
         with open(os.path.join(dst, "solution", "solve.sh"), "a") as f:
             f.write('git apply "$(dirname "$0")/mic_reference_fix.patch"\n')
-    t = os.path.join(dst, "tests")
-    mic = os.path.join(t, "mic")
-    os.makedirs(os.path.join(mic, "fx"), exist_ok=True)
-    shutil.copytree(os.path.join(FX, f"{m}-release"), os.path.join(mic, "release"))  # fixture-builder/release.py
-    fxs = fixture_dirs(m)
-    assert fxs, f"{m}: no fixture"
-    for k, d in fxs.items():
-        q = os.path.join(mic, "fx", k)
-        os.makedirs(q)
-        shutil.copytree(os.path.join(d, "native"), os.path.join(q, "native"))
-        for f in ("config.json", "ref.pt"):
-            shutil.copy(os.path.join(d, f), q)
+    mic = os.path.join(dst, "tests", "mic")
+    for sub in ("fx", "release"):  # the fixtures and the full-size release folder (fixture-builder/)
+        shutil.rmtree(os.path.join(mic, sub), ignore_errors=True)
+        shutil.copytree(os.path.join(src, sub), os.path.join(mic, sub))
+    fxs = os.listdir(os.path.join(mic, "fx"))
     # instruction.md (the env paragraph from models/<m>.json "mic_prompt" when there is one)
     s = open(os.path.join(dst, "instruction.md")).read()
     text = json.load(open(os.path.join(ROOT, "models", f"{m}.json"))).get("mic_prompt")
@@ -375,7 +386,70 @@ def mic(m, dst):
     print(f"{m}: v1 grading (fixtures {sorted(fxs)}, tests/mic {size / 1e6:.1f} MB)")
 
 
-def build(m, image=None):
+
+# ------------------------------------------------------------------------------------------------ GPU tasks
+# A model whose original runs real GPU kernels (spec "gpu") gets a GPU sandbox: CUDA torch and the original's kernels
+# instead of CPU stand-ins. Grading still runs on CPU (verify.sh hides the GPU), except existing models' tests.
+GPU_LINE = "the sandbox has one NVIDIA GPU; grading runs on CPU"
+RUN_LINE = "Run the original with `/opt/original/venv/bin/python` (it has its dependencies, GPU kernels included)."
+
+
+def gpu_dockerfile(cpu, g, m):
+    """The GPU image: the task's Dockerfile with CUDA torch builds, the original's GPU kernels and torch overrides."""
+    n = cpu.count("download.pytorch.org/whl/cpu")
+    assert n >= 2, f"{m}: expected CPU torch installs to swap, found {n}"
+    d = cpu.replace("download.pytorch.org/whl/cpu", f"download.pytorch.org/whl/{g['cuda']}")
+    anchor = "# Tools: a standalone copy"
+    assert anchor in d, m
+    d = d.replace(anchor, "".join(f"RUN {c}\n" for c in g["kernels"]) + anchor, 1)
+    for a, b in g.get("original_torch", []):
+        assert a in d, (m, a)
+        d = d.replace(a, b)
+    # fails the build if the original venv can't import torch (CUDA availability is only checkable at run time)
+    d += '\nRUN /opt/original/venv/bin/python -c "import torch; print(torch.__version__, torch.__file__)"\n'
+    return d + 'CMD ["python", "-m", "http.server", "7860"]\n'
+
+
+def gpu_task(m, out, g):
+    env = os.path.join(out, "environment")
+    for h in g.get("drop_from_original", []):  # the CPU stand-ins and runners: the GPU image runs the real thing
+        q = os.path.join(env, "original", h)
+        shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
+    if g.get("hub_files"):  # the release's non-weight files, next to the original (e.g. cwm's Hub checkpoint config)
+        repo, rev, sub = g["hub_files"]
+        dest = os.path.join(env, "original", sub)
+        run("hf", "download", repo, "--revision", rev, "--local-dir", dest, "--exclude", "*.safetensors",
+            "--exclude", ".gitattributes")
+        shutil.rmtree(os.path.join(dest, ".cache"), ignore_errors=True)
+    p = os.path.join(env, "Dockerfile")
+    write(p, gpu_dockerfile(open(p).read(), g, m))
+    # v1's GPU tasks have no README.md under environment/ (the GPU build copied it without them), the originals' own
+    # included; kept that way so a build reproduces the published task exactly (the image has the original either way)
+    for p in glob.glob(os.path.join(env, "**", "README.md"), recursive=True):
+        os.remove(p)
+    # existing models' tests see the GPU: the image's torch is a CUDA build, and some tests' setup asks CUDA for the
+    # device, which raises with the GPU hidden; everything else in grading stays on CPU (CUDA_VISIBLE_DEVICES="")
+    v = os.path.join(out, "tests", "verify.sh")
+    vs = open(v).read()
+    reg = 'run regression budget "${REGRESSION_BUDGET:-1200}" "$PY" -m pytest $REGRESSION'
+    assert vs.count(reg) == 1, m
+    write(v, vs.replace(reg, 'run regression budget "${REGRESSION_BUDGET:-1200}" env -u CUDA_VISIBLE_DEVICES "$PY" -m pytest $REGRESSION'), 0o755)
+    p = os.path.join(out, "instruction.md")
+    s = open(p).read().replace("CPU-only torch, no GPU", GPU_LINE)
+    assert GPU_LINE in s, m
+    s = re.sub(r" Its GPU kernels have CPU stand-ins in `/app/original/cpu_support/` \(read `nemotron_h_cpu\.py`\);"
+               r" run the remote code with `/opt/original/venv/bin/python` \(`trust_remote_code=True`\)\.",
+               " Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`).", s)
+    s = re.sub(r" `/app/original/[\w/]*run_original\.py` runs the original on CPU with"
+               r" `/opt/original/venv/bin/python`\.", " " + RUN_LINE, s)
+    s = s.replace(" `/app/original/mask_conv_padding.py` patches the remote model that way for comparisons.", "")
+    for h in ["cpu_support", "stand-in", "run_original", "no_capacity_drop", "mask_conv_padding"]:
+        assert h not in s, (m, h)
+    write(p, s)
+    print(f"{m}: GPU sandbox ({g['cuda']}, flavor {g.get('flavor', 'rtx-pro-6000')})")
+
+
+def build(m, image=None, new_fixtures=False):
     """tasks/<m>/. The self-review tools aren't part of the task: the pi-sr agent adds them (pi_self_review/)."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
     tolerance(spec)  # refuse a bad one before anything is written
@@ -461,7 +535,9 @@ def build(m, image=None):
     write(f"{out}/solution/solve.sh", solve, 0o755)
     print(f"{m}: tasks/{m} (PR #{spec['pr']}, level {spec['level']}, {len(patch) // 1024} KB reference patch, "
           f"modular={modular}, own_utils={own_utils})")
-    mic(m, out)  # v1 grading: the vendor's checkpoint format
+    mic(m, out, new_fixtures)  # v1 grading: the vendor's checkpoint format
+    if spec.get("gpu"):
+        gpu_task(m, out, spec["gpu"])
 
 
 def new(pr):
@@ -596,9 +672,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("models", nargs="*")
     p.add_argument("--image", help="docker image per task, e.g. 'registry/name:{model}' (default: build from the Dockerfile)")
+    p.add_argument("--new-fixtures", action="store_true", help="rebuild the test fixtures (an HF job per model) even if "
+                   "they exist")
     a = p.parse_args()
     for m in a.models or sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "models")) if f.endswith(".json")):
-        build(m, a.image)
+        build(m, a.image, a.new_fixtures)
 
 
 if __name__ == "__main__":

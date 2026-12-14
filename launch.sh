@@ -6,7 +6,7 @@
 #
 # run, from your machine: uploads this script (and, for AGENT=pi-sr, pi_self_review/ + task-template/tools) to the jobs bucket,
 # then starts one HF job per sandbox flavor: CPU tasks on cpu-upgrade, GPU tasks on rtx-pro-6000 (or the GPU their
-# original needs, mic/gpu.py LAUNCH_FLAVOR), each job named <job-name>[-<flavor>]. Inside the job the same script runs
+# original needs, models/<m>.json "gpu.flavor"), each job named <job-name>[-<flavor>]. Inside the job the same script runs
 # with --in-job.
 #
 # Env (all optional):
@@ -22,10 +22,6 @@
 set -eu
 BUCKET=${BUCKET:-SaylorTwift/transformers-model-envs-jobs}
 REGISTRY=cr.hf.co/saylortwift/transformers-add-model-sandbox     # huggingface.co/containers/SaylorTwift/transformers-add-model-sandbox
-CPU_TASKS="axk1 deepseek_v2 ernie4_5_moe glm hyperclovax lfm3 youtu"   # images tagged <model>; the others <model>-gpu
-ALL_TASKS="axk1 bailing_hybrid blt cwm deepseek_v2 deepseek_v3 deepseek_v32 deepseek_v4 ernie4_5_moe glm hrm_text
-hunyuan_v1_moe hyperclovax kimi_linear lfm2 lfm3 longcat_flash mimo_v2_flash minicpm3 minimax nanochat nemotron_h olmo_1124
-phimoe solar_open xlstm youtu"
 AGENT=${AGENT:-pi}
 
 # ------------------------------------------------------------------ status
@@ -56,7 +52,10 @@ if [ "${1:-}" = run ]; then
   shift
   JOB=${1:?usage: ./launch.sh run <job-name> [model ...]}; shift
   cd "$(dirname "$0")"
-  TASKS_WANTED=${*:-$ALL_TASKS}
+  TASKS_WANTED=${*:-$(ls models | sed -n 's/\.json$//p')}
+  # per task, from its spec: the sandbox flavor (CPU tasks: cpu-upgrade; GPU tasks: "gpu.flavor", default rtx-pro-6000)
+  flavor() { python3 -c "import json,sys; g=json.load(open('models/'+sys.argv[1]+'.json')).get('gpu')
+print('cpu-upgrade' if g is None else g.get('flavor', 'rtx-pro-6000'))" "$1"; }
   hf buckets cp launch.sh "hf://buckets/$BUCKET/launch.sh" >/dev/null
   if [ "$AGENT" = pi-sr ]; then  # the pi-sr harness: agent class, pi extension, and the checker it uploads to each sandbox
     hf buckets sync pi_self_review "hf://buckets/$BUCKET/harness" --delete --exclude "__pycache__/*" >/dev/null
@@ -75,15 +74,15 @@ if [ "${1:-}" = run ]; then
   add() { local i; for i in "${!GROUPS_F[@]}"; do [ "${GROUPS_F[$i]}" = "$1" ] && { GROUPS_T[$i]+=" $2"; return; }; done
           GROUPS_F+=("$1"); GROUPS_T+=("$2"); }
   for m in $TASKS_WANTED; do
-    if [[ " $CPU_TASKS " == *" $m "* ]]; then add cpu-upgrade "$m"
-    else f=$(python3 mic/gpu.py flavor "$m" | awk '{print $2}'); add "$([ "$f" = default ] && echo rtx-pro-6000 || echo "$f")" "$m"; fi
+    add "$(flavor "$m")" "$m"
   done
   for i in "${!GROUPS_F[@]}"; do
     f=${GROUPS_F[$i]}; name=$JOB; [ ${#GROUPS_F[@]} -gt 1 ] && name="$JOB-$f"
     conc=${CONC:-$([ "$f" = cpu-upgrade ] && echo 7 || echo 15)}
     id=$(hf jobs run --flavor cpu-basic --secrets-file "$SF" --secrets HF_TOKEN --timeout 24h \
       --volume "hf://buckets/$BUCKET:/data" \
-      --env JOB="$name" --env ENVS="${GROUPS_T[$i]}" --env FLAVOR="$f" --env CONC="$conc" --env AGENT="$AGENT" \
+      --env JOB="$name" --env ENVS="${GROUPS_T[$i]}" --env FLAVOR="$f" \
+      --env IMAGE_GPU="$([ "$f" = cpu-upgrade ] && echo 0 || echo 1)" --env CONC="$conc" --env AGENT="$AGENT" \
       --env MODEL="${MODEL:-}" --env ATTEMPTS="${ATTEMPTS:-1}" --env DATASET="${DATASET-SaylorTwift/transformers-add-model}" \
       --env TASKS="${TASKS:-}" --env SKILLS="${SKILLS:-}" --env CTX="${CTX:-1048576}" --env MAX_OUT="${MAX_OUT:-128000}" \
       --env EFFORT="${EFFORT:-max}" --label project=transformers-add-model --label run="$name" \
@@ -127,9 +126,9 @@ PATCH
 if [ -n "${TASKS:-}" ]; then SRC="/data/$TASKS"
 else hf download "${DATASET:?}" --repo-type dataset --local-dir /work/ds > /dev/null; SRC=/work/ds; fi
 mkdir -p /work/tasks
-python3 - "${ENVS:?}" "$SRC" "$REGISTRY" "$CPU_TASKS" <<'EOF'
+python3 - "${ENVS:?}" "$SRC" "$REGISTRY" "${IMAGE_GPU:?}" <<'EOF'
 import os, re, shutil, sys
-want, src, registry, cpu = sys.argv[1].split(), sys.argv[2], sys.argv[3], sys.argv[4].split()
+want, src, registry, gpu = sys.argv[1].split(), sys.argv[2], sys.argv[3], sys.argv[4] == "1"  # one flavor per job
 for m in want:
     dst = f"/work/tasks/{m}"
     shutil.copytree(f"{src}/{m}", dst)
@@ -139,7 +138,7 @@ for m in want:
             shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
     p = f"{dst}/task.toml"
     t = open(p).read()
-    image = f'docker_image = "{registry}:{m.replace("_", "-")}{"" if m in cpu else "-gpu"}"'
+    image = f'docker_image = "{registry}:{m.replace("_", "-")}{"-gpu" if gpu else ""}"'
     t = re.sub(r'(?m)^docker_image = .*$', image, t) if "docker_image" in t else t.replace("[environment]\n", f"[environment]\n{image}\n")
     t = re.sub(r'(?m)^network_mode = "allowlist"\n', "", t)  # hf-sandbox has no egress control: verify.sh's leak check guards
     t = re.sub(r'(?ms)^allowed_hosts = \[.*?\]\n', "", t)

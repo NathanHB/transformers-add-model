@@ -1,8 +1,8 @@
 """Exporter round trip: the reference loading the fixture holds exactly grade.py's randomized weights (in the release
 dtype). Catches a wrong fuse order or name in the fixture builder.  PYTHONPATH=<merge>/src python fixture-builder/roundtrip.py <env> <fixture>"""
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "task-template", "tests", "mic"))  # the grader: common, check
-from common import R
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # fb_common (also puts the grader on the path)
+from fb_common import R
 import torch, grade, check
 from equivalence import SEED, randomize
 m, fx = sys.argv[1], sys.argv[2]

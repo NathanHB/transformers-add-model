@@ -152,5 +152,9 @@
   "use_cache": true,
   "v_head_dim": 32,
   "vocab_size": 512
+ },
+ "gpu": {
+  "cuda": "cu126",
+  "kernels": []
  }
 }

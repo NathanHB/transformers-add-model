@@ -116,5 +116,21 @@
  ],
  "debugger_builtin": false,
  "reference_fix": "phimoe/reference_fix.patch",
- "mic_prompt": "The original implementation, in `/app/original/Phi-3.5-MoE-instruct/`: the released Hub repo without its weights (config, tokenizer, remote code `modeling_phimoe.py`). Your model must load this repo's released checkpoint (its safetensors), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`)."
+ "mic_prompt": "The original implementation, in `/app/original/Phi-3.5-MoE-instruct/`: the released Hub repo without its weights (config, tokenizer, remote code `modeling_phimoe.py`). Your model must load this repo's released checkpoint (its safetensors), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`).",
+ "gpu": {
+  "cuda": "cu124",
+  "kernels": [
+   "uv pip install -q -p /opt/original/venv/bin/python --no-deps https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.0.post2/flash_attn-2.7.0.post2+cu12torch2.4cxx11abiFALSE-cp312-cp312-linux_x86_64.whl"
+  ],
+  "original_torch": [
+   [
+    "RUN uv venv -q -p 3.12 /opt/original/venv \\\n && uv pip install -q -p /opt/original/venv/bin/python torch==2.4.1 --index-url https://download.pytorch.org/whl/cu124 \\\n",
+    "RUN uv venv -q -p 3.12 --system-site-packages /opt/original/venv \\\n"
+   ]
+  ],
+  "drop_from_original": [
+   "cpu_support"
+  ],
+  "flavor": "a10g-large"
+ }
 }

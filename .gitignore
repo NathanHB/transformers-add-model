@@ -13,3 +13,4 @@ data/
 # Local tool caches and outputs
 **/self_review/.cache/
 .atlas/
+reviewer-agent/data/

@@ -98,5 +98,18 @@
  "config": "xlstm/config.json",
  "reference_fix": "xlstm/reference_fix.patch",
  "tolerance": 0.0003,
- "mic_prompt": "The original implementation, in `/app/original/xlstm/`: the xLSTM repository; the model is `xLSTMLarge` in `xlstm/xlstm_large/`. Your model must load NX-AI/xLSTM-7b's checkpoint, directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. `/app/original/cpu_support/run_original.py` runs the original on CPU with `/opt/original/venv/bin/python`.\n\n## Model specific\n\n- The model takes an `attention_mask` but leaves it unused: pads run through the recurrence (this replaces the padding rule above).\n- The log-prob tolerance is 3e-4."
+ "mic_prompt": "The original implementation, in `/app/original/xlstm/`: the xLSTM repository; the model is `xLSTMLarge` in `xlstm/xlstm_large/`. Your model must load NX-AI/xLSTM-7b's checkpoint, directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. `/app/original/cpu_support/run_original.py` runs the original on CPU with `/opt/original/venv/bin/python`.\n\n## Model specific\n\n- The model takes an `attention_mask` but leaves it unused: pads run through the recurrence (this replaces the padding rule above).\n- The log-prob tolerance is 3e-4.",
+ "gpu": {
+  "cuda": "cu128",
+  "kernels": [],
+  "original_torch": [
+   [
+    "uv pip install -q -p /opt/original/venv/bin/python torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128",
+    "uv pip install -q -p /opt/original/venv/bin/python torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124"
+   ]
+  ],
+  "drop_from_original": [
+   "cpu_support"
+  ]
+ }
 }

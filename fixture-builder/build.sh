@@ -14,7 +14,6 @@ set -eu
 BUCKET=${BUCKET:-SaylorTwift/transformers-model-envs-jobs}
 DATASET=${DATASET:-SaylorTwift/transformers-add-model}
 REGISTRY=cr.hf.co/saylortwift/transformers-add-model-sandbox
-CPU_TASKS="axk1 deepseek_v2 ernie4_5_moe glm hyperclovax lfm3 youtu"   # image tag <model>; the others <model>-gpu (as launch.sh)
 
 if [ "${1:-}" = --in-job ]; then
   m=$2; R=/work/repo
@@ -45,7 +44,8 @@ done
 find "$S" -name __pycache__ -type d -prune -exec rm -rf {} +
 hf buckets sync "$S" "hf://buckets/$BUCKET/fixture-builder-src" --delete >/dev/null
 for m in "$@"; do
-  tag=${m//_/-}; [[ " $CPU_TASKS " == *" $m "* ]] || tag="$tag-gpu"
+  tag=${m//_/-}  # GPU tasks (a "gpu" section in the spec) have their image tagged <model>-gpu
+  python3 -c "import json,sys; sys.exit(0 if 'gpu' in json.load(open('models/$m.json')) else 1)" && tag="$tag-gpu"
   id=$(hf jobs run --flavor cpu-upgrade --secrets HF_TOKEN --timeout 2h --volume "hf://buckets/$BUCKET:/data" \
     --env DATASET="$DATASET" --label project=transformers-add-model --label run="fixtures-$m" \
     -d "$REGISTRY:$tag" bash /data/fixture-builder-src/fixture-builder/build.sh --in-job "$m" 2>&1 | grep -o 'id=[a-f0-9]*')

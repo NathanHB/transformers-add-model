@@ -46,7 +46,7 @@ def write(m, out):
     elif m == "cwm":  # facebook/cwm as released (Llama format, model_type llama): fixture-builder/fixture.py CWM_RELEASE
         sys.path.insert(0, os.path.join(R, "task-template", "tests", "mic"))
         from huggingface_hub import hf_hub_download
-        from common import CWM_RELEASE
+        from fb_common import CWM_RELEASE
 
         shutil.copy(hf_hub_download(CWM_RELEASE[0], "config.json", revision=CWM_RELEASE[1]), os.path.join(out, "config.json"))
     elif m == "nanochat":

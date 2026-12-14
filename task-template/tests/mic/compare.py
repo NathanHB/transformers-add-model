@@ -1,7 +1,7 @@
 """MIC-style verdict: the reference's outputs on the fixture vs the model under test's, with grade.py's comparisons and
 tolerance. Any load problem (missing / unexpected / mismatched key, load error) fails.
 
-  python tests/mic/compare.py <env> <ref.pt> <agent.pt> <report.json>
+  python mic/compare.py <env> <ref.pt> <agent.pt> <report.json>
 """
 import json
 import os

@@ -5,7 +5,7 @@ checkpoint's parameter total. Shipped as tests/mic/fidelity_mic.py; replaces tes
   python tests/mic/fidelity_mic.py --totals <dir> <tests dir>   -> JSON {class, params, buffers} of the model built
                                                                   from <dir>/config.json (fresh process)
 
-tests/mic/release/ is the release as the vendor shipped it, without weight data (fixture-builder/release.py: where a converter
+tests/mic/release/ is the release as the vendor shipped it, without weight data (mic/release.py: where a converter
 reads the weights, a stub with the vendor's keys and shapes on the meta device). Routes, as for the
 outputs (mic_verify.sh), with the agent's config, never the grader's private one:
   A  each src/transformers/models/<model>/convert_*.py --input_dir release/ --output_dir <tmp>: the config.json it
@@ -65,7 +65,7 @@ def main(tests):
     tried = []
     tests = os.path.abspath(tests)
     release = os.path.join(tests, "mic", "release")
-    # Where release/ holds meta-tensor stubs of the weights (fixture-builder/release.py), a converter that loads the weights
+    # Where release/ holds meta-tensor stubs of the weights (mic/release.py), a converter that loads the weights
     # before writing its config stops on them ("Cannot copy out of meta tensor"); one that writes the config first
     # stops after it. So each converter also gets the release without the stub weight files, as it was before
     # the stubs: either way writing the config is enough.

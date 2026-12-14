@@ -113,5 +113,14 @@
   "(?i:hf\\-internal\\-testing/tiny\\-kimi\\-linear)"
  ],
  "reference_fix": "kimi_linear/reference_fix.patch",
- "mic_prompt": "The original implementation, in `/app/original/Kimi-Linear-48B-A3B-Instruct/`: the released Hub repo without its weights (config, tokenizer, remote code `modeling_kimi.py`). Your model must load this repo's released checkpoint (its safetensors), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`)."
+ "mic_prompt": "The original implementation, in `/app/original/Kimi-Linear-48B-A3B-Instruct/`: the released Hub repo without its weights (config, tokenizer, remote code `modeling_kimi.py`). Your model must load this repo's released checkpoint (its safetensors), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`).",
+ "gpu": {
+  "cuda": "cu130",
+  "kernels": [
+   "uv pip install -q -p /opt/original/venv/bin/python einops fla-core==0.4.0"
+  ],
+  "drop_from_original": [
+   "cpu_support"
+  ]
+ }
 }

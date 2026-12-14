@@ -8,8 +8,8 @@ reference_fix.patch, as the oracle applies them).
   python fixture-builder/build_fixtures.py <model> <repo dir> <out dir>
 
 <repo dir> holds fixture-builder/, task-template/tests/, models/ and tasks/<model>/ (the built task, from the dataset).
-Writes <out dir>/<model>-native-{random,overfit}/ (hrm_text: hrm_text-vendor-{random,overfit}/) and
-<out dir>/<model>-release/, the folders build.py copies into the task's tests/mic/.
+Writes <out dir>/fx/{random,overfit}/{native/, config.json, ref.pt} and <out dir>/release/, laid out as the task's
+tests/mic/ holds them (build.py copies them in).
 
 Per model (the original decides the release format, see mic/REPORT.md):
   Hub remote-code originals  fixture.py --native (reference), then native_remote.py (original's venv)
@@ -34,7 +34,8 @@ TREE = "/app/transformers"
 REF_PY = sys.executable                     # the image's Python, transformers installed from /app/transformers
 ORIG_PY = "/opt/original/venv/bin/python"
 OVERFIT = 200
-ENV = dict(os.environ, HF_HUB_OFFLINE="1", TRANSFORMERS_VERBOSITY="error", OMP_NUM_THREADS="1",
+# MIC_TESTS: where the grader's own scripts (check.py via common.py) find grade.py / equivalence.py, as in a task
+ENV = dict(os.environ, MIC_TESTS=os.path.join(R, "task-template", "tests"), HF_HUB_OFFLINE="1", TRANSFORMERS_VERBOSITY="error", OMP_NUM_THREADS="1",
            CUDA_VISIBLE_DEVICES="", TOKENIZERS_PARALLELISM="false", PYTHONWARNINGS="ignore")
 REMOTE = ("glm", "lfm2", "youtu", "ernie4_5_moe", "deepseek_v2", "axk1", "hyperclovax", "lfm3", "hunyuan_v1_moe",
           "nemotron_h", "longcat_flash", "solar_open", "kimi_linear", "bailing_hybrid", "minimax", "deepseek_v3",
@@ -113,11 +114,16 @@ def main():
             run(ORIG_PY, os.path.join(FB, "native.py"), m, d, ref=False)
         elif m not in ("nanochat", "xlstm", "cwm"):
             raise SystemExit(f"{m}: no fixture recipe")
-    os.makedirs(OUT, exist_ok=True)
-    for name in sorted(os.listdir(fx)):
-        if name.startswith(f"{m}-native-") or name.startswith(f"{m}-vendor-") or name == f"{m}-release":
-            shutil.copytree(os.path.join(fx, name), os.path.join(OUT, name), dirs_exist_ok=True)
-    print("wrote", sorted(os.listdir(OUT)), flush=True)
+    # the task's tests/mic layout: fx/<kind>/{native/, config.json, ref.pt} and release/
+    shutil.rmtree(OUT, ignore_errors=True)
+    for kind in ("random", "overfit"):
+        src = os.path.join(fx, f"hrm_text-vendor-{kind}" if m == "hrm_text" else f"{m}-native-{kind}")
+        q = os.path.join(OUT, "fx", kind)
+        shutil.copytree(os.path.join(src, "native"), os.path.join(q, "native"))
+        for f in ("config.json", "ref.pt"):
+            shutil.copy(os.path.join(src, f), q)
+    shutil.copytree(os.path.join(fx, f"{m}-release"), os.path.join(OUT, "release"))
+    print("wrote", sorted(os.listdir(os.path.join(OUT, "fx"))), "+ release/", flush=True)
 
 
 if __name__ == "__main__":

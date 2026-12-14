@@ -89,5 +89,27 @@
  ],
  "config": "cwm/config.json",
  "reference_fix": "cwm/reference_fix.patch",
- "mic_prompt": "The original implementation, in `/app/original/cwm/`: the CWM repository; the model is `cwm/model/transformer.py`, its forward `cwm/fastgen/forward.py`. Your model must load the checkpoint Meta released on the Hub, facebook/cwm at revision `35e58094e5` (its files without the weights are in `/app/original/cwm-hf/`), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping."
+ "mic_prompt": "The original implementation, in `/app/original/cwm/`: the CWM repository; the model is `cwm/model/transformer.py`, its forward `cwm/fastgen/forward.py`. Your model must load the checkpoint Meta released on the Hub, facebook/cwm at revision `35e58094e5` (its files without the weights are in `/app/original/cwm-hf/`), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping.",
+ "gpu": {
+  "cuda": "cu128",
+  "kernels": [
+   "uv pip install -q -p /opt/original/venv/bin/python xformers==0.0.31.post1 --index-url https://download.pytorch.org/whl/cu128",
+   "uv pip install -q -p /opt/original/venv/bin/python moodist==0.5.1"
+  ],
+  "original_torch": [
+   [
+    "uv pip install -q -p /opt/original/venv/bin/python torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128",
+    "uv pip install -q -p /opt/original/venv/bin/python torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128"
+   ]
+  ],
+  "drop_from_original": [
+   "cpu_support"
+  ],
+  "hub_files": [
+   "facebook/cwm",
+   "35e58094e55ce5e200f8e858bc9209f7ad32bd8a",
+   "cwm-hf"
+  ],
+  "flavor": "h200"
+ }
 }

@@ -156,5 +156,12 @@
  },
  "regression": [],
  "forbidden": [],
- "mic_prompt": "The original implementation, in `/app/original/Hunyuan-A13B-Instruct/`: the released Hub repo without its weights (config, tokenizer, remote code `modeling_hunyuan.py`). Your model must load this repo's released checkpoint (its safetensors), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`, `attn_implementation=\"eager\"`)."
+ "mic_prompt": "The original implementation, in `/app/original/Hunyuan-A13B-Instruct/`: the released Hub repo without its weights (config, tokenizer, remote code `modeling_hunyuan.py`). Your model must load this repo's released checkpoint (its safetensors), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`, `attn_implementation=\"eager\"`).",
+ "gpu": {
+  "cuda": "cu128",
+  "kernels": [],
+  "drop_from_original": [
+   "no_capacity_drop.py"
+  ]
+ }
 }

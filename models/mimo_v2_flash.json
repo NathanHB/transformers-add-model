@@ -173,5 +173,20 @@
   "swa_num_key_value_heads": 4,
   "swa_head_dim": 128,
   "swa_v_head_dim": 64
+ },
+ "gpu": {
+  "cuda": "cu130",
+  "kernels": [
+   "uv pip install -q -p /opt/original/venv/bin/python https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
+  ],
+  "original_torch": [
+   [
+    "uv pip install -q -p /opt/original/venv/bin/python torch==2.12.1 --index-url https://download.pytorch.org/whl/cu130",
+    "uv pip install -q -p /opt/original/venv/bin/python torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128"
+   ]
+  ],
+  "drop_from_original": [
+   "cpu_support"
+  ]
  }
 }

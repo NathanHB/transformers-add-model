@@ -26,8 +26,8 @@ import shutil
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "task-template", "tests", "mic"))  # the grader: common, check
-from common import R, manifest, tiny  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # fb_common (also puts the grader on the path)
+from fb_common import R, manifest, tiny  # noqa: E402
 
 import torch  # noqa: E402
 
@@ -202,7 +202,7 @@ def xlstm_release_config(path):
 # CWM's release as Meta published it on the Hub (facebook/cwm, gated) before the transformers PR: Llama-format safetensors
 # with a `model_type: llama` config that also carries layer_types / sliding_window (2025-10-08 moved it to model_type cwm,
 # the PR's names: not used)
-from common import CWM_RELEASE  # noqa: E402
+from fb_common import CWM_RELEASE  # noqa: E402
 
 
 def cwm_release_config():
@@ -284,7 +284,7 @@ def main():
                     " native files come from fixture-builder/native.py in the original's venv")
     a = ap.parse_args()
     m = a.env
-    from common import tiny_path
+    from fb_common import tiny_path
 
     cfg_path = tiny_path(m)
     torch.manual_seed(SEED)

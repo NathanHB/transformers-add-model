@@ -86,5 +86,12 @@
   "22a40d181f09",
   "(?i:karpathy/nanochat-d32/discussions/1\\b)"
  ],
- "config": "nanochat/config.json"
+ "config": "nanochat/config.json",
+ "gpu": {
+  "cuda": "cu128",
+  "kernels": [],
+  "drop_from_original": [
+   "runner"
+  ]
+ }
 }

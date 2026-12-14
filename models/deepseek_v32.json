@@ -170,5 +170,31 @@
   "use_cache": true,
   "v_head_dim": 32,
   "vocab_size": 512
+ },
+ "gpu": {
+  "cuda": "cu128",
+  "kernels": [
+   "uv pip install -q -p /opt/original/venv/bin/python --no-deps tilelang==0.1.6.post1 transformers==4.56.2 https://github.com/Dao-AILab/fast-hadamard-transform/releases/download/v1.1.0.post2/fast_hadamard_transform-1.1.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl && uv pip install -q -p /opt/original/venv/bin/python 'Cython>=3.0.0' 'numpy>=1.23.5' 'tqdm>=4.62.3' 'typing_extensions>=4.10.0' cloudpickle ml_dtypes psutil filelock 'huggingface-hub>=0.34.0,<1.0' packaging pyyaml regex requests 'tokenizers>=0.22.0,<=0.23.0' 'safetensors>=0.4.3' 'nvidia-cuda-nvcc>=13' 'nvidia-cuda-cccl>=13'",
+   "C=/opt/original/venv/lib/python3.12/site-packages/nvidia/cu13 && ln -sfn $C /usr/local/cuda && V=$($C/bin/nvcc --version | grep -oE 'release [0-9.]+' | cut -d' ' -f2) && echo \"CUDA Version $V.0\" > $C/version.txt",
+   "ls -d /usr/local/lib/python3.12/site-packages/nvidia/*/lib > /etc/ld.so.conf.d/nvidia-pip.conf && ldconfig"
+  ],
+  "original_torch": [
+   [
+    "torch==2.12.0 torchvision --index-url https://download.pytorch.org/whl/cu128",
+    "torch==2.10.0 torchvision --index-url https://download.pytorch.org/whl/cu128"
+   ],
+   [
+    "torchaudio==2.12.0",
+    "torchaudio==2.10.0"
+   ],
+   [
+    "RUN uv venv -q -p 3.12 /opt/original/venv \\\n && uv pip install -q -p /opt/original/venv/bin/python torch==2.12.0 --index-url https://download.pytorch.org/whl/cu128 \\\n",
+    "RUN uv venv -q -p 3.12 --system-site-packages /opt/original/venv \\\n"
+   ]
+  ],
+  "drop_from_original": [
+   "cpu_support"
+  ],
+  "flavor": "rtx-pro-6000"
  }
 }

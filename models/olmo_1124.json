@@ -83,5 +83,14 @@
   "(?i:shanearora/[^\\s\"']*olmo)"
  ],
  "config": "olmo_1124/config.json",
- "debugger_builtin": false
+ "debugger_builtin": false,
+ "gpu": {
+  "cuda": "cu124",
+  "kernels": [
+   "uv pip install -q -p /opt/original/venv/bin/python https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.0.post2/flash_attn-2.7.0.post2+cu12torch2.5cxx11abiFALSE-cp312-cp312-linux_x86_64.whl"
+  ],
+  "drop_from_original": [
+   "run_original.py"
+  ]
+ }
 }

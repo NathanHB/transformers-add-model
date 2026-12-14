@@ -34,8 +34,8 @@ m, d = sys.argv[1], sys.argv[2]
 spec = json.load(open(os.path.join(R, "models", f"{m}.json")))
 o = spec["original"]
 odir = os.path.join(R, "tasks", m, "environment", "original", o["dir"])
-sys.path.insert(0, os.path.join(R, "task-template", "tests", "mic"))  # common.py (the grader's)
-from common import tiny_path  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # fb_common
+from fb_common import tiny_path  # noqa: E402
 
 cfg_path = tiny_path(m)
 man = json.load(open(os.path.join(R, "models", m, "release_manifest.json")))
