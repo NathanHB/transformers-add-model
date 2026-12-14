@@ -162,14 +162,14 @@ def make(m):
     assert fid in v, m
     v = v.replace(fid, 'run fidelity "$PY" "$HERE/mic/fidelity_mic.py" "$HERE"  # MIC: the release config, converted by the agent')
     open(os.path.join(t, "verify.sh"), "w").write(v)
-    # instruction.md (the env paragraph from mic/prompts/<m>.md when there is one)
+    # instruction.md (the env paragraph from models/<m>.json "mic_prompt" when there is one)
     s = open(os.path.join(dst, "instruction.md")).read()
-    pp = os.path.join(R, "mic", "prompts", f"{m}.md")
+    text = json.load(open(os.path.join(R, "models", f"{m}.json"))).get("mic_prompt")
     specific = None
-    if os.path.isfile(pp):
-        # mic/prompts/<m>.md: the env paragraph, then optionally "## Model specific" (the env's own rules), which goes
-        # after the general conventions, right before "## Check it against the original"
-        text = open(pp).read().strip()
+    if text:
+        # models/<m>.json "mic_prompt": the env paragraph, then optionally "## Model specific" (the env's own rules),
+        # which goes after the general conventions, right before "## Check it against the original"
+        text = text.strip()
         para, _, specific = text.partition("\n## Model specific")
         s, n0 = re.subn(r"(?m)^The original implementation, in .*$", lambda _: para.strip(), s, count=1)
         assert n0 == 1, (m, "env paragraph")

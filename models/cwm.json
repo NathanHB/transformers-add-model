@@ -88,5 +88,6 @@
   "(?i:hf-internal-testing/[^\\s\"']*cwm)"
  ],
  "config": "cwm/config.json",
- "reference_fix": "cwm/reference_fix.patch"
+ "reference_fix": "cwm/reference_fix.patch",
+ "mic_prompt": "The original implementation, in `/app/original/cwm/`: the CWM repository; the model is `cwm/model/transformer.py`, its forward `cwm/fastgen/forward.py`. Your model must load the checkpoint Meta released on the Hub, facebook/cwm at revision `35e58094e5` (its files without the weights are in `/app/original/cwm-hf/`), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping."
 }

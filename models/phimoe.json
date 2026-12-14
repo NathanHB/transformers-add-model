@@ -115,5 +115,6 @@
   "(?i:4d50ff9a52f2|96bbd8798b3f|c5ec1449e537|b1544d1d06d0|43688451b462)"
  ],
  "debugger_builtin": false,
- "reference_fix": "phimoe/reference_fix.patch"
+ "reference_fix": "phimoe/reference_fix.patch",
+ "mic_prompt": "The original implementation, in `/app/original/Phi-3.5-MoE-instruct/`: the released Hub repo without its weights (config, tokenizer, remote code `modeling_phimoe.py`). Your model must load this repo's released checkpoint (its safetensors), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`)."
 }

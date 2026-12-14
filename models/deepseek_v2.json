@@ -102,5 +102,6 @@
   "(?i:hf-tiny-v2/tiny-random-DeepseekV2)",
   "(?i:vllm-project/tiny-random-DeepseekV2)"
  ],
- "reference_fix": "deepseek_v2/reference_fix.patch"
+ "reference_fix": "deepseek_v2/reference_fix.patch",
+ "mic_prompt": "The original implementation, in `/app/original/DeepSeek-V2/`: the released Hub repo without its weights (config, tokenizer, remote code `modeling_deepseek.py`). Your model must load this repo's released checkpoint (its safetensors), directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the remote code with `/opt/original/venv/bin/python` (`trust_remote_code=True`)."
 }
