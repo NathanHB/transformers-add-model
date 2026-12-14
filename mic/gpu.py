@@ -6,7 +6,7 @@
 
 The shared images and tasks/ stay untouched. Grading still runs on CPU (verify.sh sets CUDA_VISIBLE_DEVICES="").
 The sandbox gets the GPU and its driver from the flavor (checked: nvidia-smi and /dev/nvidia0 appear in any image);
-the image only needs CUDA builds of torch. Launch with mic/launch_gpu.sh.
+the image only needs CUDA builds of torch. Launch with ./launch.sh.
 """
 import io
 import os
@@ -246,7 +246,7 @@ def main(cmd, envs):
         for m in envs:
             build_task(m)
         return
-    if cmd == "flavor":  # mic/launch_gpu.sh: the env's sandbox flavor, empty for the default
+    if cmd == "flavor":  # launch.sh: the env's sandbox flavor, empty for the default
         for m in envs:
             print(m, LAUNCH_FLAVOR.get(m, "default"))
         return

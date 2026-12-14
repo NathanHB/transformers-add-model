@@ -288,7 +288,7 @@ convolutions ignore it. bailing_hybrid's KDA layers drop it. Each env ships a do
 
 | symptom | cause | fix |
 |---|---|---|
-| runs end early, some with an empty patch, pi log says "Context overflow recovery failed: summary hit the token cap" | pi only knows context window and output cap for models in its catalog; on the router as a custom OpenAI endpoint it assumes small defaults (Harbor 0.24 can't pass them) | `PI_PROVIDER=huggingface` in `infra/launch.sh` (pi's built-in HF provider, catalog limits) for catalog models; `CTX`/`MAX_OUT` need Harbor ≥ 0.27 |
+| runs end early, some with an empty patch, pi log says "Context overflow recovery failed: summary hit the token cap" | pi only knows context window and output cap for models in its catalog; on the router as a custom OpenAI endpoint it assumes small defaults (Harbor 0.24 can't pass them) | `CTX` / `MAX_OUT` in `launch.sh` (Harbor >= 0.27 passes the context window and output cap to pi); `CTX`/`MAX_OUT` need Harbor ≥ 0.27 |
 | `no_upstream_leak` fails on a pi run for a GitHub URL in a docstring | leak_check recognised only Claude Code's Write/Edit as file writes | fixed: pi's write/edit count as writes too |
 | agent saw no `self_review` output | it ran the tool with a 30–180 s timeout; output came only at the end | fixed: sections print as they finish, `checks` last; the prompt says to use a ≥ 20 min timeout |
 | `*_temp_pattern__.py` files in unrelated models fail `other_models`/`regression` | the agent killed `utils/check_modular_conversion.py` (full-repo scan) with a short timeout | `scope` flags them; the prompt warns |
@@ -307,6 +307,6 @@ Check these before blaming the agent:
 ## Working alongside other sessions
 
 Several sessions build envs in this repo. Use your own `.cache/work/<m>-*` worktrees and `.cache/venvs/<m>-*`.
-Don't edit `build.py`, `task/*`, `infra/*` or another session's models; ask the session that owns them.
+Don't edit `build.py`, `task/*`, `launch.sh` or another session's models; ask the session that owns them.
 `git worktree add` from `.cache/transformers` (blobless: some files need `git -C .cache/transformers show
 <sha>:<path>` to fetch). Never `rm -rf` a path built from shell variables.
