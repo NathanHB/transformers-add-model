@@ -16,7 +16,7 @@ mic/                  v1 grading, MIC-style: the vendor's release format + from_
                       make_tasks.py builds the v1 tasks (tasks_mic_v1) from tasks/, job_gpu.sh / launch_gpu.sh run them
   harness/sbx_root_prep.py  huggingface_hub >= 2.7 runs sandboxes unprivileged: prepares the image as root at start
 infra/                HF infra: bucket staging, HF Jobs launch, review loop
-custom_harness/       the pi-sr agent: Harbor's pi plus the self-review tools as a pi extension (TOOLING.md)
+pi_self_review/       the pi-sr agent: Harbor's pi plus the self-review tools as a pi extension (TOOLING.md)
 review/               offline review-quality judge (used by build.py revise and infra/review_loop.py)
 (legacy)              everything not needed to build and run v1 (v1/v2 docs and scripts, the review judge, the
                       lean-port skill and review gate, result pages and explorers, research, non-v1 models, local data)

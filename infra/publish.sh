@@ -13,7 +13,7 @@ for m in $MODELS; do
 done
 hf buckets cp infra/job.sh "hf://buckets/$BUCKET/job.sh"
 # The pi-sr harness: the agent class, the pi extension, and the checker it uploads into each sandbox.
-hf buckets sync custom_harness "hf://buckets/$BUCKET/harness" --delete --exclude "__pycache__/*"
+hf buckets sync pi_self_review "hf://buckets/$BUCKET/harness" --delete --exclude "__pycache__/*"
 hf buckets sync task/tools/self_review "hf://buckets/$BUCKET/harness/tools/self_review" --delete \
   --exclude "__pycache__/*" --exclude "tests/*" --exclude ".cache/*"
 hf buckets cp task/tools/parity/parity.sh "hf://buckets/$BUCKET/harness/tools/parity/parity.sh"

@@ -209,7 +209,7 @@ def kind_text(spec):
 
 
 def build(m, image=None):
-    """tasks/<m>/. The self-review tools aren't part of the task: the pi-sr agent adds them (custom_harness/)."""
+    """tasks/<m>/. The self-review tools aren't part of the task: the pi-sr agent adds them (pi_self_review/)."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
     tolerance(spec)  # refuse a bad one before anything is written
     out = os.path.join(ROOT, "tasks", m)

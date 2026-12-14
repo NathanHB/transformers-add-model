@@ -76,7 +76,7 @@ elif [ "$AGENT" = pi ] || [ "$AGENT" = pi-sr ]; then
     PIM=(-m "openai/${MODEL:?Hub model id}" --ak model_api=openai-completions ${PIK[@]+"${PIK[@]}"}
          --ae OPENAI_API_KEY="$HF_INFERENCE_TOKEN" --ae OPENAI_BASE_URL=https://router.huggingface.co/v1)
   fi
-  # pi-sr: harbor's pi plus a pi extension with the self-review tools (custom_harness/pi_sr.py), same tasks.
+  # pi-sr: harbor's pi plus a pi extension with the self-review tools (pi_self_review/pi_sr.py), same tasks.
   AGENTARG=(--agent pi)
   if [ "$AGENT" = pi-sr ]; then
     cp -r /data/harness /work/harness
