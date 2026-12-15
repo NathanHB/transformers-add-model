@@ -6,7 +6,6 @@ set -eu
 DATASET=${1:?Usage: ./launch.sh <dataset-id> [model]}
 MODEL=${2:-moonshotai/Kimi-K3.1-Pro}
 RUN=${RUN:-run-$(date +%Y%m%d-%H%M)}
-BUCKET=SaylorTwift/transformers-model-envs-jobs
 
 launch() {
   flavor=$1; shift
@@ -15,16 +14,14 @@ launch() {
 
   hf jobs run --detach --timeout 24h \
     --secrets HF_TOKEN \
-    --volume "hf://buckets/$BUCKET:/data" \
+    --volume "hf://buckets/SaylorTwift/transformers-model-envs-jobs:/data" \
     python:3.12 bash -c "
       apt-get update -qq && apt-get install -y -qq git-lfs && git lfs install
       pip install 'harbor[hf-sandbox]==0.27.0'
       harbor run \
-        --repo https://huggingface.co/datasets/$DATASET -p . $tasks \
+        --repo https://huggingface.co/datasets/SaylorTwift/transformers-add-model -p . $tasks \
         --env hf-sandbox --ek flavor=$flavor --override-gpus 0 \
-        -a pi -m openai/$MODEL \
-        --ak model_api=openai-completions --ak context_window=1048576 --ak max_output_tokens=128000 \
-        --ae OPENAI_API_KEY=\$HF_TOKEN --ae OPENAI_BASE_URL=https://router.huggingface.co/v1 \
+        -a pi -m huggingface/$MODEL \
         --jobs-dir /data --job-name $RUN-$flavor -y
     "
 }
