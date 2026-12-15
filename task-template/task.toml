@@ -20,14 +20,14 @@ timeout_sec = 3600.0
 
 [agent]
 timeout_sec = 14400.0
-# Agent phase only (setup stays public so the harness can install itself). The merged
-# implementation is public on GitHub/PyPI, so allow only the Hub (also the HF LLM router),
-# arxiv and the Anthropic API (Claude Code executor).
+
+[environment]
+# The whole run, setup to verifier (the agent is baked in the image, nothing to install). The merged
+# implementation is public on GitHub/PyPI, so allow only the Hub (also the HF LLM router), arxiv
+# and the Anthropic API (Claude Code executor).
 network_mode = "allowlist"
 allowed_hosts = ["huggingface.co", "*.huggingface.co", "hf.co", "*.hf.co", "arxiv.org", "*.arxiv.org",
                  "api.anthropic.com", "*.anthropic.com"]
-
-[environment]
 build_timeout_sec = 1800.0
 cpus = 4
 memory_mb = 8192

@@ -8,6 +8,11 @@ RUN pip install --no-cache-dir uv
 RUN apt-get update && apt-get install -y --no-install-recommends nodejs npm procps && rm -rf /var/lib/apt/lists/* \
  && curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash \
  && ln -sf /root/.local/bin/claude /usr/local/bin/claude && claude --version
+# pi baked in the way Harbor's pi agent installs it (nvm, Node 22, npm -g), so a run skips the install
+# (--ak skip_install=true) and the sandbox's network allowlist can hold from setup to verifier.
+RUN curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash \
+ && bash -c '. /root/.nvm/nvm.sh && nvm install 22 && nvm alias default 22 \
+    && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0 && pi --version'
 WORKDIR /app
 # Repo at the PR's parent commit; history after it is dropped so the answer isn't in git.
 RUN git init transformers && cd transformers \

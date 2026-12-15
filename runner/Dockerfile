@@ -7,5 +7,9 @@ FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends git git-lfs ca-certificates \
  && rm -rf /var/lib/apt/lists/* && git lfs install --system
 RUN pip install --no-cache-dir 'harbor[hf-sandbox]==0.27.0'
+# The dataset is gated, so Harbor's git clone needs credentials: hand git the
+# job's HF_TOKEN (read at run time, nothing stored in the image).
+RUN git config --system credential.https://huggingface.co.helper \
+    '!f() { echo username=hf; echo "password=$HF_TOKEN"; }; f'
 # (only so the Space that builds this image stays up)
 CMD ["python", "-m", "http.server", "7860"]
