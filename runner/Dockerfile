@@ -6,7 +6,8 @@
 FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends git git-lfs ca-certificates \
  && rm -rf /var/lib/apt/lists/* && git lfs install --system
-RUN pip install --no-cache-dir 'harbor[hf-sandbox]==0.27.0'
+# huggingface_hub 2.6: 2.7 runs sandbox commands unprivileged, which our root-owned task images don't support
+RUN pip install --no-cache-dir 'harbor[hf-sandbox]==0.27.0' 'huggingface_hub==2.6.0'
 # The dataset is gated, so Harbor's git clone needs credentials: hand git the
 # job's HF_TOKEN (read at run time, nothing stored in the image).
 RUN git config --system credential.https://huggingface.co.helper \

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run an agent on the benchmark: ./launch.sh <dataset-id> [model]
+# Run an agent on the benchmark: ./launch.sh [model]
 # One HF job per sandbox flavor. Results go to the bucket, in <run>-<flavor>/.
 set -eu
 
@@ -20,7 +20,7 @@ launch() {
       --repo https://huggingface.co/datasets/SaylorTwift/transformers-add-model -p . $tasks \
       --env hf-sandbox --ek flavor=$flavor \
       -a pi --ak skip_install=true -m huggingface/$MODEL \
-      --jobs-dir /data --job-name transformer-add-model-$RUN-$flavor -y
+      --jobs-dir /data --job-name transformer-add-model-$RUN-$flavor --debug -y
 }
 
 launch cpu-upgrade  axk1 deepseek_v2 ernie4_5_moe glm hyperclovax lfm3 youtu
