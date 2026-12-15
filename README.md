@@ -21,8 +21,7 @@ agent's port and match the original model's outputs.
 Harbor clones the tasks from the dataset and runs each in an HF sandbox on its prebuilt image. There is one HF job per
 sandbox flavor: the CPU tasks run on `cpu-upgrade`, the GPU tasks on `rtx-pro-6000` (or the GPU their original
 needs). Trials, with full agent traces and grader logs, land in the jobs bucket under `<run>-<flavor>/`. The job
-uses your HF token for the sandboxes and for the model (through the HF router). Options are environment variables:
-`RUN`, `TASKS`, `BUCKET`, `CONC` (header of `launch.sh`).
+uses your HF token for the sandboxes and for the model (through the HF router). The run name is `RUN` (default: the date).
 
 Any Harbor setup can run the dataset too (`harbor run --repo https://huggingface.co/datasets/SaylorTwift/transformers-add-model -p .`):
 each task's `task.toml` names its prebuilt image, and `environment/Dockerfile` is the recipe it was built from
