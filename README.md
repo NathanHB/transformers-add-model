@@ -15,21 +15,18 @@ agent's port and match the original model's outputs.
 ## Run it
 
 ```bash
-./launch.sh run my-run          # all 27 tasks on HF Jobs, Kimi-K3.1-Pro with the pi agent; ./launch.sh status my-run-<flavor>
+./launch.sh SaylorTwift/transformers-add-model [model]     # all 27 tasks on HF Jobs, pi with Kimi-K3.1-Pro by default
 ```
 
-It takes the tasks from the dataset and the images from the registry, and starts one HF job per sandbox flavor.
-The CPU tasks run on `cpu-upgrade`, the GPU tasks on `rtx-pro-6000` (or the GPU their original needs). Trials,
-with full agent traces and grader logs, land in the jobs bucket under `my-run[-<flavor>]/`.
+Harbor clones the tasks from the dataset and runs each in an HF sandbox on its prebuilt image. There is one HF job per
+sandbox flavor: the CPU tasks run on `cpu-upgrade`, the GPU tasks on `rtx-pro-6000` (or the GPU their original
+needs). Trials, with full agent traces and grader logs, land in the jobs bucket under `<run>-<flavor>/`. The job
+uses your HF token for the sandboxes and for the model (through the HF router). Options are environment variables:
+`RUN`, `TASKS`, `BUCKET`, `CONC` (header of `launch.sh`).
 
-Options are environment variables (header of `launch.sh`):
-- `AGENT`: `pi` (default), `pi-sr`, `claude-code`, `oracle` or `nop`.
-- `MODEL`: the model to run.
-- `SKILLS`: Agent Skills to install.
-- `ATTEMPTS`: trials per task.
-
-`AGENT=oracle` must score 27/27 and `AGENT=nop` 0/27. Any Harbor setup can run the dataset too: each task's
-`task.toml` names its prebuilt image, and `environment/Dockerfile` is the recipe it was built from (`images.sh`).
+Any Harbor setup can run the dataset too (`harbor run --repo https://huggingface.co/datasets/SaylorTwift/transformers-add-model -p .`):
+each task's `task.toml` names its prebuilt image, and `environment/Dockerfile` is the recipe it was built from
+(`images.sh`). With the `oracle` agent every task must score 1, with `nop` 0.
 
 ## How a task is graded
 
@@ -56,8 +53,8 @@ build.py                  python3 build.py [model ...]: models/<m>.json -> tasks
 images.sh                 ./images.sh <model ...>: tasks/<m>/environment -> the task's image in the registry
 fixture-builder/          ./fixture-builder/build.sh <model>: the task's test checkpoints (an HF job on its image)
 transformer_models_fixes/ fixes to merged PRs that don't reproduce the release
-launch.sh                 run an agent on the tasks (HF Jobs + Harbor + hf-sandbox), and check on runs
-pi_self_review/           the pi-sr agent: pi plus self-review tools (TOOLING.md)
+launch.sh                 run an agent on the tasks (HF Jobs + Harbor + hf-sandbox)
+pi_self_review/           the pi-sr agent: pi plus self-review tools (agent-guidelines/TOOLING.md)
 reviewer-agent/           python3 reviewer-agent/review.py <trial dir>: Claude Sonnet reviews a passing port like a
                           transformers maintainer (review load: blocking 4, major 2, nit 0.5)
 ```
@@ -70,5 +67,5 @@ python3 build.py <model>                                                     # b
 hf upload SaylorTwift/transformers-add-model tasks/<model> <model> --repo-type dataset   # publish the task
 ```
 
-To add a model: `python3 build.py new <pr-number>` scaffolds `models/<m>.json`. Then follow `ENV_BUILDING.md`, and
+To add a model: `python3 build.py new <pr-number>` scaffolds `models/<m>.json`. Then follow `agent-guidelines/ENV_BUILDING.md`, and
 `python3 build.py validate <m> --python <py>` checks that the no-op scores 0 and the oracle 1.
