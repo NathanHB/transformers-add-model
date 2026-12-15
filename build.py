@@ -490,10 +490,6 @@ def gpu_task(m, out, g):
     for h in ["cpu_support", "stand-in", "run_original", "no_capacity_drop", "mask_conv_padding"]:
         assert h not in s, (m, h)
     write(p, s)
-    p = os.path.join(out, "task.toml")  # the sandbox needs a GPU (launch.sh: hf-sandbox gets it from the job's flavor)
-    s = open(p).read()
-    assert s.count("\ngpus = 0\n") == 1, m
-    write(p, s.replace("\ngpus = 0\n", "\ngpus = 1\n"))
     print(f"{m}: GPU sandbox ({g['cuda']}, flavor {g.get('flavor', 'rtx-pro-6000')})")
 
 

@@ -20,7 +20,7 @@ launch() {
       pip install 'harbor[hf-sandbox]==0.27.0'
       harbor run \
         --repo https://huggingface.co/datasets/SaylorTwift/transformers-add-model -p . $tasks \
-        --env hf-sandbox --ek flavor=$flavor --override-gpus 0 \
+        --env hf-sandbox --ek flavor=$flavor \
         -a pi -m huggingface/$MODEL \
         --jobs-dir /data --job-name $RUN-$flavor -y
     "
