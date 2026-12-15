@@ -11,7 +11,7 @@ reference_fix.patch, as the oracle applies them).
 Writes <out dir>/fx/{random,overfit}/{native/, config.json, ref.pt} and <out dir>/release/, laid out as the task's
 tests/mic/ holds them (build.py copies them in).
 
-Per model (the original decides the release format, see mic/REPORT.md):
+Per model (the original decides the release format):
   Hub remote-code originals  fixture.py --native (reference), then native_remote.py (original's venv)
   deepseek_v32, deepseek_v4  fixture.py --native, then native_ref.py (reference: the release is the PR's own format)
   nanochat, xlstm, cwm       fixture.py --native writes the release format itself

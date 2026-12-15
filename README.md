@@ -45,7 +45,7 @@ Options are environment variables (header of `launch.sh`):
 - **Leak check:** the agent must not fetch the merged code.
 
 `solution/` holds the oracle: the merged PR minus its tests, plus a fix where the merged code doesn't reproduce the
-release (`transformer_models_fixes/`). The design is in `mic/REPORT.md`.
+release (`transformer_models_fixes/`).
 
 ## Repo
 
@@ -60,7 +60,6 @@ launch.sh                 run an agent on the tasks (HF Jobs + Harbor + hf-sandb
 pi_self_review/           the pi-sr agent: pi plus self-review tools (TOOLING.md)
 reviewer-agent/           python3 reviewer-agent/review.py <trial dir>: Claude Sonnet reviews a passing port like a
                           transformers maintainer (review load: blocking 4, major 2, nit 0.5)
-mic/                      design report, GPU image smoke test
 ```
 
 From the repo to the Hub:
