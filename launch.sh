@@ -141,6 +141,7 @@ for m in want:
     image = f'docker_image = "{registry}:{m.replace("_", "-")}{"-gpu" if gpu else ""}"'
     # the dataset's tasks name their image already (build.py); older task folders (TASKS=...) get it here
     t = re.sub(r'(?m)^docker_image = .*$', image, t) if "docker_image" in t else t.replace("[environment]\n", f"[environment]\n{image}\n")
+    t = re.sub(r'(?m)^gpus = [1-9][0-9]*$', "gpus = 0", t)  # hf-sandbox can't allocate GPUs: the job's flavor has the GPU
     t = re.sub(r'(?m)^network_mode = "allowlist"\n', "", t)  # hf-sandbox has no egress control: verify.sh's leak check guards
     t = re.sub(r'(?ms)^allowed_hosts = \[.*?\]\n', "", t)
     open(p, "w").write(t)
