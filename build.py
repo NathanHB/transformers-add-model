@@ -540,10 +540,11 @@ def build(m, image=None, new_fixtures=False):
         docker_image=f'docker_image = "{image.format(model=m)}"' if image else ""))
 
     # tests/: the verifier, unchanged, plus this env's data.
-    shutil.copytree(os.path.join(TASK, "tests"), f"{out}/tests")
+    shutil.copytree(os.path.join(TASK, "tests"), f"{out}/tests", ignore=shutil.ignore_patterns("__pycache__"))
     pins = [r for r in o.get("requirements", []) if r.startswith("transformers==")]
     # Auto-mapping entries the merged PR itself changed: the regression check allows those, and only those.
     sys.path.insert(0, os.path.join(TASK, "tests"))
+    sys.dont_write_bytecode = True  # no __pycache__ in the template (it would be copied into the next task)
     from auto_mappings_check import changes, sources_at, tables
 
     allowed = changes(tables(sources_at(REPO, spec["parent"])), tables(sources_at(REPO, spec["merge"])))
