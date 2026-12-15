@@ -15,12 +15,12 @@ launch() {
   hf jobs run --detach --timeout 24h \
     --secrets HF_TOKEN \
     --volume "hf://buckets/SaylorTwift/transformers-model-envs-jobs:/data" \
-    cr.hf.co/saylortwift/transformers-add-model-sandbox:runner \
+    cr.hf.co/saylortwift/harbor \
     harbor run \
       --repo https://huggingface.co/datasets/SaylorTwift/transformers-add-model -p . $tasks \
       --env hf-sandbox --ek flavor=$flavor \
       -a pi -m huggingface/$MODEL \
-      --jobs-dir /data --job-name $RUN-$flavor -y
+      --jobs-dir /data --job-name transformer-add-model-$RUN-$flavor -y
 }
 
 launch cpu-upgrade  axk1 deepseek_v2 ernie4_5_moe glm hyperclovax lfm3 youtu

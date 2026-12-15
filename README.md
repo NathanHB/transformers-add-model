@@ -50,7 +50,7 @@ models/<model>.json       one spec per task: the PR, the pinned original code, t
 task-template/            what every task is made of: prompt, Dockerfile, task.toml, tests/ (the grader), tools/
 build.py                  python3 build.py [model ...]: models/<m>.json -> tasks/<m>/, exactly the published task
 images.sh                 ./images.sh <model ...>: tasks/<m>/environment -> the task's image in the registry
-runner/                   the image launch.sh runs Harbor in (Harbor + git-lfs), tag :runner
+runner/                   the image launch.sh runs Harbor in (Harbor + git-lfs): cr.hf.co/saylortwift/harbor
 fixture-builder/          ./fixture-builder/build.sh <model>: the task's test checkpoints (an HF job on its image)
 transformer_models_fixes/ fixes to merged PRs that don't reproduce the release
 launch.sh                 run an agent on the tasks (HF Jobs + Harbor + hf-sandbox)

@@ -1,8 +1,8 @@
-# The image launch.sh runs Harbor in: cr.hf.co/saylortwift/transformers-add-model-sandbox:runner
+# The image launch.sh runs Harbor in: cr.hf.co/saylortwift/harbor
 # Built as a public Docker Space, then copied to the registry:
 #   hf upload SaylorTwift/transformers-add-model-runner runner . --repo-type space
 #   hf containers copy --job registry.hf.space/saylortwift-transformers-add-model-runner:latest \
-#     cr.hf.co/saylortwift/transformers-add-model-sandbox:runner
+#     cr.hf.co/saylortwift/harbor
 FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends git git-lfs ca-certificates \
  && rm -rf /var/lib/apt/lists/* && git lfs install --system
