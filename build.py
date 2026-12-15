@@ -1,6 +1,6 @@
 """Build Harbor tasks "add <model> to transformers" from models/<model>.json.
 
-  python build.py [model ...] [--image REGISTRY/NAME:{model}]   models/<m>.json -> tasks/<m>/, the v1 task (all models by default)
+  python build.py [model ...] [--image REGISTRY/NAME:{tag}]     models/<m>.json -> tasks/<m>/, the v1 task (all models by default)
                   [--new-fixtures]                               fixtures: local, else the bucket's, else built now
                                                                  (fixture-builder/, an HF job); --new-fixtures rebuilds them
   python build.py new <pr>                                       scaffold models/<m>.json from a merged transformers PR
@@ -228,6 +228,8 @@ def kind_text(spec):
 FX = os.path.join(CACHE, "mic-fx")
 BUCKET = os.environ.get("BUCKET", "SaylorTwift/transformers-model-envs-jobs")
 DATASET = os.environ.get("DATASET", "SaylorTwift/transformers-add-model")
+# the prebuilt task images (images.sh builds them): {tag} is the model with dashes, plus "-gpu" for a GPU task
+IMAGE = "cr.hf.co/saylortwift/transformers-add-model-sandbox:{tag}"
 
 API_OLD = re.compile(r"- Minimal user API: `AutoConfig` / `AutoModelForCausalLM` / `from_pretrained` on the released\n"
                      r"  checkpoint must just work, with the checkpoint's own config.json and weight names \(use the\n"
@@ -491,6 +493,12 @@ def gpu_task(m, out, g):
     print(f"{m}: GPU sandbox ({g['cuda']}, flavor {g.get('flavor', 'rtx-pro-6000')})")
 
 
+def image_ref(m, spec, image=None):
+    """The task's prebuilt image (IMAGE, or --image), so Harbor pulls it instead of building environment/."""
+    tag = m.replace("_", "-") + ("-gpu" if spec.get("gpu") else "")
+    return (image or IMAGE).format(model=m, tag=tag)
+
+
 def build(m, image=None, new_fixtures=False):
     """tasks/<m>/. The self-review tools aren't part of the task: the pi-sr agent adds them (pi_self_review/)."""
     spec = json.load(open(os.path.join(ROOT, "models", f"{m}.json")))
@@ -537,7 +545,7 @@ def build(m, image=None, new_fixtures=False):
     # task.toml
     write(f"{out}/task.toml", render(
         "task.toml", model=m, level=spec["level"], pr=spec["pr"], parent=spec["parent"], merge=spec["merge"],
-        docker_image=f'docker_image = "{image.format(model=m)}"' if image else ""))
+        docker_image=f'docker_image = "{image_ref(m, spec, image)}"'))
 
     # tests/: the verifier, unchanged, plus this env's data.
     shutil.copytree(os.path.join(TASK, "tests"), f"{out}/tests", ignore=shutil.ignore_patterns("__pycache__"))
@@ -667,6 +675,7 @@ def revise(m, start_patch, review_path, image=None, name=None, failing=False):
     toml = re.sub(r'description = "(.*)"', r'description = "\1, revising an earlier attempt after review"', toml)
     # A revision re-runs the full comparison and test suite after many changes: give it more time than a first attempt.
     toml = re.sub(r"(\[agent\]\ntimeout_sec = )[0-9.]+", r"\g<1>21600.0", toml)
+    toml = re.sub(r'(?m)^docker_image = .*\n', "", toml)  # its Dockerfile differs from <m>'s: build it, not <m>'s image
     write(f"{out}/task.toml", toml)
     print(f"{name}: tasks/{name} ({len(issues)} review issues, start patch {os.path.getsize(start_patch) // 1024} KB)")
 
@@ -716,7 +725,8 @@ def main():
         return revise(a.model, a.start, a.review, name=a.name, failing=a.failing)
     p = argparse.ArgumentParser()
     p.add_argument("models", nargs="*")
-    p.add_argument("--image", help="docker image per task, e.g. 'registry/name:{model}' (default: build from the Dockerfile)")
+    p.add_argument("--image", help="prebuilt image per task, e.g. 'registry/name:{tag}' ({tag}: model with dashes, "
+                   "-gpu for a GPU task; {model} also works). Default: IMAGE, what images.sh pushes")
     p.add_argument("--new-fixtures", action="store_true", help="rebuild the test fixtures (an HF job per model) even if "
                    "they exist")
     a = p.parse_args()

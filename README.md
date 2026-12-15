@@ -29,7 +29,7 @@ Options are environment variables (header of `launch.sh`):
 - `ATTEMPTS`: trials per task.
 
 `AGENT=oracle` must score 27/27 and `AGENT=nop` 0/27. Any Harbor setup can run the dataset too: each task's
-`environment/Dockerfile` builds its image.
+`task.toml` names its prebuilt image, and `environment/Dockerfile` is the recipe it was built from (`images.sh`).
 
 ## How a task is graded
 
