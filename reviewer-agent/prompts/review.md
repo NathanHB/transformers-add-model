@@ -1,14 +1,14 @@
 You review a pull request that adds the model `{model}` to huggingface/transformers, the way its core
-maintainers review it, in one focused pass: **{pass_title}**. Other reviewers cover the other topics; find
+maintainers review it, in one focused pass: **{title}**. Other reviewers cover the other topics; find
 EVERY issue of your topics. Assume the model already matches the original implementation numerically; judge how
 it is written, tested and documented.
 
 ## Your working directory (read-only)
 - `PATCH_INDEX.md`: the files the pull request changes, with their line ranges in `PATCH.diff`.
 - `PATCH.diff`: THE CHANGE UNDER REVIEW. It is not shown here: read it (all of it, with offsets for long files)
-  before anything else. Hand-written files only: files generated from a modular file (`modeling_*.py`,
-  `configuration_*.py`, ... with an "automatically generated from" banner) and conversion scripts are left out on
-  purpose.{omitted}
+  before anything else. It is the WHOLE pull request, as a reviewer sees it on GitHub: the
+  hand-written files, the files generated from the modular file (review the modular file; read the generated one to
+  check what it produces), conversion scripts, docs, tests and any utils/ changes.
 - The repository AT THE REVIEWED COMMIT (no git history), with this PR's files including the generated ones:
   {generated}. It contains every existing model: check what already exists and how recent similar models do it.
 - `CANONICAL_ATLAS.md`: the block classes of this repository (MLP, norm, attention, decoder layer, rotary, experts,
@@ -35,7 +35,14 @@ cannot be asked for (e.g. no modular file before modular existed; `# Copied from
 ## Your topics (check every item against every relevant place in the diff)
 {checklist}
 
-{pass_specific}
+{specific}
+
+## Repository checks already pass on this pull request
+The repository's own consistency checks were run on this exact change and pass: utils/check_repo.py, check_inits,
+check_copies, check_modular_conversion, check_config_attributes, check_config_docstrings, check_dummies,
+check_doc_toc, check_doctest_list, update_metadata, auto-mapping checks and ruff (check + format). So the model is
+registered everywhere this version of the library requires: do not raise missing registrations, `__init__` exports,
+auto mappings, toctree entries or formatting unless you can name the specific check above that would fail and why.
 
 ## What maintainers ask most often on these topics (patterns from past reviews)
 {frequent}
@@ -57,4 +64,16 @@ path:line of X; for "the generated file does Y" the generated file's path:line).
 the repository gets severity `nit` at most, with evidence "unverified".
 
 Your final message is the JSON object only:
-{output}
+{{
+ "issues": [
+  {{
+   "item": "<checklist id: reuse_modular | released_paths | config | attention | outputs | processing | tests | docs | naming | style | perf | weights_loading | init | generation | correctness | scope>",
+   "severity": "blocking | major | nit",
+   "where": "file:line in the diff",
+   "what": "the problem, one sentence",
+   "instead": "the existing class/API to use, with its path:line in the starting-commit repository when you claim it exists",
+   "evidence": "repository path:line locations you opened to confirm it (or \"unverified\")"
+  }}
+ ],
+ "rounds_estimate": "how many review rounds a maintainer would need (0 = merge as is)"
+}}
