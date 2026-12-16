@@ -23,9 +23,5 @@ Prompts: `prompts/review.md` (shared, with the answer schema) and `prompts/passe
 told the repo checks already passed, so it doesn't flag registration the checks cover. About $2 and a few minutes
 per trial.
 
-To show a review on GitHub: `open_agent_prs.py <owner/repo> <trial dir>...` opens one PR per trial on a fork (base =
-the starting commit, head = the agent's patch), and `post_review.py <trial dir>/review.json <trial
-dir>/verifier/agent.patch <owner/repo> <pr> [--replace]` posts the issues as inline comments.
-
 Calibration (how the judge was chosen: it raises about 60% of real maintainer comments exactly, 90% loosely, on the
 27 v1 PRs) and the earlier judges are in hf://buckets/SaylorTwift/transformers-add-model-legacy/judge.
