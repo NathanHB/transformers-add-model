@@ -10,11 +10,10 @@ its port and matches the original model's outputs**.
 There are 27 tasks, each one a model that really landed in transformers: DeepSeek-V2/V3/V3.2/V4, GLM, MiniMax,
 Nemotron-H, xLSTM, Kimi-Linear, LFM2, and more.
 
-| | |
-|---|---|
+| Artifact | Location |
+| -- | -- |
 | 📦 Tasks (Harbor format) | [datasets/SaylorTwift/transformers-add-model](https://huggingface.co/datasets/SaylorTwift/transformers-add-model) |
 | 🐳 Sandbox images | [containers/SaylorTwift/transformers-add-model-sandbox](https://huggingface.co/containers/SaylorTwift/transformers-add-model-sandbox), one tag per task |
-| 🛠️ Builder, grader, runner, reviewer | this repo |
 
 ## v1 results
 
