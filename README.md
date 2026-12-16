@@ -49,7 +49,7 @@ release (`transformer_models_fixes/`).
 models/<model>.json       one spec per task: the PR, the pinned original code, the tiny config, the repo checks
 task-template/            what every task is made of: prompt, Dockerfile, task.toml, tests/ (the grader), tools/
 build.py                  python3 build.py [model ...]: models/<m>.json -> tasks/<m>/, exactly the published task
-images.sh                 ./images.sh <model ...>: tasks/<m>/environment -> the task's image in the registry
+images.sh                 ./images.sh <model ...>: the published task's environment/ -> its image (one kaniko HF job each)
 runner/                   the image launch.sh runs Harbor in (Harbor + git-lfs): cr.hf.co/saylortwift/harbor
 fixture-builder/          ./fixture-builder/build.sh <model>: the task's test checkpoints (an HF job on its image)
 transformer_models_fixes/ fixes to merged PRs that don't reproduce the release
@@ -63,8 +63,8 @@ From the repo to the Hub:
 
 ```bash
 python3 build.py <model>                                                     # build the task
-./images.sh <model>                                                          # build and push its image
 hf upload SaylorTwift/transformers-add-model tasks/<model> <model> --repo-type dataset   # publish the task
+./images.sh <model>                                                          # build and push its image (an HF job)
 ```
 
 To add a model: `python3 build.py new <pr-number>` scaffolds `models/<m>.json`. Then follow `agent-guidelines/ENV_BUILDING.md`, and
