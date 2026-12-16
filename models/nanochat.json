@@ -15,7 +15,7 @@
    "filelock"
   ],
   "extra": "nanochat/original_extra",
-  "about": "the nanochat repository; the model is `nanochat/gpt.py`. Your model must load nanochat's own checkpoints (`model_<step>.pt` + `meta_<step>.json`), via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. `/app/original/runner/run_original.py` runs the original on CPU with `/opt/original/venv/bin/python`"
+  "about": "the nanochat repository; the model is `nanochat/gpt.py`. Your model must load nanochat's own checkpoints (`model_<step>.pt` + `meta_<step>.json`), via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the original with `/opt/original/venv/bin/python` (it has its dependencies, GPU kernels included)"
  },
  "checkpoint": {
   "model_type": "nanochat",

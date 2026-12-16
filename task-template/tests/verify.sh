@@ -127,7 +127,9 @@ REGRESSION=$(sort -u <<< "$REGRESSION" | grep -v '^$')
 EXTRA=$(comm -23 <(echo "$TOUCHED") <(touched_models "$HERE/reference.patch") | tr '\n' ' ')
 info other_models bash -c '[ -z "${1// }" ] || { echo "models changed beyond the merged PR: $1"; exit 1; }' _ "$EXTRA"
 if [ -n "$REGRESSION" ]; then
-  run regression budget "${REGRESSION_BUDGET:-1200}" "$PY" -m pytest $REGRESSION -m "not slow" -k "$PYTEST_K" -q -p no:cacheprovider \
+  # existing models' tests see the GPU, if any: on a CUDA torch, some tests' setup asks CUDA for the device,
+  # which raises with the GPU hidden (the rest of grading runs on CPU)
+  run regression budget "${REGRESSION_BUDGET:-1200}" env -u CUDA_VISIBLE_DEVICES "$PY" -m pytest $REGRESSION -m "not slow" -k "$PYTEST_K" -q -p no:cacheprovider \
     -n "${PYTEST_WORKERS:-4}" --timeout "${PYTEST_TIMEOUT:-900}"
 fi
 

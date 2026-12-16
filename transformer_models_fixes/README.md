@@ -8,7 +8,7 @@ the original, `<model>.patch` here fixes it. `build.py` ships it as `solution/mi
 Each fix is, in this order of preference: an upstream commit made after the merge, applied as it is to the model's
 files; the same, hand-applied where the tree moved on; a fix of our own where upstream never fixed it (said so in
 the patch header). Every patch starts with a header (ignored by `git apply`) naming its commits and the before/after.
-Check one with `python3 build.py validate <model> --python <venv python>` (the oracle must score 1): `solve.sh`
+Check one by running the task with Harbor's `oracle` agent (it must score 1): `solve.sh`
 applies, in order, the merged PR, the task's own `reference_fix.patch` (from `models/<m>.json`; 13 v1 tasks have one),
 then the fix here, so a fix here is written on top of that one. Local results are ARM
 (macOS); the sandboxes are x86 (`topk` ties broke differently there: see deepseek_v4/v32 below).

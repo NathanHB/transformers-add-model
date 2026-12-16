@@ -25,7 +25,7 @@
    "importlib_resources==6.4.5"
   ],
   "extra": "olmo_1124/original_extra",
-  "about": "the OLMo repository; the model is `olmo/model.py`. Your model must load OLMo's own checkpoints (`model.pt` + `config.yaml`), via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. `/app/original/run_original.py` runs the original on CPU with `/opt/original/venv/bin/python`"
+  "about": "the OLMo repository; the model is `olmo/model.py`. Your model must load OLMo's own checkpoints (`model.pt` + `config.yaml`), via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the original with `/opt/original/venv/bin/python` (it has its dependencies, GPU kernels included)"
  },
  "checkpoint": {
   "model_type": "olmo_1124",

@@ -21,7 +21,7 @@ RUN git init transformers && cd transformers \
  && git checkout -q -b main && git remote remove origin
 # Deps as of the merge date: today's torch can break the old conftest.py.
 RUN cd transformers && uv pip install --system --no-cache \
-      torch==$torch torchvision --index-url https://download.pytorch.org/whl/cpu \
+      torch==$torch torchvision --index-url https://download.pytorch.org/whl/$torch_index \
  && uv pip install --system --no-cache --exclude-newer $merged_at -e ".[testing,vision]" ruff libcst pytest-timeout
 # Optional test deps, one at a time and best effort: an old pin that can't resolve on this
 # Python (e.g. librosa -> numba -> llvmlite) must not break the whole install.
@@ -31,14 +31,14 @@ RUN cd transformers && for p in accelerate scipy timm sentencepiece protobuf tik
 # and they run as regression tests when a PR touches those models.
 # A torchaudio whose compiled library doesn't load next to this torch raises OSError at import (transformers only
 # guards ImportError), which breaks every import of transformers' audio utilities: then remove it.
-RUN (uv pip install --system --no-cache torchaudio==$torch --index-url https://download.pytorch.org/whl/cpu \
+RUN (uv pip install --system --no-cache torchaudio==$torch --index-url https://download.pytorch.org/whl/$torch_index \
       && python -c "import torchaudio" \
       || { echo "torchaudio unusable: removed"; uv pip uninstall --system torchaudio || true; })
 # The original code, as released, and a separate venv with what it was written for, so it runs as its
 # authors ran it, next to the repo's own transformers.
 COPY original/ /app/original/
 RUN uv venv -q -p 3.12 /opt/original/venv \
- && uv pip install -q -p /opt/original/venv/bin/python torch==$torch --index-url https://download.pytorch.org/whl/cpu \
+ && uv pip install -q -p /opt/original/venv/bin/python torch==$torch --index-url https://download.pytorch.org/whl/$torch_index \
  && uv pip install -q -p /opt/original/venv/bin/python $original_requirements safetensors numpy
 # Tools: a standalone copy of transformers' model debugger (model_addition_debugger_context).
 COPY tools/ /opt/tools/

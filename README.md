@@ -67,5 +67,5 @@ hf upload SaylorTwift/transformers-add-model tasks/<model> <model> --repo-type d
 ./images.sh <model>                                                          # build and push its image (an HF job)
 ```
 
-To add a model: `python3 build.py new <pr-number>` scaffolds `models/<m>.json`. Then follow `agent-guidelines/ENV_BUILDING.md`, and
-`python3 build.py validate <m> --python <py>` checks that the no-op scores 0 and the oracle 1.
+To add a model: write `models/<m>.json` (start from an existing one; `agent-guidelines/ENV_BUILDING.md` walks through it),
+build, publish and build its image as above, then run it with Harbor's `oracle` agent (must score 1) and `nop` (must score 0).

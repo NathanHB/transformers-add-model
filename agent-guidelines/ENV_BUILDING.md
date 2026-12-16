@@ -10,8 +10,8 @@ already in `build.py` / `task-template/tests/`; the rest are steps to follow.
 1. **Pick the model.** `candidates/remote_code_census.md` (in hf://buckets/SaylorTwift/transformers-add-model-legacy) ranks every model addition (original was Hub remote
    code, kind, review comments, GPU deps). Good envs: a text decoder (the grader compares log-probs), remote
    code that runs on CPU, a real review thread.
-2. **Spec:** `python3 build.py new <pr>` writes `models/<m>.json` with TODOs. Check the model it picked (it
-   prefers the model directory the PR creates; a PR that also edits a parent's modular file used to fool it).
+2. **Spec:** write `models/<m>.json`, starting from an existing one: `pr`, `merge` (the merge commit), `parent` (its
+   first parent), `merged_at`, and the model directory the PR creates (not a parent's whose modular file it edits).
 3. **Pin the original:** the Hub repo at the **last commit before `merged_at`**. Check the repo history: vendors
    often migrate `main` to the native version after the merge (hyperclovax), so an unpinned download leaks the
    answer.
@@ -53,9 +53,8 @@ already in `build.py` / `task-template/tests/`; the rest are steps to follow.
 10. **GPU-only originals:** CPU stand-ins go in `models/<m>/original_extra/` (copied next to the original, never
     inside it): DeepSeek's tilelang kernels, BLT's xformers, MiMo's one-argument shim. `fla`/`mamba_ssm` imports
     at module level (kimi_linear, bailing_hybrid) need a stub module.
-11. **Build and validate:** `python3 build.py <m>` then
-    `python3 build.py validate <m> --python <ABSOLUTE path to a venv python with ruff>`. A relative path breaks:
-    `verify.sh` cds into the repo. The no-op must score 0 and the oracle 1.
+11. **Build and check:** `python3 build.py <m>`, publish the task and build its image (README), then run it with
+    Harbor's `oracle` agent (must score 1) and `nop` (must score 0).
 12. **Publish:** push the task image (`tasks/<m>/environment`) to the Hub container registry,
     huggingface.co/containers/SaylorTwift/transformers-add-model-sandbox (tag `<m>`), check the image and the dataset
     are **private**, secret-scan `tasks/<m>`, `hf upload` the task to the dataset. Then launch.
@@ -129,8 +128,7 @@ Scripts used: `.cache/envkit/` (`mkvenvs.sh <m>`, `refgrade.sh <m>`, `params.py 
   torch._inductor mistakes a permanent one for real triton.
 
 **Spec shapes**
-- **PR without a modular file (xlstm):** `build.py new` can't detect the model and writes `TODO.json`, so
-  rename it. verify.sh now skips `modular_conversion`.
+- **PR without a modular file (xlstm):** verify.sh skips `modular_conversion`.
 - **Config-only PR (sarvam_mla):** the model is `SarvamMLAConfig(DeepseekV3Config)` plus auto mappings, so
   `architectures` must be `DeepseekV3ForCausalLM`. The prompt then names that class, which nearly gives the
   answer away. Open question for the user.

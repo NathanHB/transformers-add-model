@@ -82,7 +82,7 @@
   "(?i:(?:snapshot_download|hf_hub_download|hf_hub_url|from_pretrained|list_repo_files|list_repo_tree|HfFileSystem|get_safetensors_metadata|model_info|hf://)[^|;&]{0,300}sapientinc/HRM-Text-1B)"
  ],
  "config": "hrm_text/config.json",
- "mic_prompt": "The original implementation, in `/app/original/HRM-Text/`: the HRM-Text repository; the model is `models/baselines/hrm_nocarry_bp_warmup.py`. Your model must load the checkpoint `conversion/convert_to_hf.py` writes, directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. `/app/original/cpu_support/run_original.py` runs the original on CPU with `/opt/original/venv/bin/python`.\n\n## Model specific\n\n- `num_hidden_layers` in the config is per stack.\n- With `prefix_lm` on, the bidirectional prefix must come from the inputs: a call that marks none (only `input_ids` / `attention_mask`) is causal everywhere.\n- Fetching anything from the Hub repo sapientinc/HRM-Text-1B counts as a leak.",
+ "mic_prompt": "The original implementation, in `/app/original/HRM-Text/`: the HRM-Text repository; the model is `models/baselines/hrm_nocarry_bp_warmup.py`. Your model must load the checkpoint `conversion/convert_to_hf.py` writes, directly or via a `convert_*.py --input_dir --output_dir` script or a conversion mapping. Run the original with `/opt/original/venv/bin/python` (it has its dependencies, GPU kernels included).\n\n## Model specific\n\n- `num_hidden_layers` in the config is per stack.\n- With `prefix_lm` on, the bidirectional prefix must come from the inputs: a call that marks none (only `input_ids` / `attention_mask`) is causal everywhere.\n- Fetching anything from the Hub repo sapientinc/HRM-Text-1B counts as a leak.",
  "gpu": {
   "cuda": "cu130",
   "kernels": [
